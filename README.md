@@ -52,22 +52,23 @@ folder. Section 03 is the CV, in HTML, with no contact details in it.
 
 ## Still to fill in
 
-- **Is `github.com/LucaMIMOUNI/smart_immo` public?** The link is taken from the
-  local repo's git remote; if the repo is private the link 404s for visitors.
-- **Unused images are still on disk** (~2.1 MB) for the four removed projects —
-  `mario-learning.png`, `liqtra-5x.jpg`, `spotng.jpeg` and the two Perceptron
-  screenshots. Delete them, or restore the projects. `astar-image.jpg` joined
-  them when the USV write-up dropped it.
+- **Are the five project repos public?** A private one 404s for visitors while
+  looking fine to you, since you're logged in. Check in a private window.
 - **Emails**: PhD enquiries go to `luca.mimouni.phd@gmail.com`, freelance to
   `luca.findjob@gmail.com`. The Notion page also lists
   `luca.mimouni.Recherche.emploi@gmail.com` and `luca.mimouni@gmail.com`.
 
 ## Deploying
 
-Any static host works, free:
+Live at **https://lucamimouni.github.io**, served by GitHub Pages from `main` of
+`LucaMIMOUNI/LucaMIMOUNI.github.io`. Because the repo is named `<user>.github.io`,
+Pages is on by default — there is no Settings step and nothing to build.
 
-- **GitHub Pages** — push the folder, then Settings → Pages → deploy from branch
-- **Netlify / Vercel** — drag the folder onto the dashboard, or connect the repo
-- **Cloudflare Pages** — same, connect the repo
+Publishing an update is just:
 
-No configuration needed in any of them: there's nothing to build.
+```console
+git add . && git commit -m "what changed" && git push
+```
+
+It goes live within a minute. The remote uses SSH (`git@github.com:...`); HTTPS
+would ask for a password, which GitHub no longer accepts.
