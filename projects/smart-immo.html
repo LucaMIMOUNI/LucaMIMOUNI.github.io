@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Smart Immo — what really prices a Paris apartment — Luca Mimouni</title>
+<meta name="description" content="144,000 notarised Paris apartment sales, cleaned and enriched, turned into a valuation model — and into an answer on whether the energy label moves the price.">
+<meta property="og:title" content="Smart Immo — what really prices a Paris apartment — Luca Mimouni">
+<meta property="og:description" content="144,000 notarised Paris apartment sales, cleaned and enriched, turned into a valuation model — and into an answer on whether the energy label moves the price.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">LM<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <div class="wrap">
+
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+
+    <header class="post-head">
+      <p class="post-meta">Jul 2026<span class="sep">·</span>Personal data science project</p>
+      <h1>What really prices a Paris apartment</h1>
+      <p class="post-lede">Two questions, one dataset of 144,000 notarised sales: does the energy label move the price, and how close to the real number can a model actually get?</p>
+      <ul class="tags"><li>Python</li><li>Regression</li></ul>
+      <p class="project-links">
+        <a href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+          Source on GitHub
+        </a>
+        <a href="../assets/files/smart-immo-report.pdf" target="_blank">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
+          Report (PDF)
+        </a>
+      </p>
+    </header>
+
+    <figure class="fig post-hero">
+      <div class="plate"><img src="../assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre, 2021–2025" loading="lazy" width="877" height="729"></div>
+      <figcaption>Every sale, coloured by €/m². The west and centre premium and the cheaper north-east show up without naming a single arrondissement.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <div class="stats">
+        <div class="stat"><b>144k</b><span>notarised sales, 2021–2025</span></div>
+        <div class="stat"><b>~97%</b><span>geocoding match rate</span></div>
+        <div class="stat"><b>~10%</b><span>median error of the model</span></div>
+        <div class="stat"><b>~½</b><span>of predictive power is location</span></div>
+      </div>
+      <h2>The data</h2>
+      <p>
+        DVF — <em>Demandes de Valeurs Foncières</em> — is France's registry of real, notarised
+        sale prices. Cleaned to one row per apartment sale, that's about 144,000 transactions
+        across the twenty arrondissements, carrying surface (loi Carrez), price per m², room
+        count and coordinates. Each sale is then joined to its building's <strong>DPE energy
+        label</strong> through address geocoding against the BAN, matching about 97% of sales.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/smart-immo-distribution.png" alt="Price per square metre on a linear scale and on a log scale" loading="lazy" width="1389" height="495"></div>
+      <figcaption>Price/m² is strongly right-skewed with a long luxury tail. On a log scale it is close to normal — which is why the model predicts log price, not price.</figcaption>
+    </figure>
+      <h2>Does the energy label move the price?</h2>
+      <p>
+        Naively, F/G <em>passoires thermiques</em> look no cheaper at all — but that's because
+        they cluster in the expensive central arrondissements. The honest comparison controls
+        for location, measuring each sale against its local median rather than against the city.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/smart-immo-dpe.png" alt="Median price per square metre by DPE label, raw and controlled for arrondissement" loading="lazy" width="1489" height="573"></div>
+      <figcaption>Left: the raw picture, distorted by where each label sits. Right: the same labels compared against their own arrondissement's median.</figcaption>
+    </figure>
+      <div class="callout">
+        <p><strong>Finding.</strong> Across this data the DPE class shows no clear influence on
+        price, or on price per m².</p>
+        <p>With one caveat worth stating plainly: there are too few observations in classes A
+        and B to conclude anything about them. The result holds for class C and below.</p>
+      </div>
+      <h2>What does move it</h2>
+      <p>
+        Surface, for one — and not in the direction people expect. In Paris the smallest studios
+        trade at the <strong>highest</strong> €/m²; below roughly 30 m² the price per square metre
+        climbs sharply, a scarcity and entry-ticket effect that deserves its own feature.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/smart-immo-surface.png" alt="Surface against price per square metre, and median price per square metre by surface bucket" loading="lazy" width="1388" height="490"></div>
+      <figcaption>The small-flat premium: below about 30 m², €/m² climbs steeply.</figcaption>
+    </figure>
+      <p>
+        And time. The market ran up into 2022 and then corrected — ignoring the quarter blends two
+        different price regimes into a single number.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/smart-immo-quarterly.png" alt="Quarterly median price per square metre for Paris apartments" loading="lazy" width="1189" height="490"></div>
+      <figcaption>Quarterly median €/m², DVF. The run-up and the correction are not the same market.</figcaption>
+    </figure>
+      <h2>The model</h2>
+      <p>
+        Two models predict log price per m², then convert back: a <strong>Ridge baseline</strong>
+        on one-hot arrondissement and DPE plus scaled numerics, to set an interpretable floor, and
+        <strong>gradient-boosted trees</strong> to capture what the linear model can't.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/smart-immo-model.png" alt="Permutation feature importance, and predicted against actual price per square metre" loading="lazy" width="1500" height="456"></div>
+      <figcaption>Permutation importance and predicted-vs-actual for the gradient-boosted model.</figcaption>
+    </figure>
+      <p>
+        The boosted model wins: about <strong>10% median absolute percentage error</strong> on a
+        random split, and about <strong>11% on an honest 2025 time split</strong> — half its
+        estimates land within roughly a tenth of the true sale price. The linear baseline trails by
+        about 1.5 points. Location — arrondissement plus longitude and latitude — carries around
+        half the predictive power on its own.
+      </p>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn btn-primary" href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="btn" href="../assets/files/smart-immo-report.pdf" target="_blank">Report (PDF)</a>
+      <a class="btn" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+    </footer>
+
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

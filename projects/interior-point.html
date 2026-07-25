@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interior-point algorithm for Mars hyperspectral images — Luca Mimouni</title>
+<meta name="description" content="A Python interior-point solver for the constrained quadratic program behind hyperspectral unmixing, derived from the KKT conditions.">
+<meta property="og:title" content="Interior-point algorithm for Mars hyperspectral images — Luca Mimouni">
+<meta property="og:description" content="A Python interior-point solver for the constrained quadratic program behind hyperspectral unmixing, derived from the KKT conditions.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">LM<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <div class="wrap">
+
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+
+    <header class="post-head">
+      <p class="post-meta">May 2025<span class="sep">·</span>LS2N · École Centrale de Nantes</p>
+      <h1>Interior-point optimisation for spectral unmixing</h1>
+      <p class="post-lede">A single pixel of the Martian surface is a mixture of minerals. Recovering which ones, and in what proportion, is a constrained quadratic program — solved here from its KKT conditions.</p>
+      <ul class="tags"><li>Python</li><li>Convex optimisation</li></ul>
+      <p class="project-links">
+        <a href="https://github.com/LucaMIMOUNI/Interior_Point" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+          Source on GitHub
+        </a>
+        <a href="../assets/files/interior-point-report.pdf" target="_blank">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
+          Report (PDF)
+        </a>
+      </p>
+    </header>
+
+    <figure class="fig fig--photo post-hero">
+      <div class="plate"><img src="../assets/img/work/mars-11012-1280.jpg" alt="The surface of Mars" loading="lazy" width="1280" height="1280"></div>
+      <figcaption>Hyperspectral imaging of Mars: every pixel carries a full spectrum, and that spectrum is a blend of the materials inside the pixel.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <h2>The problem</h2>
+      <p>
+        A hyperspectral sensor records, for each pixel, reflectance across hundreds of wavelengths.
+        A pixel on the surface of Mars is rarely one pure material — it is a mixture. <strong>Unmixing</strong>
+        is the inverse problem: given a dictionary of candidate reference spectra, find which of them
+        are present and with what amplitude, subject to physical constraints such as non-negativity.
+      </p>
+      <p>
+        Written down, that is a quadratic program with inequality constraints — convex, well posed,
+        and awkward to solve by naive means because the solution sits on the boundary of the feasible set.
+      </p>
+      <h2>The method</h2>
+      <p>
+        An <strong>interior-point</strong> method attacks it from the inside. Rather than walking along
+        the boundary, it stays strictly within the feasible region and follows the central path towards
+        the solution, relaxing a barrier term as it goes. The implementation derives the update directly
+        from the <strong>KKT conditions</strong> of the constrained problem, in Python, from scratch.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/unmix1.png" alt="Recovered spectrum against ground truth, the original atoms, and the activated columns with their amplitudes" loading="lazy" width="758" height="709"></div>
+      <figcaption>Top: the noisy observation, the ground truth and the reconstruction at 28 dB SNR. Bottom: which dictionary atoms the solver activated, and how close their amplitudes are to the truth.</figcaption>
+    </figure>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/unmix2.png" alt="Second unmixing result" loading="lazy" width="457" height="357"></div>
+      <figcaption>A second test case from the same solver.</figcaption>
+    </figure>
+      <h2>Context</h2>
+      <p>
+        Built with <strong>Baptiste Lardinoit</strong> inside <strong>Nils Foix-Colonier's</strong> PhD
+        research on unmixing problems, supervised by <strong>Sébastien Bourguignon</strong>, research
+        professor at the LS2N laboratory of École Centrale de Nantes. It was also the final project of
+        my master's degree.
+      </p>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn btn-primary" href="https://github.com/LucaMIMOUNI/Interior_Point" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="btn" href="../assets/files/interior-point-report.pdf" target="_blank">Report (PDF)</a>
+      <a class="btn" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+    </footer>
+
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

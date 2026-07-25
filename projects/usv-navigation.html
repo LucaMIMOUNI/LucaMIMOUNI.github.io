@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>USV autonomous navigation — Luca Mimouni</title>
+<meta name="description" content="The navigation algorithm for an unmanned surface vehicle in the first Sirehna / Naval Group Aquabot challenge.">
+<meta property="og:title" content="USV autonomous navigation — Luca Mimouni">
+<meta property="og:description" content="The navigation algorithm for an unmanned surface vehicle in the first Sirehna / Naval Group Aquabot challenge.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">LM<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <div class="wrap">
+
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+
+    <header class="post-head">
+      <p class="post-meta">Oct 2023<span class="sep">·</span>Sirehna / Naval Group “Aquabot” · Robotics</p>
+      <h1>USV autonomous navigation</h1>
+      <p class="post-lede">Find the target boat among islands, buoys and other traffic — then hold station thirty metres behind it, with nobody steering.</p>
+      <ul class="tags"><li>C++</li><li>ROS 2</li><li>Path planning</li></ul>
+      <p class="project-links">
+        <a href="https://www.sirehna.com/challenge-virtuel-drone-sirehna-aqua-bot-2023/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.6-2.6a2.6 2.6 0 0 0-3.7-3.7l-.9.9 1 1 .9-.9a1.2 1.2 0 0 1 1.7 1.7L9.1 8.6a1.2 1.2 0 0 1-1.7 0l-1 1zM9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9-1-1-.9.9a1.2 1.2 0 0 1-1.7-1.7l2.6-2.6a1.2 1.2 0 0 1 1.7 0l1-1z"/></svg>
+          The Aquabot challenge
+        </a>
+      </p>
+    </header>
+
+    <figure class="fig fig--photo post-hero">
+      <div class="plate"><img src="../assets/img/work/sea3ng.jpg" alt="An unmanned surface vehicle under way off a mountainous coast" loading="lazy" width="1000" height="640"></div>
+      <figcaption>The class of vehicle the challenge was built around: an unmanned surface vehicle, navigating on its own.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <h2>The challenge</h2>
+      <p>
+        The first edition of <strong>Aquabot</strong>, run by Sirehna and Naval Group across more than
+        100 engineering students in France. In my second year of engineering school I took part with
+        five robotics classmates, and coordinated the team.
+      </p>
+      <p>
+        The brief: write an algorithm that lets an <strong>unmanned surface vehicle</strong> navigate a
+        simulated environment full of obstacles — islands, buoys, other boats — locate the enemy vessel,
+        and then follow it at a distance of thirty metres.
+      </p>
+      <h2>Getting there</h2>
+      <p>
+        Perception ran on point clouds and camera imagery through PCL and OpenCV, with
+        <strong>Kalman filtering</strong> to keep a usable estimate of the target's state between
+        detections. Planning used <strong>A*</strong> over the obstacle field, with Nav2 handling the
+        navigation stack, all in C++ and Python on ROS 2 and evaluated in Gazebo and VRX.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/screenshot-from-2024-03-25-15-02-19.png" alt="Planned path from the vehicle around an obstacle, over the lidar scan" loading="lazy" width="545" height="375"></div>
+      <figcaption>A* searching a route through the obstacle field.</figcaption>
+    </figure>
+      <h2>What it taught me</h2>
+      <p>
+        Less about any single algorithm than about making five people's code work as one system under a
+        deadline — and about how much of autonomy is the unglamorous business of state estimation holding
+        together when perception drops out.
+      </p>
+      <p class="note">Code confidential.</p>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn btn-primary" href="https://www.sirehna.com/challenge-virtuel-drone-sirehna-aqua-bot-2023/" target="_blank" rel="noopener">The Aquabot challenge</a>
+      <a class="btn" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+    </footer>
+
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
