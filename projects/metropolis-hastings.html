@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Metropolis–Hastings — sampling a density you cannot normalise — Luca Mimouni</title>
+<meta name="description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant — detailed balance, the acceptance ratio, and why it converges.">
+<meta property="og:title" content="Metropolis–Hastings — sampling a density you cannot normalise — Luca Mimouni">
+<meta property="og:description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant — detailed balance, the acceptance ratio, and why it converges.">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<style>
+  /* Long display equations scroll on their own instead of widening the page */
+  .post-body mjx-container[display="true"] {
+    overflow-x: auto; overflow-y: hidden;
+    padding: .35rem 0; margin: 1.4rem 0;
+    color: var(--text);
+  }
+  .post-body mjx-container { color: var(--text); }
+</style>
+<script>
+  window.MathJax = {
+    tex: { inlineMath: [['\\(', '\\)']], displayMath: [['$$', '$$']] },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] }
+  };
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">LM<span>.</span></a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#about">About</a></li>
+        <li><a href="../index.html#projects">Projects</a></li>
+        <li><a href="../index.html#cv">CV</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <div class="wrap">
+
+    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+
+    <header class="post-head">
+      <p class="post-meta">Jul 2026<span class="sep">·</span>Personal project</p>
+      <h1>Metropolis–Hastings: sampling a density you cannot normalise</h1>
+      <p class="post-lede">You want samples from \(\pi\), but you only know it up to a constant you cannot compute. Build a Markov chain instead — and choose its transitions so that the distribution it converges to is exactly \(\pi\).</p>
+      <ul class="tags"><li>Python</li><li>Markov chain Monte Carlo</li></ul>
+      <p class="project-links">
+        <a href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+          Source on GitHub
+        </a>
+      </p>
+    </header>
+
+    <figure class="fig post-hero">
+      <div class="plate"><img src="../assets/img/work/metropolis-hastings.gif" alt="Animation of a Markov chain walking up a multi-modal surface, with the acceptance test evaluated at each step" width="700" height="478"></div>
+      <figcaption>The chain starts in a corner, proposes a Gaussian step at every iteration, and either moves or stays. The panel on the right shows the acceptance test being evaluated live — note that it climbs, but is still allowed to go down.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <h2>The problem</h2>
+      <p>
+        Take a density \(\pi\) on \(\mathbb{R}^d\). In practice it is almost never known outright,
+        only up to its normalising constant:
+      </p>
+      $$\pi(x) = \frac{\tilde{\pi}(x)}{Z}, \qquad Z = \int_{\mathbb{R}^d} \tilde{\pi}(x)\,\mathrm{d}x$$
+      <p>
+        and that integral is the part nobody can compute. Inversion and rejection sampling both
+        need it. So instead of drawing from \(\pi\) directly, build a <strong>Markov chain</strong>
+        \((X_n)\) that ends up spending time in each region in proportion to \(\pi\).
+      </p>
+
+      <h2>What we need the chain to do</h2>
+      <p>
+        A chain with transition kernel \(P(x, \cdot)\) has \(\pi\) as its <strong>invariant</strong>
+        distribution when applying one step to \(\pi\) gives \(\pi\) back:
+      </p>
+      $$\int \pi(x)\,P(x, A)\,\mathrm{d}x = \pi(A),$$
+      <p>
+        which on a finite state space is the familiar eigenvector equation \(\pi P = \pi\) — \(\pi\)
+        is the left eigenvector of the transition matrix for eigenvalue 1. Add irreducibility and
+        aperiodicity and the convergence theorem applies: whatever the starting point,
+      </p>
+      $$\lVert P^n(x, \cdot) - \pi \rVert_{\mathrm{TV}} \xrightarrow[n \to \infty]{} 0,$$
+      <p>
+        with the ergodic theorem turning the trajectory into an estimator,
+        \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_{\pi}[f]\) almost surely. Convergence is
+        not the hard part — <em>constructing a \(P\) that admits the \(\pi\) we actually want</em> is.
+      </p>
+
+      <h2>Detailed balance</h2>
+      <p>
+        Imposing invariance directly means solving an integral equation. There is a stronger
+        condition that is far easier to arrange — <strong>detailed balance</strong>, or
+        reversibility: as much probability mass flows from \(x\) to \(y\) as flows back.
+      </p>
+      $$\pi(x)\,P(x, y) = \pi(y)\,P(y, x) \qquad \forall x, y$$
+      <p>
+        It implies invariance in one line — integrate over \(x\), use that \(P(y, \cdot)\) is a
+        probability distribution, and \(\pi(y)\) comes straight back out:
+      </p>
+      $$\int \pi(x) P(x,y)\,\mathrm{d}x = \pi(y) \int P(y,x)\,\mathrm{d}x = \pi(y).$$
+
+      <h2>The Metropolis–Hastings kernel</h2>
+      <p>
+        Pick any <strong>proposal</strong> \(q(y \mid x)\) that is easy to sample from — here an
+        isotropic Gaussian centred on the current point. Draw \(y \sim q(\cdot \mid x)\) and accept
+        it with probability
+      </p>
+      $$\alpha(x, y) = \min\left(1,\; \frac{\pi(y)\,q(x \mid y)}{\pi(x)\,q(y \mid x)}\right),$$
+      <p>
+        otherwise stay put and record the current state a second time. The kernel that results is
+        a move part plus an atom at \(x\):
+      </p>
+      $$P(x, \mathrm{d}y) = q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y \;+\; r(x)\,\delta_x(\mathrm{d}y),
+      \qquad r(x) = 1 - \int q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y.$$
+      <p>
+        Detailed balance now holds <em>by construction</em>. For \(x \neq y\), using
+        \(a\min(1, b/a) = \min(a,b)\):
+      </p>
+      $$\pi(x) P(x,y) = \pi(x)\,q(y \mid x)\,\alpha(x,y) = \min\Big(\pi(x) q(y \mid x),\; \pi(y) q(x \mid y)\Big),$$
+      <p>
+        and the right-hand side is symmetric in \(x\) and \(y\): swapping them gives
+        \(\pi(y)P(y,x)\), the same number. So \(\pi\) is invariant, and the chain converges to it.
+      </p>
+      <div class="callout">
+        <p>
+          <strong>The constant cancels.</strong> \(\alpha\) only ever sees the ratio
+          \(\pi(y)/\pi(x) = \tilde{\pi}(y)/\tilde{\pi}(x)\), so \(Z\) never has to be computed.
+          That single observation is what makes the whole method usable.
+        </p>
+      </div>
+
+      <h2>The symmetric case — what the animation shows</h2>
+      <p>
+        A Gaussian random walk \(y = x + \varepsilon\), \(\varepsilon \sim \mathcal{N}(0, \sigma^2 I)\),
+        is symmetric: \(q(y \mid x) = q(x \mid y)\). The Hastings ratio collapses to 1 and the test
+        becomes the original Metropolis rule, which is what runs in the code:
+      </p>
+      $$\alpha(x, y) = \min\left(1, \frac{\pi(y)}{\pi(x)}\right).$$
+      <p>
+        Read plainly: <strong>uphill is always accepted, downhill is accepted with probability
+        equal to the density ratio.</strong> That second clause is the whole difference between
+        sampling and hill climbing — being allowed to go down is how the chain leaves a local mode
+        and explores the rest of the distribution.
+      </p>
+      <p>
+        The target here is a Boltzmann density built on a classic multi-modal test surface,
+        \(\pi(x,y) \propto \exp\big(-(x^2 + y^2 + 10\sin x \cos y)\big)\): multi-modal, unnormalised,
+        with a \(Z\) nobody wants to write down. Written this way the acceptance rule is also exactly
+        that of <strong>simulated annealing</strong> at temperature \(T = 1\) — annealing just lets
+        \(T \to 0\), so the chain collapses onto the global maximiser instead of sampling the density.
+      </p>
+
+      <h2>The one knob</h2>
+      <p>
+        The proposal scale \(\sigma\) is the only real parameter, and it is squeezed from both sides.
+        Too small and nearly everything is accepted but the chain crawls, so successive samples are
+        heavily autocorrelated. Too large and proposals land in the tails, \(\pi(y)/\pi(x)\) is tiny,
+        and the chain sits still. The usual target is an acceptance rate near \(0.44\) in one
+        dimension and \(\approx 0.234\) as \(d \to \infty\) for random-walk Metropolis.
+      </p>
+      <p class="note">
+        Two caveats on the output, visible in the animation: the first samples are not from \(\pi\)
+        at all — the chain is still walking in from its starting corner, and that burn-in gets
+        discarded — and consecutive samples are correlated, so \(N\) draws here carry less
+        information than \(N\) independent ones.
+      </p>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn btn-primary" href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">Source on GitHub</a>
+      <a class="btn" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
+    </footer>
+
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>
