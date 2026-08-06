@@ -532,6 +532,19 @@ figure.fig figcaption {
 }
 .note { font-size: .88rem; color: var(--text-soft); opacity: .85; }
 
+/* Reading list — a title that links out, then a plain-language note */
+.reading { list-style: none; padding-left: 0; gap: .9rem; max-width: 68ch; }
+.reading li {
+  padding-left: 1rem; border-left: 2px solid var(--line);
+  font-size: .95rem;
+}
+.reading li > a:first-child, .reading li > strong:first-child {
+  font-weight: 600; color: var(--text);
+}
+.reading li > a:first-child { color: var(--accent); }
+.reading span { color: var(--text-soft); }
+.reading em { opacity: .8; }
+
 .callout strong { color: var(--text); }
 .callout p { margin: 0 0 .6rem; }
 .callout p:last-child { margin: 0; }
