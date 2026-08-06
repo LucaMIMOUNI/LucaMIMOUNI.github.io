@@ -414,7 +414,7 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
 .skillset h4 { margin: 0 0 .55rem; font-size: .95rem; }
 .plain { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; color: var(--text-soft); }
 .plain strong { color: var(--text); }
-.cv-dl { margin-top: 2rem; }
+.cv-dl { margin: 0 0 2.2rem; }
 
 /* ── Contact / footer ────────────────────────────────── */
 .contact-grid {
