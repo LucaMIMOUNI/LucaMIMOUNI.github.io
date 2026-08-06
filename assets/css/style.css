@@ -86,11 +86,30 @@ a:hover { text-decoration: underline; }
   display: flex; align-items: center; gap: 1.25rem;
   height: 64px;
 }
+.brand-group { display: flex; align-items: center; gap: .75rem; }
 .brand {
   font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em;
   color: var(--text); text-decoration: none;
 }
 .brand span { color: var(--accent); }
+
+/* The blog is a destination, not a section of the home page — so it sits with
+   the brand rather than among the anchor links on the right. */
+.nav-blog {
+  display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap;
+  padding: .3rem .72rem; border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 38%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  color: var(--accent); font-size: .82rem; font-weight: 600;
+  text-decoration: none;
+  transition: background .2s ease, border-color .2s ease;
+}
+.nav-blog:hover, .nav-blog.active {
+  text-decoration: none; border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 17%, transparent);
+}
+.nav-blog .mark { font-size: .62em; line-height: 1; }
+
 .nav nav { margin-left: auto; }
 .nav-links {
   display: flex; gap: 1.5rem; list-style: none; margin: 0; padding: 0;
@@ -114,6 +133,18 @@ a:hover { text-decoration: underline; }
   cursor: pointer; transition: color .2s, border-color .2s;
 }
 .theme-toggle:hover { color: var(--text); border-color: var(--text-soft); }
+
+/* The blog pill costs horizontal room — tighten the bar before it wraps */
+@media (max-width: 760px) {
+  .nav-inner { gap: .8rem; }
+  .nav-links { gap: 1.05rem; font-size: .9rem; }
+  .brand-group { gap: .55rem; }
+  .nav-blog { padding: .28rem .6rem; font-size: .76rem; }
+}
+@media (max-width: 560px) {
+  .nav-blog .label-long { display: none; }
+  .nav-links { gap: .85rem; font-size: .85rem; }
+}
 .theme-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.7; }
 .theme-toggle .moon { display: none; }
 :root[data-theme="dark"] .theme-toggle .moon { display: block; }
@@ -284,6 +315,55 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
 .read-on { margin: 0; font-size: .9rem; font-weight: 500; }
 .read-on a { text-decoration: none; }
 .read-on a:hover { text-decoration: underline; }
+
+/* ── A project that is also a maths blog post ────────────
+   Deliberately built as a panel rather than a plain row, and with the figure
+   on the right, so it reads as a different kind of thing at a glance. */
+.project--blog {
+  position: relative; overflow: hidden;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--line));
+  border-radius: var(--radius);
+  background: var(--bg-soft);
+  padding: 1.9rem 2rem; margin-bottom: 2.2rem;
+}
+.project--blog::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+  background: linear-gradient(180deg, var(--accent), var(--accent-2));
+}
+.project:first-of-type.project--blog { padding-top: 1.9rem; }
+@media (max-width: 820px) {
+  .project--blog { grid-template-columns: 1fr; padding: 1.5rem; }
+}
+
+/* The flag itself — an eyebrow above the title, not a footnote beside it */
+.blog-flag {
+  display: inline-flex; align-items: center; gap: .5rem;
+  margin: 0 0 .55rem;
+  font-size: .72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: .14em;
+  color: var(--accent); text-decoration: none;
+}
+.blog-flag .mark { font-size: .9em; line-height: 1; }
+.blog-flag:hover { text-decoration: none; }
+.blog-flag:hover .flag-text { text-decoration: underline; }
+
+/* ── Maths blog ──────────────────────────────────────── */
+.blog-head { padding: clamp(3rem, 9vw, 5.5rem) 0 0; }
+.blog-head h1 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(1.9rem, 4.4vw, 2.9rem);
+  line-height: 1.14; letter-spacing: -.03em; font-weight: 700;
+  max-width: 20ch;
+}
+.blog-head .lede { max-width: 60ch; }
+.post-count {
+  margin: 2.6rem 0 0; padding-top: 1.2rem; border-top: 1px solid var(--line);
+  font-family: var(--mono); font-size: .78rem; color: var(--text-soft);
+  text-transform: uppercase; letter-spacing: .1em;
+}
+.blog-list { padding-top: 1.5rem; }
+.blog-list .project:first-of-type { border-top: none; }
 
 /* ── CV ──────────────────────────────────────────────── */
 .cv-grid {

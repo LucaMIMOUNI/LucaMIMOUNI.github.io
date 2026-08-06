@@ -18,7 +18,10 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#top">LM<span>.</span></a>
+    <div class="brand-group">
+      <a class="brand" href="#top">LM<span>.</span></a>
+      <a class="nav-blog" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span>Maths<span class="label-long"> Blog</span></a>
+    </div>
     <nav aria-label="Main">
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -103,14 +106,12 @@
     <div class="wrap">
       <h2 class="section-title reveal"><span class="num">02</span> Projects</h2>
 
-      <!-- Metropolis–Hastings ────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/metropolis-hastings.html">
-          <img src="assets/img/work/metropolis-hastings-still.png" alt="A Markov chain walking up a multi-modal surface, beside the acceptance test being evaluated" loading="lazy" width="880" height="600">
-        </a>
+      <!-- Metropolis–Hastings — also the first maths blog post ──── -->
+      <article class="project project--blog reveal">
         <div class="project-body">
-          <h3><a href="projects/metropolis-hastings.html">Metropolis–Hastings — sampling a density you cannot normalise</a></h3>
-          <p class="project-role"><span class="when">Jul 2026</span>Personal project</p>
+          <a class="blog-flag" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="flag-text">From the Maths Blog</span></a>
+          <h3><a href="blog/metropolis-hastings.html">Metropolis–Hastings — sampling a density you cannot normalise</a></h3>
+          <p class="project-role"><span class="when">Jul 2026</span>Personal project · Probability</p>
           <ul class="tags"><li>Python</li><li>Markov chain Monte Carlo</li></ul>
           <p>
             You only know the target up to a constant you cannot compute. Build a Markov chain
@@ -123,8 +124,11 @@
               GitHub
             </a>
           </p>
-          <p class="read-on"><a href="projects/metropolis-hastings.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
+          <p class="read-on"><a href="blog/metropolis-hastings.html">Read the post<span aria-hidden="true"> →</span></a></p>
         </div>
+        <a class="project-media project-media--fig" href="blog/metropolis-hastings.html">
+          <img src="assets/img/work/metropolis-hastings-still.png" alt="A Markov chain walking up a multi-modal surface, beside the acceptance test being evaluated" loading="lazy" width="880" height="600">
+        </a>
       </article>
 
       <!-- Smart Immo ─────────────────────────────────────── -->
