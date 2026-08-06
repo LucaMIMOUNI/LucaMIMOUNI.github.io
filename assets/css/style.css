@@ -421,6 +421,7 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
   display: grid; gap: 1.25rem; margin-top: 2rem;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
 }
+.contact-grid--single { grid-template-columns: minmax(0, 34rem); }
 .contact-grid h3 {
   margin: 0 0 .6rem; font-size: 1.05rem; letter-spacing: -.01em;
 }
