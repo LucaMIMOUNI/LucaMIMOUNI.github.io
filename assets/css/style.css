@@ -331,13 +331,6 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
 .read-on a { text-decoration: none; }
 .read-on a:hover { text-decoration: underline; }
 
-/* Cards whose write-up has no figure yet */
-.project-media--placeholder {
-  border-style: dashed; background: var(--bg-soft);
-  color: color-mix(in srgb, var(--accent) 45%, var(--text-soft));
-}
-.project-media--placeholder span { font-size: 2rem; line-height: 1; opacity: .5; }
-
 /* ── Secondary tier of the projects section ──────────────
    Earlier and non-robotics work: same cards, smaller figure, quieter. */
 .subsection-title {
