@@ -435,6 +435,9 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
   font-size: .85rem; color: var(--text-soft);
 }
 .footer p { margin: 0; }
+.footer-alt { margin-top: .45rem !important; font-size: .82rem; opacity: .8; }
+.footer-alt a { color: var(--text-soft); }
+.footer-alt a:hover { color: var(--accent); }
 
 /* ── Reveal on scroll ────────────────────────────────── */
 .reveal {
