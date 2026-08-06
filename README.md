@@ -69,8 +69,10 @@ web fonts over HTTP and behaves differently under `file://`.
 
 ## Still to fill in
 
-- `projects/bimanual-deformable.html` and `projects/lerobot-so101.html` are skeletons.
-  Their `<!-- TODO -->` comments say what goes where.
+- **The projects section no longer leads with robot learning.** The two pages that did
+  (`bimanual-deformable`, `lerobot-so101`) were pulled before release — they are in
+  history at `4193cad` and `e5b8d8c` if they come back. Until then the section opens on
+  older academic work, which is not what the rest of the site is arguing.
 - `research/index.html` carries TODOs where NDA material was cut, and four entries in
   its reading list have no link because the source deck cites them without one.
 - Are the project repos public? A private one 404s for visitors while looking fine to
