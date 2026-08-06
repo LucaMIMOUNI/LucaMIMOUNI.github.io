@@ -316,6 +316,34 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
 .read-on a { text-decoration: none; }
 .read-on a:hover { text-decoration: underline; }
 
+/* Cards whose write-up has no figure yet */
+.project-media--placeholder {
+  border-style: dashed; background: var(--bg-soft);
+  color: color-mix(in srgb, var(--accent) 45%, var(--text-soft));
+}
+.project-media--placeholder span { font-size: 2rem; line-height: 1; opacity: .5; }
+
+/* ── Secondary tier of the projects section ──────────────
+   Earlier and non-robotics work: same cards, smaller figure, quieter. */
+.subsection-title {
+  margin: 3.5rem 0 .4rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 1.15rem; letter-spacing: -.01em;
+}
+.subsection-note {
+  margin: 0 0 1.5rem; max-width: 60ch;
+  color: var(--text-soft); font-size: .95rem;
+}
+.projects--secondary .project {
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 1.6rem;
+}
+.projects--secondary .project-body h3 { font-size: 1.15rem; }
+.projects--secondary .project:first-of-type { border-top: none; padding-top: 0; }
+@media (max-width: 820px) {
+  .projects--secondary .project { grid-template-columns: 1fr; }
+}
+
 /* ── A project that is also a maths blog post ────────────
    Deliberately built as a panel rather than a plain row, and with the figure
    on the right, so it reads as a different kind of thing at a glance. */
