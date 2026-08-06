@@ -1,74 +1,89 @@
 # Portfolio
 
-Static personal site — plain HTML, CSS and JavaScript. No build step, no dependencies.
+Static personal site — plain HTML, CSS and JavaScript. No build step, no framework,
+nothing loaded from a CDN.
+
+Audience: professors recruiting PhD students in robot learning. The site leads with
+the work and the open questions it raises, not with a job title or a job search.
 
 ```
-index.html              landing page: hero, About, Projects, CV, Contact
-projects/*.html         one write-up per project, linked from the project cards
-assets/css/style.css    design system (colours, layout, dark mode, write-up styles)
-assets/js/main.js       theme toggle, scroll reveal, active nav link
-assets/img/work/        project images (Notion page + smart_immo/plots)
-assets/files/*-report.pdf  one report per project that has one, named after its page
+index.html               home: hero, About, Projects, CV, Contact
+research/index.html      the position piece — what is open, and where I disagree
+blog/index.html          maths blog index
+blog/*.html              one post per write-up
+projects/*.html          one write-up per project
+freelance/index.html     freelance work, linked from the footer only
+assets/css/style.css     the whole design system
+assets/js/main.js        theme toggle, scroll reveal, active nav link
+assets/js/mathjax/       vendored MathJax (tex-chtml + web fonts), see its README
+assets/img/work/         figures
+assets/files/            project reports and the CV
 ```
+
+There are no includes: the nav and footer are copied into every page by hand, so a
+navigation change touches all thirteen HTML files at once. Two page templates exist —
+the home (`section.section` + `article.project`) and the write-up
+(`article.post` → `.post-head` / `.post-body` / `.post-foot`). Everything else is a
+variation on those.
 
 ## Adding a project
 
-Two edits. In `index.html`, copy an existing `<article class="project">` and point
-its `<a class="project-media">` and `<h3><a>` at the new page. Then copy the
-closest-matching file in `projects/` and rewrite its `post-head` and `post-body`.
-The write-ups were first generated from a script kept outside the repo — they are
-plain files now, so edit them directly.
+In `index.html`, copy an existing `<article class="project">` and repoint its
+`<a class="project-media">` and title link. Then copy the closest file in `projects/`
+and rewrite its `post-head` and `post-body`. Remember the `<head>`: title, description,
+`og:*` and `twitter:*` are per-page and none of it is generated.
+
+Cards in the **Other work** tier sit inside `.projects--secondary` and use `h4` titles,
+because they are subordinate to the `h3` group heading above them. Cards in the main
+tier use `h3`.
+
+Figures that are plots or screenshots need `class="project-media project-media--fig"`
+so they sit on a white plate and are never cropped or upscaled. Photographs use plain
+`project-media`, which crops to fill. A card with no figure yet uses
+`project-media project-media--placeholder`.
+
+## The CV is served, and it carries personal details
+
+`assets/files/luca-mimouni-cv.pdf` is linked from the CV section and from
+`/research/`. **It contains a home address and a mobile number.** An earlier version
+of this site deliberately served no CV for that exact reason. Anything under
+`assets/` is fetchable by URL once the site is public, linked or not — so if those
+details should not be public, strip them from the PDF before pushing, or remove the
+file and the two links to it.
+
+## Redirects
+
+GitHub Pages has no server-side redirects. A moved page leaves a stub at the old path
+with `<meta http-equiv="refresh">` and a `<link rel="canonical">` —
+`projects/metropolis-hastings.html` is the working example.
 
 ## Viewing it
-
-Open `index.html` in a browser, or serve the folder:
 
 ```console
 python3 -m http.server 8000 --directory .
 # → http://localhost:8000
 ```
 
-## Editing
-
-All content lives in `index.html`, top to bottom in reading order: hero, About,
-Projects, CV, Contact. Colours and spacing are CSS variables at the top of
-`style.css` — change `--accent` and the whole site follows.
-
-**Projects** are one `<article class="project">` each, newest first. The pattern is:
-image, title, `<span class="when">` date, keywords (`ul.tags`, keep it to two or
-three — language plus the mathematics, plus ROS 2 where it applies), a short
-paragraph, then a `<details class="more">` block holding the longer explanation
-and any extra figures. Where a repo exists, the GitHub link sits in a
-`p.project-links` above the fold, not inside the disclosure.
-
-Figures that are plots or screenshots need `class="project-media project-media--fig"`
-so they sit on a white plate and are never cropped or upscaled. Photographs use
-plain `project-media`, which crops to fill.
-
-**No CV file is served.** The downloadable CV was removed deliberately — the PDF
-carries a home address, and anything under `assets/` is fetchable by URL once the
-site is public, linked or not. The copy now lives at `../cv.pdf`, outside this
-folder. Section 03 is the CV, in HTML, with no contact details in it.
+Use the server rather than opening files directly: MathJax on the maths post loads its
+web fonts over HTTP and behaves differently under `file://`.
 
 ## Still to fill in
 
-- **Are the five project repos public?** A private one 404s for visitors while
-  looking fine to you, since you're logged in. Check in a private window.
-- **Emails**: PhD enquiries go to `luca.mimouni.phd@gmail.com`, freelance to
-  `luca.findjob@gmail.com`. The Notion page also lists
-  `luca.mimouni.Recherche.emploi@gmail.com` and `luca.mimouni@gmail.com`.
+- `projects/bimanual-deformable.html` and `projects/lerobot-so101.html` are skeletons.
+  Their `<!-- TODO -->` comments say what goes where.
+- `research/index.html` carries TODOs where NDA material was cut, and four entries in
+  its reading list have no link because the source deck cites them without one.
+- Are the project repos public? A private one 404s for visitors while looking fine to
+  you. Check in a private window.
 
 ## Deploying
 
 Live at **https://lucamimouni.github.io**, served by GitHub Pages from `main` of
 `LucaMIMOUNI/LucaMIMOUNI.github.io`. Because the repo is named `<user>.github.io`,
-Pages is on by default — there is no Settings step and nothing to build.
-
-Publishing an update is just:
+Pages is on by default — no Settings step, nothing to build.
 
 ```console
 git add . && git commit -m "what changed" && git push
 ```
 
-It goes live within a minute. The remote uses SSH (`git@github.com:...`); HTTPS
-would ask for a password, which GitHub no longer accepts.
+Live within a minute. The remote uses SSH.
