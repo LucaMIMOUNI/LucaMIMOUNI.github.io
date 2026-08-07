@@ -9,7 +9,7 @@ the work and the open questions it raises, not with a job title or a job search.
 ```
 index.html               home: hero, About, Projects, CV, Contact
 research/index.html      the position piece — what is open, and where I disagree
-blog/index.html          maths blog index
+blog/index.html          machine learning blog index
 blog/*.html              one post per write-up
 projects/*.html          one write-up per project
 freelance/index.html     freelance work, linked from the footer only

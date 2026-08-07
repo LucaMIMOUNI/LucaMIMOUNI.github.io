@@ -24,10 +24,7 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <div class="brand-group">
-      <a class="brand" href="#top">LM<span>.</span></a>
-      <a class="nav-blog" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span>Maths<span class="label-long"> Blog</span></a>
-    </div>
+    <a class="brand" href="#top">LM<span>.</span></a>
     <nav aria-label="Main">
       <ul class="nav-links">
         <li><a href="#about">About</a></li>
@@ -37,6 +34,7 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
+    <a class="nav-blog" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="label-long">Machine Learning</span><span class="label-short">ML</span> Blog</a>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
       <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
       <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
@@ -55,9 +53,9 @@
         physical AI work outside the lab.
       </h1>
       <p class="lede reveal">
-        For the past year that has meant a French start-up, alongside PhD researchers and
-        engineers: dual-arm hardware, diffusion policies trained by imitation then
-        reinforcement learning, and textile handling in an industrial laundry.
+        For the past year I have been working at a French start-up on state-of-the-art physical
+        AI, alongside PhD researchers and engineers: dual-arm hardware, diffusion policies trained
+        by imitation then reinforcement learning, and textile handling in an industrial laundry.
       </p>
       <div class="cta reveal">
         <a class="btn btn-primary" href="research/index.html">Where I stand</a>
@@ -120,7 +118,7 @@
         </a>
         <div class="project-body">
           <h3><a href="projects/interior-point.html">Interior-point algorithm for Mars hyperspectral images</a></h3>
-          <p class="project-role"><span class="when">May 2025</span>LS2N · Centrale Nantes</p>
+          <p class="project-role"><span class="when">May 2025</span>LS2N · Centrale Nantes<span class="badge">Master thesis</span></p>
           <ul class="tags"><li>Python</li><li>Convex optimisation</li></ul>
           <p>
             Which minerals, and in what proportion, compose a single pixel of the Martian surface?
@@ -147,7 +145,7 @@
         </a>
         <div class="project-body">
           <h3><a href="projects/unet-segmentation.html">U-Net for semantic segmentation</a></h3>
-          <p class="project-role"><span class="when">Feb 2025</span>School lab · Centrale Nantes</p>
+          <p class="project-role"><span class="when">Feb 2025</span>School lab · Centrale Nantes<span class="badge">School project</span></p>
           <ul class="tags"><li>Python</li><li>Convolutional networks</li></ul>
           <p>
             Labelling every pixel of a microscopy image, not just the picture as a whole — an
@@ -170,7 +168,7 @@
         </a>
         <div class="project-body">
           <h3><a href="projects/satellite-reconstruction.html">Satellite image reconstruction</a></h3>
-          <p class="project-role"><span class="when">Jan 2025</span>Centrale Nantes · Image processing</p>
+          <p class="project-role"><span class="when">Jan 2025</span>Centrale Nantes · Image processing<span class="badge">School project</span></p>
           <ul class="tags"><li>MATLAB</li><li>Statistical estimation</li></ul>
           <p>
             Satellite sensors don't all respond identically, and the difference shows up as vertical
@@ -197,7 +195,7 @@
         </a>
         <div class="project-body">
           <h3><a href="projects/mpc-filament-extrusion.html">Model predictive control for filament extrusion</a></h3>
-          <p class="project-role"><span class="when">Aug 2024</span>Liqtra GmbH, Hamburg · Control theory</p>
+          <p class="project-role"><span class="when">Aug 2024</span>Liqtra GmbH, Hamburg · Control theory<span class="badge">Internship</span></p>
           <ul class="tags"><li>Python</li><li>Optimal control</li></ul>
           <p>
             A 3D printer that moves faster than its extruder can respond lays down the wrong amount
@@ -220,7 +218,7 @@
         </a>
         <div class="project-body">
           <h3><a href="projects/usv-navigation.html">USV autonomous navigation</a></h3>
-          <p class="project-role"><span class="when">Oct 2023</span>Sirehna / Naval Group “Aquabot” · Robotics</p>
+          <p class="project-role"><span class="when">Oct 2023</span>Sirehna / Naval Group “Aquabot” · Robotics<span class="badge">3-month hackathon</span></p>
           <ul class="tags"><li>C++</li><li>ROS 2</li><li>Path planning</li></ul>
           <p>
             Find the target boat among islands, buoys and other traffic — then hold station thirty
@@ -236,17 +234,50 @@
         </div>
       </article>
 
-      <h3 class="subsection-title reveal">Other work</h3>
+      <hr class="projects-rule">
+
+      <!-- Personal projects ─────────────────────────────
+           Always last, whatever the date.
+           Smart Immo ─────────────────────────────────────── -->
+      <article class="project reveal">
+        <a class="project-media project-media--fig" href="projects/smart-immo.html">
+          <img src="assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre, 2021–2025" loading="lazy" width="877" height="729">
+        </a>
+        <div class="project-body">
+          <h3><a href="projects/smart-immo.html">Smart Immo — what really prices a Paris apartment</a></h3>
+          <p class="project-role"><span class="when">Jul 2026</span>Data science<span class="badge">Personal project</span></p>
+          <ul class="tags"><li>Python</li><li>Regression</li></ul>
+          <p>
+            144,000 notarised Paris sales, cleaned and enriched, turned into a valuation model that
+            lands within about 10% of the true price — and into an answer on whether the energy
+            label matters at all.
+          </p>
+          <p class="project-links">
+            <a href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
+              GitHub
+            </a>
+            <a href="assets/files/smart-immo-report.pdf" target="_blank">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
+              Report (PDF)
+            </a>
+          </p>
+          <p class="read-on"><a href="projects/smart-immo.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
+        </div>
+      </article>
+
+      <h3 class="subsection-title reveal">Machine Learning blog</h3>
       <p class="subsection-note reveal">
-        Earlier projects, and the mathematics I write up for its own sake.
+        Where I work through the machine learning and the mathematics a project page has no room
+        for — derived, not cited.
       </p>
 
       <div class="projects--secondary">
 
-      <!-- Metropolis–Hastings — also the first maths blog post ──── -->
+      <!-- Metropolis–Hastings — also the first machine learning blog post ──── -->
       <article class="project project--blog reveal">
         <div class="project-body">
-          <a class="blog-flag" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="flag-text">From the Maths Blog</span></a>
+          <a class="blog-flag" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="flag-text">From the ML Blog</span></a>
           <h4><a href="blog/metropolis-hastings.html">Metropolis–Hastings — sampling a density you cannot normalise</a></h4>
           <p class="project-role"><span class="when">Jul 2026</span>Personal project · Probability</p>
           <ul class="tags"><li>Python</li><li>Markov chain Monte Carlo</li></ul>
@@ -268,33 +299,6 @@
         </a>
       </article>
 
-      <!-- Smart Immo ─────────────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/smart-immo.html">
-          <img src="assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre, 2021–2025" loading="lazy" width="877" height="729">
-        </a>
-        <div class="project-body">
-          <h4><a href="projects/smart-immo.html">Smart Immo — what really prices a Paris apartment</a></h4>
-          <p class="project-role"><span class="when">Jul 2026</span>Personal data science project</p>
-          <ul class="tags"><li>Python</li><li>Regression</li></ul>
-          <p>
-            144,000 notarised Paris sales, cleaned and enriched, turned into a valuation model that
-            lands within about 10% of the true price — and into an answer on whether the energy
-            label matters at all.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-            <a href="assets/files/smart-immo-report.pdf" target="_blank">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-              Report (PDF)
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/smart-immo.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
 
       </div>
 

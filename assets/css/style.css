@@ -97,15 +97,14 @@ a.project-media:focus-visible { border-radius: var(--radius); outline-offset: 4p
   display: flex; align-items: center; gap: 1.25rem;
   height: 64px;
 }
-.brand-group { display: flex; align-items: center; gap: .75rem; }
 .brand {
   font-weight: 700; font-size: 1.35rem; letter-spacing: -.02em;
   color: var(--text); text-decoration: none;
 }
 .brand span { color: var(--accent); }
 
-/* The blog is a destination, not a section of the home page — so it sits with
-   the brand rather than among the anchor links on the right. */
+/* A destination rather than a section of the home page, so it sits apart from
+   the anchor links — after them, just before the theme toggle. */
 .nav-blog {
   display: inline-flex; align-items: center; gap: .4rem; white-space: nowrap;
   padding: .3rem .72rem; border-radius: 999px;
@@ -145,16 +144,20 @@ a.project-media:focus-visible { border-radius: var(--radius); outline-offset: 4p
 }
 .theme-toggle:hover { color: var(--text); border-color: var(--text-soft); }
 
-/* The blog pill costs horizontal room — tighten the bar before it wraps */
-@media (max-width: 760px) {
+/* The blog pill costs horizontal room — shorten its label, then tighten the
+   whole bar, before anything wraps */
+.nav-blog .label-short { display: none; }
+@media (max-width: 1000px) {
+  .nav-blog .label-long { display: none; }
+  .nav-blog .label-short { display: inline; }
+}
+@media (max-width: 780px) {
   .nav-inner { gap: .8rem; }
   .nav-links { gap: 1.05rem; font-size: .9rem; }
-  .brand-group { gap: .55rem; }
   .nav-blog { padding: .28rem .6rem; font-size: .76rem; }
 }
 @media (max-width: 560px) {
-  .nav-blog .label-long { display: none; }
-  .nav-links { gap: .85rem; font-size: .85rem; }
+  .nav-links { gap: .8rem; font-size: .84rem; }
 }
 .theme-toggle svg { fill: none; stroke: currentColor; stroke-width: 1.7; }
 .theme-toggle .moon { display: none; }
@@ -331,8 +334,18 @@ a.project-media:hover { border-color: var(--text-soft); box-shadow: var(--shadow
 .read-on a { text-decoration: none; }
 .read-on a:hover { text-decoration: underline; }
 
-/* ── Secondary tier of the projects section ──────────────
-   Earlier and non-robotics work: same cards, smaller figure, quieter. */
+/* Personal projects sit last whatever their date — a short rule marks the
+   break, and the card after it drops its own separator so the two do not
+   stack. */
+.projects-rule {
+  border: 0; height: 2px; width: 56px; border-radius: 2px;
+  margin: 3.2rem 0 2.4rem;
+  background: var(--accent); opacity: .45;
+}
+.projects-rule + .project { border-top: none; padding-top: 0; }
+
+/* ── Blog teaser at the foot of the projects section ─────
+   Same card, smaller figure, quieter. */
 .subsection-title {
   margin: 3.5rem 0 .4rem; padding-top: 2.5rem;
   border-top: 1px solid var(--line);
