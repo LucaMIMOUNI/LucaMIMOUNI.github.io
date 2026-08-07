@@ -97,20 +97,42 @@
 
       <h2>What we need the chain to do</h2>
       <p>
-        A chain with transition kernel \(P(x, \cdot)\) has \(\pi\) as its <strong>invariant</strong>
-        distribution when applying one step to \(\pi\) gives \(\pi\) back:
+        A chain is described by its <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-kernel">transition kernel</button><span class="gloss-bubble" role="tooltip" id="g-kernel">\(P\) turns a state into a distribution over the next state. For a state
+        \(x \in \mathbb{R}^d\) and a measurable set \(A \subseteq \mathbb{R}^d\), the number
+        \(P(x, A) \in [0,1]\) is the probability that a chain sitting at \(x\) lands somewhere
+        in \(A\) on its next step. The dot in \(P(x, \cdot)\) is the empty slot where \(A\)
+        goes: fix the starting point and what is left is an ordinary probability
+        distribution.</span></span> \(P\). It has \(\pi\) as its
+        <strong>invariant</strong> distribution when applying one step to \(\pi\) gives \(\pi\)
+        back — where \(A\) below is any measurable subset of \(\mathbb{R}^d\), that is, any
+        region you could ask the chain about:
       </p>
-      $$\int \pi(x)\,P(x, A)\,\mathrm{d}x = \pi(A),$$
+      $$\int_{\mathbb{R}^d} \pi(x)\,P(x, A)\,\mathrm{d}x \;=\; \pi(A)
+        \qquad \text{for every measurable } A \subseteq \mathbb{R}^d .$$
       <p>
-        which on a finite state space is the familiar eigenvector equation \(\pi P = \pi\) — \(\pi\)
-        is the left eigenvector of the transition matrix for eigenvalue 1. Add irreducibility and
-        aperiodicity and the convergence theorem applies: whatever the starting point,
+        On a finite state space this is the familiar eigenvector equation \(\pi P = \pi\): written
+        as a row vector, \(\pi\) is a left eigenvector of the transition matrix for the eigenvalue
+        \(1\). Add irreducibility and aperiodicity and the convergence theorem applies — whatever
+        the starting point,
       </p>
-      $$\lVert P^n(x, \cdot) - \pi \rVert_{\mathrm{TV}} \xrightarrow[n \to \infty]{} 0,$$
+      $$\big\lVert P^n(x, \cdot) - \pi \big\rVert_{\mathrm{TV}} \xrightarrow[\;n \to \infty\;]{} 0 ,$$
       <p>
-        with the ergodic theorem turning the trajectory into an estimator,
-        \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_{\pi}[f]\) almost surely. Convergence is
-        not the hard part — <em>constructing a \(P\) that admits the \(\pi\) we actually want</em> is.
+        where \(\mathrm{TV}\) is the <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-tv">total variation distance</button><span class="gloss-bubble" role="tooltip" id="g-tv">For two distributions \(\mu\) and \(\nu\),
+        \(\lVert \mu - \nu \rVert_{\mathrm{TV}} = \sup_A \lvert \mu(A) - \nu(A) \rvert\):
+        the largest disagreement they can have about any single event. It is \(0\) exactly when
+        the two are the same distribution, and \(1\) when they live on disjoint regions. Saying
+        it tends to \(0\) is therefore the strongest reasonable sense of "the chain forgets where
+        it started".</span></span>, and \(P^n(x,\cdot)\) is the law of the
+        chain after \(n\) steps from \(x\). The <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-ergodic">ergodic theorem</button><span class="gloss-bubble" role="tooltip" id="g-ergodic">For an irreducible chain with invariant distribution \(\pi\), the average
+        of a function along <em>one</em> trajectory converges to its average under \(\pi\):
+        \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_\pi[f]\). It is the law of large
+        numbers with the independence assumption dropped — successive samples are correlated, and
+        the time average still finds the right limit.</span></span> then turns the trajectory
+        into an estimator, \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_{\pi}[f]\)
+        <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-as">almost surely</button><span class="gloss-bubble" role="tooltip" id="g-as">The convergence holds on a set of trajectories of probability \(1\). Exceptional
+        trajectories where it fails may exist, but they are collectively so rare that they carry
+        no probability at all.</span></span>. Convergence is not the hard part —
+        <em>constructing a \(P\) that admits the \(\pi\) we actually want</em> is.
       </p>
 
       <h2>Detailed balance</h2>
@@ -121,24 +143,39 @@
       </p>
       $$\pi(x)\,P(x, y) = \pi(y)\,P(y, x) \qquad \forall x, y$$
       <p>
-        It implies invariance in one line — integrate over \(x\), use that \(P(y, \cdot)\) is a
-        probability distribution, and \(\pi(y)\) comes straight back out:
+        It implies invariance in one line — integrate both sides over \(x\), and \(\pi(y)\) comes
+        straight back out:
       </p>
-      $$\int \pi(x) P(x,y)\,\mathrm{d}x = \pi(y) \int P(y,x)\,\mathrm{d}x = \pi(y).$$
+      $$\int \pi(x)\,P(x,y)\,\mathrm{d}x
+        \;=\; \pi(y) \underbrace{\int P(y,x)\,\mathrm{d}x}_{\textstyle =\,1\;:\;
+        P(y,\cdot)\ \text{is a probability}}
+        \;=\; \pi(y).$$
 
       <h2>The Metropolis–Hastings kernel</h2>
       <p>
         Pick any <strong>proposal</strong> \(q(y \mid x)\) that is easy to sample from — here an
-        isotropic Gaussian centred on the current point. Draw \(y \sim q(\cdot \mid x)\) and accept
-        it with probability
+        <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-iso">isotropic Gaussian</button><span class="gloss-bubble" role="tooltip" id="g-iso">Same variance in every direction and no correlation between coordinates:
+        \(\varepsilon \sim \mathcal{N}(0, \sigma^2 I)\). Its level sets are spheres, so the
+        proposal has no preferred direction — a step is exactly as likely to go one way as any
+        other, and only its length is random.<svg class="gloss-fig" viewBox="0 0 130 130" role="img" aria-label="Concentric circular level sets around a centre point: the same spread in every direction"><line class="gl-axis" x1="8" y1="65" x2="122" y2="65"/><line class="gl-axis" x1="65" y1="8" x2="65" y2="122"/><circle class="gl-ring" cx="65" cy="65" r="17"/><circle class="gl-ring" cx="65" cy="65" r="31"/><circle class="gl-ring" cx="65" cy="65" r="45"/><circle class="gl-dot" cx="65" cy="65" r="3.2"/></svg></span></span> centred on the
+        current point. Draw \(y \sim q(\cdot \mid x)\) and accept it with probability
       </p>
       $$\alpha(x, y) = \min\left(1,\; \frac{\pi(y)\,q(x \mid y)}{\pi(x)\,q(y \mid x)}\right),$$
       <p>
-        otherwise stay put and record the current state a second time. The kernel that results is
-        a move part plus an atom at \(x\):
+        otherwise stay put and record the current state a second time. Those are the only two
+        things that can happen in a step, so the kernel is the sum of the two:
       </p>
-      $$P(x, \mathrm{d}y) = q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y \;+\; r(x)\,\delta_x(\mathrm{d}y),
-      \qquad r(x) = 1 - \int q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y.$$
+      $$P(x, \mathrm{d}y) \;=\;
+        \underbrace{q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y}_{\textstyle \substack{\text{move: propose } y \\ \text{and accept it}}}
+        \;+\;
+        \underbrace{r(x)\,\delta_x(\mathrm{d}y)}_{\textstyle \substack{\text{stay: propose anything} \\ \text{and reject it}}}$$
+      <p>
+        The first term spreads probability over where the chain could jump to. The second is an
+        <em>atom</em>: \(\delta_x\) is the point mass at \(x\), which puts all its probability on
+        the single outcome "you did not move", and \(r(x)\) is how much probability that outcome
+        carries — exactly the mass left over once every accepted move is accounted for:
+      </p>
+      $$r(x) = 1 - \int q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y .$$
       <p>
         Detailed balance now holds <em>by construction</em>. For \(x \neq y\), using
         \(a\min(1, b/a) = \min(a,b)\):
@@ -170,7 +207,16 @@
         and explores the rest of the distribution.
       </p>
       <p>
-        The target here is a Boltzmann density built on a classic multi-modal test surface,
+        The target here is a <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-boltz">Boltzmann density</button><span class="gloss-bubble" role="tooltip" id="g-boltz">Write the surface as \(f(x,y) = -(x^2 + y^2 + 10\sin x \cos y)\) and set
+        \(\pi_T \propto \exp\!\big(f/T\big)\). With a symmetric proposal the acceptance ratio is
+        \(\alpha = \min\big(1, \pi_T(y)/\pi_T(x)\big)\), and since
+        \(\pi_T(y)/\pi_T(x) = \exp\!\big(f(y)/T\big)\big/\exp\!\big(f(x)/T\big)\), the normalising
+        constant divides out and
+        \(\alpha = \min\big(1, \exp\!\big[(f(y)-f(x))/T\big]\big)\) — the Metropolis criterion of
+        simulated annealing. At \(T = 1\) that is exactly the rule the code runs. As
+        \(T \to 0\) the exponential of any negative difference collapses to \(0\), only uphill
+        moves survive, and the chain stops sampling \(\pi\) and concentrates on
+        \(\arg\max f\).</span></span> built on a classic multi-modal test surface,
         \(\pi(x,y) \propto \exp\big(-(x^2 + y^2 + 10\sin x \cos y)\big)\): multi-modal, unnormalised,
         with a \(Z\) nobody wants to write down. Written this way the acceptance rule is also exactly
         that of <strong>simulated annealing</strong> at temperature \(T = 1\) — annealing just lets

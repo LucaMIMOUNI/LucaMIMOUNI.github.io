@@ -618,6 +618,52 @@ figure.fig figcaption {
 
 .wondering { font-style: normal; margin-left: .15em; }
 
+/* ── Glossary bubbles ────────────────────────────────────
+   A real <button>, so the bubble opens on keyboard focus and on touch as
+   well as hover, and aria-describedby ties the two together. The bubble is
+   hidden with visibility rather than display:none — MathJax has to be able
+   to measure the equations inside it. */
+.gloss-wrap { position: relative; display: inline; }
+.gloss {
+  font: inherit; color: inherit; padding: 0; margin: 0;
+  background: none; border: 0;
+  border-bottom: 1px dashed var(--accent);
+  cursor: help; text-align: left;
+}
+.gloss:hover { color: var(--accent); }
+
+.gloss-bubble {
+  position: absolute; bottom: calc(100% + .55rem); left: 50%;
+  transform: translate(-50%, .25rem);
+  z-index: 20; width: max-content; max-width: min(30rem, 84vw);
+  padding: .85rem 1rem;
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--bg-card); box-shadow: var(--shadow);
+  color: var(--text-soft); font-size: .88rem; line-height: 1.55;
+  text-align: left; white-space: normal;
+  opacity: 0; visibility: hidden;
+  transition: opacity .16s ease, transform .16s ease, visibility .16s;
+}
+.gloss-wrap:hover > .gloss-bubble,
+.gloss:focus-visible ~ .gloss-bubble,
+.gloss:focus ~ .gloss-bubble {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+}
+.gloss-bubble em { color: var(--text); font-style: italic; }
+
+/* Small schema inside a bubble */
+.gloss-fig { display: block; width: 118px; height: auto; margin: .7rem auto 0; }
+.gloss-fig .gl-axis { stroke: var(--line); stroke-width: 1; }
+.gloss-fig .gl-ring { fill: none; stroke: var(--accent); stroke-width: 1.3; opacity: .55; }
+.gloss-fig .gl-dot  { fill: var(--accent); }
+
+@media (max-width: 640px) {
+  .gloss-bubble { left: 0; transform: translate(0, .25rem); max-width: min(22rem, 88vw); }
+  .gloss-wrap:hover > .gloss-bubble,
+  .gloss:focus-visible ~ .gloss-bubble,
+  .gloss:focus ~ .gloss-bubble { transform: translate(0, 0); }
+}
+
 /* ── Numbered references ─────────────────────────────── */
 .refs {
   max-width: 68ch; margin: 1.4rem 0 0; padding-left: 1.5rem;
