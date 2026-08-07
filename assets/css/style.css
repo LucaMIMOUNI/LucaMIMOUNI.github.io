@@ -620,48 +620,64 @@ figure.fig figcaption {
 
 /* ── Glossary bubbles ────────────────────────────────────
    A real <button>, so the bubble opens on keyboard focus and on touch as
-   well as hover, and aria-describedby ties the two together. The bubble is
-   hidden with visibility rather than display:none — MathJax has to be able
-   to measure the equations inside it. */
-.gloss-wrap { position: relative; display: inline; }
+   well as hover, and aria-describedby ties the two together. Hidden with
+   visibility rather than display:none — MathJax has to be able to measure
+   the equations inside it.
+
+   The paragraph is the positioning context, not the word: the bubble then
+   always lands against the right edge of the text column instead of
+   wandering with wherever the term happens to fall in its line. */
+.post-body p { position: relative; }
+.gloss-wrap { display: inline; }
+
 .gloss {
-  font: inherit; color: inherit; padding: 0; margin: 0;
-  background: none; border: 0;
-  border-bottom: 1px dashed var(--accent);
+  font: inherit; font-weight: 500;
+  color: var(--accent);
+  padding: 0 .1em; margin: 0;
+  background: none; border: 0; border-radius: 4px;
   cursor: help; text-align: left;
+  transition: background .16s ease;
 }
-.gloss:hover { color: var(--accent); }
+.gloss:hover, .gloss:focus-visible {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+}
 
 .gloss-bubble {
-  position: absolute; bottom: calc(100% + .55rem); left: 50%;
-  transform: translate(-50%, .25rem);
-  z-index: 20; width: max-content; max-width: min(30rem, 84vw);
+  position: absolute; top: 0; left: 100%;
+  margin-left: 1.75rem;
+  z-index: 20; width: 19rem;
   padding: .85rem 1rem;
   border: 1px solid var(--line); border-radius: 10px;
   background: var(--bg-card); box-shadow: var(--shadow);
-  color: var(--text-soft); font-size: .88rem; line-height: 1.55;
+  color: var(--text-soft); font-size: .85rem; line-height: 1.55;
   text-align: left; white-space: normal;
-  opacity: 0; visibility: hidden;
+  opacity: 0; visibility: hidden; transform: translateX(.35rem);
   transition: opacity .16s ease, transform .16s ease, visibility .16s;
 }
 .gloss-wrap:hover > .gloss-bubble,
 .gloss:focus-visible ~ .gloss-bubble,
 .gloss:focus ~ .gloss-bubble {
-  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  opacity: 1; visibility: visible; transform: translateX(0);
 }
 .gloss-bubble em { color: var(--text); font-style: italic; }
 
 /* Small schema inside a bubble */
-.gloss-fig { display: block; width: 118px; height: auto; margin: .7rem auto 0; }
+.gloss-fig { display: block; width: 112px; height: auto; margin: .7rem auto 0; }
 .gloss-fig .gl-axis { stroke: var(--line); stroke-width: 1; }
 .gloss-fig .gl-ring { fill: none; stroke: var(--accent); stroke-width: 1.3; opacity: .55; }
 .gloss-fig .gl-dot  { fill: var(--accent); }
 
-@media (max-width: 640px) {
-  .gloss-bubble { left: 0; transform: translate(0, .25rem); max-width: min(22rem, 88vw); }
+/* Below roughly 1040px there is no right margin left to put it in, so the
+   bubble goes back over the paragraph rather than off the screen. */
+@media (max-width: 1040px) {
+  .gloss-bubble {
+    top: auto; bottom: calc(100% + .5rem); left: 0;
+    margin-left: 0; width: min(28rem, 100%);
+    transform: translateY(.3rem);
+  }
   .gloss-wrap:hover > .gloss-bubble,
   .gloss:focus-visible ~ .gloss-bubble,
-  .gloss:focus ~ .gloss-bubble { transform: translate(0, 0); }
+  .gloss:focus ~ .gloss-bubble { transform: translateY(0); }
 }
 
 /* ── Numbered references ─────────────────────────────── */
