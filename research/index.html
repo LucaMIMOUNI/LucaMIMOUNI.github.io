@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Research — Luca Mimouni</title>
-<meta name="description" content="Where I stand on robot learning: what published evaluation protocols measure, whether learned world models can replace a simulator on cloth, and what structural priors actually buy on deformable objects.">
-<meta property="og:title" content="Research — Luca Mimouni">
-<meta property="og:description" content="Where I stand on robot learning: what published evaluation protocols measure, whether learned world models can replace a simulator on cloth, and what structural priors actually buy on deformable objects.">
+<title>Where I stand — Luca Mimouni</title>
+<meta name="description" content="I spent a year building, then deploying — or more accurately, trying to deploy — robot learning for manipulation in an industrial setting. What I mostly took away is how far we still have to walk before physical AI can actually be deployed.">
+<meta property="og:title" content="Where I stand — Luca Mimouni">
+<meta property="og:description" content="I spent a year building, then deploying — or more accurately, trying to deploy — robot learning for manipulation in an industrial setting. What I mostly took away is how far we still have to walk before physical AI can actually be deployed.">
 <meta property="og:url" content="https://lucamimouni.github.io/research/">
 <meta property="og:site_name" content="Luca Mimouni">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
-<meta property="og:image:alt" content="Where I stand on robot learning: what published evaluation protocols measure, whether learned world models can replace a simulator on cloth, and what structural priors actually buy on deformable objects.">
+<meta property="og:image:alt" content="Luca Mimouni">
 <meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary">
@@ -49,190 +49,343 @@
   <div class="wrap">
 
     <header class="post-head">
-      <p class="post-meta">Robot learning<span class="sep">·</span>Deformable manipulation</p>
+      <p class="post-meta">Robot learning<span class="sep">·</span>Physical AI</p>
       <h1>Where I stand</h1>
       <p class="post-lede">
-        The field has converged on one pipeline for manipulation. I spent a year running it on
-        real hardware, outside a lab. This is what I think is still open inside it, and where I
-        disagree with the most credible alternative.
+        I spent a year building, then deploying — or more accurately, trying to deploy — robot
+        learning for manipulation in an industrial setting. What I mostly took away is how far we
+        still have to walk before physical AI can actually be deployed. This is where I stand on
+        that problem, and which axes I think we should take to make it work.
       </p>
     </header>
 
     <div class="post-body">
 
-      <h2>Position</h2>
+      <h2>Where the field is today</h2>
       <p>
-        Everyone has converged on the same recipe: imitation learning for the prior, then
-        reinforcement learning on real hardware. Physical Intelligence, the LeRobot community,
-        Generalist AI and Dyna Robotics differ in emphasis, not in structure. The numbers that
-        come out of it are striking — a thousand successful episodes out of a thousand, seven
-        hours of operation without a failure, one model covering many tasks — and yet there is
-        still no learned policy running on a factory floor. Every one of those results comes from
-        a predefined evaluation protocol: fixed lighting, known objects, a human deciding when
-        the episode ends. The same algorithm swings wildly with tuning, data volume, data quality
-        and training budget, so a published number describes one setup on one day. I do not think
-        the interesting questions sit beside this pipeline. They sit inside it.
+        A large number of well-funded companies now set expectations for the field. The ones I
+        follow most closely: Physical Intelligence, whose generalist vision-language-action
+        policies now add reinforcement learning from on-robot experience to close the last few
+        percent <a href="#ref-1">[1]</a>; Generalist AI, whose dexterity results are the most
+        impressive I have seen; and, on the open-source side, Hugging Face's LeRobot, which is the
+        reason a student with a €400 arm can run the same class of policy as a funded lab.
+        Academic work reports the same shape of result — RL-100 <a href="#ref-2">[2]</a> among
+        others: imitation for the prior, reinforcement learning on hardware to finish.
+      </p>
+      <!-- TODO Luca : ajoute ici les autres entreprises que tu suis. Le nom
+           "Rhoda AI" que tu m'as donné n'existe pas à ma connaissance —
+           vérifie l'orthographe avant de l'ajouter. -->
+      <p>
+        The numbers coming out of this are striking. Above 99% success. More than 24 hours of
+        unattended operation. Zero-shot transfer to tasks with only a handful of demonstrations.
+      </p>
+      <p>
+        So there we are. Manipulation is solved, physical AI works, and we can all move on to the
+        next topic.
+      </p>
+      <p>
+        Then where are the AI-powered robots in the industry?
       </p>
 
-      <h2>Open questions</h2>
+      <h2>The closest anyone has come</h2>
       <p>
-        All three come back to data. There are four serious answers to that wall: use the data
-        better by re-weighting demonstrations on learned progress; generate it inside a learned
-        world model; collect it elsewhere, from internet video; or need less of it by putting
-        known structure into the model. Video is the recipe that scaled language models, and it
-        now has a robotics form — Masquerade recovers 3-D hand poses from human video, inpaints
-        the arms and overlays a rendered bimanual robot; Phantom is the radical version, with no
-        robot data at all. But video gives outcomes and never commanded actions: no
+        For me, Dyna Robotics has come closest to a real deployment. Their public result is a
+        continuous 24-hour run folding over 800 napkins to restaurant production standards, with a
+        99.4% success rate and no human intervention <a href="#ref-3">[3]</a>. That is not a
+        benchmark score; it is a shift, in a commercial setting, on a task a person is paid to do.
+      </p>
+      <p>
+        What I find more valuable than the number is that they publish the road to it. Their own
+        account runs week by week: a base model that completes a single fold but falls apart after
+        five minutes; then one hour unaided, with compounding errors it cannot recover from; then
+        eight hours, at six or seven napkins an hour; then a first 24-hour run at low quality; and
+        only by the sixth week, sustained 24-hour operation at production quality
+        <a href="#ref-3">[3]</a>. Almost none of that appears in a paper. All of it is what
+        deployment actually looks like.
+      </p>
+      <p>
+        And even at the end of that road, the robot runs at roughly 60% of human throughput, on one
+        task, in a setting chosen for it. Napkin folding is also not an accepted benchmark — there
+        is no third party against whom the figure can be compared. This is not a criticism of Dyna,
+        who are further along than anyone. It is an illustration that the distance between a
+        headline result and a deployed system is made of things the headline does not report.
+      </p>
+      <!-- TODO Luca : tu m'as parlé d'une tâche "laundry towel stacking sur
+           un an". Le résultat public que j'ai pu vérifier est le run de 24h
+           sur les serviettes de restaurant, plus des déploiements en
+           blanchisserie mentionnés séparément. Vérifie avant d'ajouter la
+           version linge, et donne-moi la source. -->
+
+      <h2>Four walls</h2>
+      <p>
+        Four things stand between a result and a system that runs on its own. None of them is a
+        tuning problem.
+      </p>
+      <p>
+        <strong>Generalisation.</strong> Take a state-of-the-art policy zero-shot into a factory it
+        has never seen: what success rate survives, and how much data does it take to get back to
+        the figure in the paper?
+      </p>
+      <p>
+        <strong>Adaptability.</strong> A case that never appeared in training will appear on the
+        floor. Can the policy handle it, or does it fail without signalling that it has failed?
+      </p>
+      <p>
+        <strong>Speed.</strong> A high success rate is not sufficient. A policy that works at a
+        fraction of a human operator's throughput has not replaced the operator.
+      </p>
+      <p>
+        <strong>Data.</strong> Months of collection, terabytes of it, and a GPU cluster. If that is
+        what a working system costs, it is not obvious the system is a success.
+      </p>
+      <p>
+        The fourth wall is the one the other three lean on, so it is where I would start.
+      </p>
+
+      <figure class="fig diagram">
+        <svg class="diagram-wide" viewBox="0 0 760 420" role="img" aria-labelledby="fig1a-t">
+          <title id="fig1a-t">Four walls between a published result and a system that runs on its own — generalisation, adaptability, speed and data — all pointing at working outside the lab. Data is highlighted as the one the page goes on to treat.</title>
+          <defs>
+            <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" class="d-head"/>
+            </marker>
+            <marker id="ahk1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" class="d-head d-head--key"/>
+            </marker>
+          </defs>
+          <line class="d-arrow" x1="222" y1="82"  x2="282" y2="176" marker-end="url(#ah1)"/>
+          <line class="d-arrow" x1="538" y1="82"  x2="478" y2="176" marker-end="url(#ah1)"/>
+          <line class="d-arrow" x1="222" y1="338" x2="282" y2="244" marker-end="url(#ah1)"/>
+          <line class="d-arrow d-arrow--key" x1="538" y1="338" x2="478" y2="244" marker-end="url(#ahk1)"/>
+
+          <rect class="d-box" x="30"  y="40"  width="190" height="56" rx="10"/>
+          <text class="d-label" x="125" y="74">Generalisation</text>
+
+          <rect class="d-box" x="540" y="40"  width="190" height="56" rx="10"/>
+          <text class="d-label" x="635" y="74">Speed</text>
+
+          <rect class="d-box" x="30"  y="324" width="190" height="56" rx="10"/>
+          <text class="d-label" x="125" y="358">Adaptability</text>
+
+          <rect class="d-box d-box--key" x="540" y="324" width="190" height="56" rx="10"/>
+          <text class="d-label d-label--key" x="635" y="358">Data</text>
+
+          <rect class="d-box d-box--hub" x="280" y="170" width="200" height="80" rx="12"/>
+          <text class="d-label" x="380" y="203">Working outside</text>
+          <text class="d-label" x="380" y="227">the lab</text>
+        </svg>
+
+        <svg class="diagram-narrow" viewBox="0 0 300 412" role="img" aria-labelledby="fig1b-t">
+          <title id="fig1b-t">The same four walls — generalisation, adaptability, speed and data — stacked, all leading to working outside the lab.</title>
+          <defs>
+            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" class="d-head"/>
+            </marker>
+            <marker id="ahk2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0 0 L10 5 L0 10 z" class="d-head d-head--key"/>
+            </marker>
+          </defs>
+          <line class="d-arrow" x1="150" y1="58"  x2="150" y2="80"  marker-end="url(#ah2)"/>
+          <line class="d-arrow" x1="150" y1="134" x2="150" y2="156" marker-end="url(#ah2)"/>
+          <line class="d-arrow" x1="150" y1="210" x2="150" y2="232" marker-end="url(#ah2)"/>
+          <line class="d-arrow d-arrow--key" x1="150" y1="286" x2="150" y2="320" marker-end="url(#ahk2)"/>
+
+          <rect class="d-box" x="30" y="10"  width="240" height="48" rx="10"/>
+          <text class="d-label" x="150" y="39">Generalisation</text>
+
+          <rect class="d-box" x="30" y="86"  width="240" height="48" rx="10"/>
+          <text class="d-label" x="150" y="115">Adaptability</text>
+
+          <rect class="d-box" x="30" y="162" width="240" height="48" rx="10"/>
+          <text class="d-label" x="150" y="191">Speed</text>
+
+          <rect class="d-box d-box--key" x="30" y="238" width="240" height="48" rx="10"/>
+          <text class="d-label d-label--key" x="150" y="267">Data</text>
+
+          <rect class="d-box d-box--hub" x="30" y="326" width="240" height="72" rx="12"/>
+          <text class="d-label" x="150" y="355">Working outside</text>
+          <text class="d-label" x="150" y="379">the lab</text>
+        </svg>
+        <figcaption>
+          The four walls all lean on the fourth. Data is where the rest of this page goes.
+        </figcaption>
+      </figure>
+
+      <h2>The data wall, and the bitter lesson</h2>
+      <p>
+        We would like an elegant answer: the right inductive bias, the right architecture,
+        generalisation from a hundred demonstrations. I have come to think that hope runs into the
+        bitter lesson <a href="#ref-4">[4]</a>. It is not reasonable to ask a model to behave
+        correctly over a region of the data space it has never seen, and asking it more cleverly
+        does not change that. Structure buys efficiency at the margin. It does not remove the
+        requirement.
+      </p>
+      <p>
+        So the requirement stands: manipulation needs a great deal of data, and teleoperated
+        demonstrations do not scale — every hour of collection is an hour of robot time. The
+        question is not how to avoid the requirement but where else the data can come from. Two
+        routes look serious to me.
+      </p>
+
+      <h3>Route one — turn human video into usable robot data</h3>
+      <p>
+        Internet video is the resource that scaled language models, and it now has a robotics form.
+        The naive version does not work: video gives outcomes and never commanded actions, with no
         proprioception, no forces, and a human hand that is not a gripper — weakest exactly where
-        folding is hardest, at fine contact. The three questions below are the ones I would want
-        to attack.
+        folding is hardest, at fine contact.
+      </p>
+      <p>
+        The work I find convincing does not train on video, it converts it. Phantom edits human
+        video into robot-compatible demonstrations and trains policies with no robot data at all
+        <a href="#ref-5">[5]</a>. Masquerade extends this: it recovers 3-D hand poses, inpaints the
+        human arms, and overlays a rendered bimanual robot tracking the recovered end-effector
+        trajectories, pre-training on edited frames before a small number of robot demonstrations
+        per task <a href="#ref-6">[6]</a>.
+      </p>
+      <p>
+        A more recent result pushes further. Chen et al. learn embodiment-agnostic action, dynamics
+        and value representations from human video, then use them to correct the robot's own failed
+        rollouts, raising success from 40% to 81% across seven real-world manipulation tasks on two
+        different platforms <a href="#ref-7">[7]</a>. What matters there is not the number but the
+        loop: failures become supervision. A deployed system generates those for free, and
+        currently throws them away.
       </p>
 
-      <h3>What evaluation protocols actually measure</h3>
+      <h3>Route two — train inside a learned world model</h3>
       <p>
-        A published success rate is measured under a protocol its authors chose, and the choice
-        is rarely the interesting part of the paper. I would like to know what those numbers
-        predict about the same policy dropped somewhere it has never run: what success rate
-        survives zero-shot into a real production setting, and how much data it takes to reach
-        the figure in the paper. Success rate is also not the only axis that decides whether a
-        policy is usable — one that succeeds at a fraction of a human operator's throughput has
-        not solved the task either, and neither has one that fails silently on a case it never
-        saw in training.
+        The other route is to stop paying for robot time. Simulation was supposed to do this, and
+        for locomotion it largely has. For manipulation it does not: sim-to-real breaks precisely on
+        contact, and thin-shell dynamics — cloth — are both slow to compute and wrong once computed.
+      </p>
+      <p>
+        A world model removes the physics engine rather than trying to fix it. The Dreamer line
+        established that a policy can be learned entirely inside a learned latent model instead of
+        an environment <a href="#ref-8">[8]</a>. The more recent shift is to predict rather than
+        reconstruct: DINO-WM plans zero-shot on frozen pre-trained visual features without rendering
+        a pixel <a href="#ref-9">[9]</a>, and LeWorldModel learns an action-conditioned model
+        end-to-end from pixels with no reconstruction loss and no frozen encoder, at 15M parameters
+        and up to 48× faster planning <a href="#ref-10">[10]</a>.
+      </p>
+      <p>
+        This is the direction I find most interesting in the field, and it is also the one I cannot
+        use yet. LeWorldModel is evaluated on Two-Room, Reacher, Push-T and OGBench-Cube
+        <a href="#ref-11">[11]</a> — small, clean, simulated environments. There is no real-robot
+        task in the evaluation, and by the authors' own account generalisation to large-scale 3D
+        robotics, real robot data or natural video has not been demonstrated. That is a fair
+        position for work this recent, and it is why my interest is genuine rather than sceptical:
+        the line is young enough that its ceiling is unknown. But promising and ready for a factory
+        are different claims, and I would rather be among the people closing that distance than
+        among those assuming it will close.
       </p>
 
-      <h3>Whether a learned world model can replace a simulator</h3>
+      <figure class="fig diagram">
+        <svg class="diagram-wide" viewBox="0 0 760 300" role="img" aria-labelledby="fig2a-t">
+          <title id="fig2a-t">Two routes out of the data wall. Left: turning human video into robot data — Phantom, Masquerade, DGAC. Right: learned world models — Dreamer, DINO-WM, LeWorldModel, evaluated on simulated benchmarks only so far.</title>
+          <rect class="d-box d-box--hub" x="40" y="16" width="300" height="46" rx="10"/>
+          <text class="d-label" x="190" y="45">Human video → robot data</text>
+          <a href="#ref-5"><rect class="d-box d-box--item" x="40" y="82"  width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="190" y="109">Phantom</text></a>
+          <a href="#ref-6"><rect class="d-box d-box--item" x="40" y="136" width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="190" y="163">Masquerade</text></a>
+          <a href="#ref-7"><rect class="d-box d-box--item" x="40" y="190" width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="190" y="217">DGAC</text></a>
+
+          <rect class="d-box d-box--hub" x="420" y="16" width="300" height="46" rx="10"/>
+          <text class="d-label" x="570" y="45">Learned world models</text>
+          <a href="#ref-8"><rect class="d-box d-box--item" x="420" y="82"  width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="570" y="109">Dreamer</text></a>
+          <a href="#ref-9"><rect class="d-box d-box--item" x="420" y="136" width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="570" y="163">DINO-WM</text></a>
+          <a href="#ref-10"><rect class="d-box d-box--item" x="420" y="190" width="300" height="44" rx="9"/>
+            <text class="d-label d-label--link" x="570" y="217">LeWorldModel</text></a>
+          <text class="d-note" x="570" y="258">simulated benchmarks only, so far</text>
+        </svg>
+
+        <svg class="diagram-narrow" viewBox="0 0 300 540" role="img" aria-labelledby="fig2b-t">
+          <title id="fig2b-t">The same two routes, stacked. Turning human video into robot data — Phantom, Masquerade, DGAC — then learned world models — Dreamer, DINO-WM, LeWorldModel, evaluated on simulated benchmarks only so far.</title>
+          <rect class="d-box d-box--hub" x="20" y="10" width="260" height="46" rx="10"/>
+          <text class="d-label" x="150" y="39">Human video → robot data</text>
+          <a href="#ref-5"><rect class="d-box d-box--item" x="20" y="72"  width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="98">Phantom</text></a>
+          <a href="#ref-6"><rect class="d-box d-box--item" x="20" y="124" width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="150">Masquerade</text></a>
+          <a href="#ref-7"><rect class="d-box d-box--item" x="20" y="176" width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="202">DGAC</text></a>
+
+          <rect class="d-box d-box--hub" x="20" y="266" width="260" height="46" rx="10"/>
+          <text class="d-label" x="150" y="295">Learned world models</text>
+          <a href="#ref-8"><rect class="d-box d-box--item" x="20" y="328" width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="354">Dreamer</text></a>
+          <a href="#ref-9"><rect class="d-box d-box--item" x="20" y="380" width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="406">DINO-WM</text></a>
+          <a href="#ref-10"><rect class="d-box d-box--item" x="20" y="432" width="260" height="42" rx="9"/>
+            <text class="d-label d-label--link" x="150" y="458">LeWorldModel</text></a>
+          <text class="d-note" x="150" y="498">simulated benchmarks only, so far</text>
+        </svg>
+        <figcaption>
+          Two routes out of the data wall. Each name links to its reference below.
+        </figcaption>
+      </figure>
+
+      <h2>And underneath all of it: measurement</h2>
       <p>
-        Simulators are least reliable exactly where cloth lives: thin-shell contact is slow to
-        compute and inaccurate once it finishes. A learned world model removes the physics engine
-        altogether — DINO-WM plans zero-shot on frozen visual features without one. The results
-        so far are modest, and there is nothing convincing on deformables yet, but the line is
-        very recent and it may simply be too early to judge. It is also the only route I know of
-        that makes robot time cheap. The question is whether it holds up precisely where the
-        simulator fails, rather than on the rigid benchmarks where the simulator was already fine.
+        Everything above depends on trusting a reported number, and in robotics that is harder than
+        it looks.
+      </p>
+      <p>
+        I have watched the same model lose half its success rate between morning and evening,
+        because the light in the room changed. I have watched another drop to zero the day we
+        swapped the table it had been trained on — same task, same objects, same policy. Neither
+        failure appears anywhere in a success rate, and neither is unusual.
+      </p>
+      <p>
+        This is why I read published figures cautiously. A success rate is measured under a protocol
+        its authors chose — fixed lighting, known objects, a human deciding when the episode ends —
+        and the choice of protocol is rarely the part of the paper anyone discusses. Success rate is
+        also not the only axis that matters: a policy running at a fraction of human throughput has
+        not solved the task, and one that cannot recover on its own will be a problem for the
+        industrial using it.
+      </p>
+      <p>
+        So from my point of view, it would be a priority to build an evaluation setup where external
+        perturbations are part of the protocol rather than controlled away — where lighting,
+        surfaces, object variation and recovery from failure are measured, not held fixed. Until a
+        number means something to someone who did not run the experiment, I do not think the
+        questions above can be answered.
       </p>
 
-      <h3>What structure actually buys on deformable objects</h3>
-      <p>
-        Putting in what we already know — geometry, kinematics, constraints — instead of letting
-        the network infer everything from examples is the only route to data efficiency that does
-        not go through more data. On rigid objects the case has been argued and measured. On
-        deformable objects it has not been measured at all. That gap is the one I would most like
-        to close, and the section below is why I am not yet convinced it closes in structure's
-        favour.
-      </p>
-
-      <h2>What I work on</h2>
-      <p>
-        For the past year I have worked on bimanual manipulation of garments on real hardware, in
-        an industrial setting rather than a lab. Four things make it hard, and none of them is an
-        engineering detail. A garment has <strong>no compact state</strong>: there is no canonical
-        pose to estimate, so the representations that carry rigid pick-and-place have nothing to
-        attach to. It <strong>occludes itself</strong> constantly — how many layers sit under the
-        gripper is invisible to every camera in the cell. <strong>Simulators get the contact
-        wrong</strong>, because thin-shell dynamics are both slow and inaccurate. And there is
-        <strong>no clean reset</strong>: the object deforms irreversibly, so no two trials start
-        from the same state, which quietly removes the i.i.d. assumption that most of the theory
-        rests on.
-      </p>
-      <!-- TODO (NDA): the deck describes the collection-to-deployment pipeline stage by stage
-           (teleop → imitation → reward annotation → offline RL → online RL). Removed here.
-           Decide yourself whether any of it belongs on a public page. -->
-      <!-- TODO (NDA): removed the demonstration count, the number and type of camera views, and
-           the rollout count behind the folding result. -->
-      <!-- TODO (NDA): removed the team composition and the towel-folding video. -->
-
-      <h2>Where I disagree</h2>
-      <p>
-        Structural priors — putting known symmetry, geometry or constraints into the model rather
-        than letting the network infer them — are the position I take most seriously against my
-        own. So here are my doubts, and what would settle them.
-      </p>
-      <p>
-        <a href="https://arxiv.org/abs/2407.01812" target="_blank" rel="noopener">Equivariant
-        Diffusion Policy</a> reports a large gain over Diffusion Policy at equal data. But it is
-        measured mostly in simulation, on rigid objects, with real-robot validation on a single
-        arm doing pick-and-place. That is a long way from bimanual cloth, and the distance is
-        exactly where I would expect the advantage to erode.
-      </p>
-      <p>
-        Rigid is not deformable. For a rigid object, pose accounts for most of the variability, so
-        a group symmetry captures most of the problem in one stroke. A garment's variability is
-        <em>configurational</em> instead: a crumpled towel is not a rotated towel, and no symmetry
-        group relates the two.
-      </p>
-      <p>
-        Constraint learning defines what to avoid. Methods that infer constraints from
-        demonstrations learn feasibility, and they are evaluated on whether the resulting policy
-        stays safe — inverse RL learns the reward, constraint learning learns what is allowed.
-        That is a real answer to a real problem. But folding is hard because of what to
-        <em>do</em>, not because of what to avoid, so the formulation is aimed at a different
-        failure from the one I keep hitting.
-      </p>
-      <p>
-        And do priors travel? A symmetry is task-independent; a learned constraint is partly task-
-        and embodiment-specific. Changing the task may mean changing the prior, which puts back
-        some of the cost the prior was meant to remove.
-      </p>
-      <p>
-        None of this says structure is the wrong bet. It says that on deformable objects nobody
-        has measured what structure actually buys — and until someone has, I would rather treat
-        it as an open question than as a settled advantage.
-      </p>
-
-      <h2>Reading</h2>
-      <p>
-        The work that situates the position above, rather than a bibliography.
-      </p>
-      <ul class="reading">
-        <li>
-          <a href="https://arxiv.org/abs/2511.14759" target="_blank" rel="noopener">π*0.6</a>
-          <span>— a VLA that learns from on-robot experience. Physical Intelligence, 2025.
-          <a href="https://pi.website/blog/pistar06" target="_blank" rel="noopener">Blog post</a>.</span>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2510.14830" target="_blank" rel="noopener">RL-100</a>
-          <span>— imitation, then offline, then online RL on real hardware. Lei et al.,
-          <i>Science Robotics</i>, 2026.
-          <a href="https://lei-kun.github.io/RL-100" target="_blank" rel="noopener">Project page</a>.</span>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2509.25358" target="_blank" rel="noopener">SARM</a>
-          <span>— stage-aware reward modelling, used to re-weight behaviour cloning. Chen et al.,
-          ICLR 2026.
-          <a href="https://qianzhong-chen.github.io/sarm.github.io" target="_blank" rel="noopener">Project page</a>.</span>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2407.01812" target="_blank" rel="noopener">Equivariant Diffusion Policy</a>
-          <span>— the structural-prior result I argue with above. Wang et al., CoRL 2024.</span>
-        </li>
-        <li>
-          <a href="https://arxiv.org/abs/2506.09985" target="_blank" rel="noopener">V-JEPA 2</a>
-          <span>— self-supervised video models for understanding, prediction and planning.
-          Assran et al., 2025.</span>
-        </li>
-        <!-- TODO: the deck cites these four in the body but gives no URL or arXiv id for them.
-             I am not inventing identifiers — add the links yourself. -->
-        <li>
-          <strong>Diffusion Policy</strong>
-          <span>— visuomotor policy learning via action diffusion. Chi et al., RSS 2023.
-          <em>Link missing.</em></span>
-        </li>
-        <li>
-          <strong>DINO-WM</strong>
-          <span>— world models on pre-trained visual features, enabling zero-shot planning.
-          Zhou, Pan, LeCun and Pinto, ICML 2025. <em>Link missing.</em></span>
-        </li>
-        <li>
-          <strong>Masquerade</strong>
-          <span>— converts human video into robot data by recovering hand poses and overlaying a
-          rendered bimanual robot. <em>Full citation and link missing from my source.</em></span>
-        </li>
-        <li>
-          <strong>Phantom</strong>
-          <span>— the same idea pushed to no robot data at all.
-          <em>Full citation and link missing from my source.</em></span>
-        </li>
-      </ul>
+      <h2>References</h2>
+      <!-- TODO Luca : refs 3, 4, 8, 9 et 11 n'ont pas d'URL ni d'identifiant
+           arXiv dans ce que tu m'as donné. Je n'en ai pas fabriqué. Ajoute
+           les liens, ou dis-moi de les laisser sans lien. -->
+      <ol class="refs">
+        <li id="ref-1">Physical Intelligence. π*0.6: a VLA That Learns From Experience.
+          <a href="https://arxiv.org/abs/2511.14759" target="_blank" rel="noopener">arXiv:2511.14759</a>, 2025.</li>
+        <li id="ref-2">K. Lei et al. Performant Robotic Manipulation with Real-World Reinforcement
+          Learning. <i>Science Robotics</i>, 2026.
+          <a href="https://arxiv.org/abs/2510.14830" target="_blank" rel="noopener">arXiv:2510.14830</a>.</li>
+        <li id="ref-3">Dyna Robotics. DYNA-1: a foundation model for round-the-clock dexterous
+          autonomy. Company technical report, April 2025.</li>
+        <li id="ref-4">R. Sutton. The Bitter Lesson. 2019.</li>
+        <li id="ref-5">M. Lepert, J. Fang and J. Bohg. Phantom: Training Robots without Robots using
+          only Human Videos.
+          <a href="https://arxiv.org/abs/2503.00779" target="_blank" rel="noopener">arXiv:2503.00779</a>, 2025.</li>
+        <li id="ref-6">M. Lepert, J. Fang and J. Bohg. Masquerade: Learning from In-the-wild Human
+          Videos using Data-Editing. ICRA 2026.
+          <a href="https://arxiv.org/abs/2508.09976" target="_blank" rel="noopener">arXiv:2508.09976</a>.</li>
+        <li id="ref-7">H. Chen, A. Zhang et al. Robot Self-Improvement via Human-Video Dynamics
+          Models. <a href="https://arxiv.org/abs/2606.21406" target="_blank" rel="noopener">arXiv:2606.21406</a>,
+          2026. ETH Zurich / TUM.</li>
+        <li id="ref-8">D. Hafner, T. Lillicrap, J. Ba and M. Norouzi. Dream to Control: Learning
+          Behaviors by Latent Imagination. ICLR 2020.</li>
+        <li id="ref-9">G. Zhou, H. Pan, Y. LeCun and L. Pinto. DINO-WM: World Models on Pre-trained
+          Visual Features Enable Zero-Shot Planning. ICML 2025.</li>
+        <li id="ref-10">L. Maes, Q. Le Lidec, D. Scieur, Y. LeCun and R. Balestriero. LeWorldModel:
+          Stable End-to-End Joint-Embedding Predictive Architecture from Pixels.
+          <a href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">arXiv:2603.19312</a>, 2026.</li>
+        <li id="ref-11">S. Park, K. Frans, B. Eysenbach and S. Levine. OGBench: Benchmarking Offline
+          Goal-Conditioned RL. ICLR 2025.</li>
+      </ol>
     </div>
 
     <footer class="post-foot">

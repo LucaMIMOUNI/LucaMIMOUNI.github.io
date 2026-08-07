@@ -569,18 +569,50 @@ figure.fig figcaption {
 }
 .note { font-size: .88rem; color: var(--text-soft); opacity: .85; }
 
-/* Reading list — a title that links out, then a plain-language note */
-.reading { list-style: none; padding-left: 0; gap: .9rem; max-width: 68ch; }
-.reading li {
-  padding-left: 1rem; border-left: 2px solid var(--line);
-  font-size: .95rem;
+/* ── Hand-written diagrams ───────────────────────────────
+   Two variants per figure: a wide layout and a stacked one, swapped at
+   600px. SVG coordinates cannot reflow, so the layout is the thing that
+   has to change, not the scale. */
+.diagram svg { width: 100%; height: auto; display: block; }
+.diagram-narrow { display: none; max-width: 320px; margin-inline: auto; }
+@media (max-width: 600px) {
+  .diagram-wide { display: none; }
+  .diagram-narrow { display: block; }
 }
-.reading li > a:first-child, .reading li > strong:first-child {
-  font-weight: 600; color: var(--text);
+
+.diagram .d-box { fill: none; stroke: var(--line); stroke-width: 1.5; }
+.diagram .d-box--hub { stroke: var(--text-soft); }
+.diagram .d-box--key { stroke: var(--accent); stroke-width: 2; }
+.diagram .d-arrow { stroke: var(--line); stroke-width: 1.5; fill: none; }
+.diagram .d-arrow--key { stroke: var(--accent); stroke-width: 2; }
+.diagram .d-head { fill: var(--line); }
+.diagram .d-head--key { fill: var(--accent); }
+
+.diagram .d-label {
+  fill: var(--text); font-family: var(--font); font-size: 15px;
+  font-weight: 600; text-anchor: middle;
 }
-.reading li > a:first-child { color: var(--accent); }
-.reading span { color: var(--text-soft); }
-.reading em { opacity: .8; }
+.diagram .d-label--key { fill: var(--accent); }
+.diagram .d-label--link { fill: var(--accent); font-weight: 500; }
+.diagram .d-note {
+  fill: var(--text-soft); font-family: var(--font); font-size: 12.5px;
+  font-style: italic; text-anchor: middle;
+}
+.diagram a { text-decoration: none; }
+.diagram a:hover .d-box { stroke: var(--accent); }
+.diagram a:hover .d-label--link { text-decoration: underline; }
+
+/* ── Numbered references ─────────────────────────────── */
+.refs {
+  max-width: 68ch; margin: 1.4rem 0 0; padding-left: 1.5rem;
+  display: grid; gap: .55rem;
+  font-size: .92rem; color: var(--text-soft);
+}
+.refs li::marker { color: var(--accent); }
+.refs li:target {
+  background: color-mix(in srgb, var(--accent) 10%, transparent);
+  border-radius: 6px; box-shadow: 0 0 0 .45rem color-mix(in srgb, var(--accent) 10%, transparent);
+}
 
 .callout strong { color: var(--text); }
 .callout p { margin: 0 0 .6rem; }
