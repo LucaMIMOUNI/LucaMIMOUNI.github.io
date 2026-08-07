@@ -580,27 +580,30 @@ figure.fig figcaption {
   .diagram-narrow { display: block; }
 }
 
-.diagram .d-box { fill: none; stroke: var(--line); stroke-width: 1.5; }
-.diagram .d-box--hub { stroke: var(--text-soft); }
-.diagram .d-box--key { stroke: var(--accent); stroke-width: 2; }
-.diagram .d-arrow { stroke: var(--line); stroke-width: 1.5; fill: none; }
-.diagram .d-arrow--key { stroke: var(--accent); stroke-width: 2; }
-.diagram .d-head { fill: var(--line); }
-.diagram .d-head--key { fill: var(--accent); }
+.diagram .d-box { fill: none; stroke: var(--accent); stroke-width: 1.4; }
+.diagram .d-box--wall { fill: color-mix(in srgb, var(--accent) 7%, transparent); }
+.diagram .d-box--hub {
+  fill: color-mix(in srgb, var(--accent) 20%, transparent); stroke-width: 2;
+}
+.diagram .d-box--key { stroke-width: 2.2; }
+.diagram .d-arrow { stroke: var(--accent); stroke-width: 1.5; fill: none; opacity: .7; }
+.diagram .d-link { stroke: var(--accent); stroke-width: 1.2; fill: none; opacity: .5; stroke-dasharray: 5 4; }
+.diagram .d-head { fill: var(--accent); opacity: .7; }
+.diagram .d-head--soft { opacity: .5; }
 
 .diagram .d-label {
   fill: var(--text); font-family: var(--font); font-size: 15px;
   font-weight: 600; text-anchor: middle;
 }
 .diagram .d-label--key { fill: var(--accent); }
-.diagram .d-label--link { fill: var(--accent); font-weight: 500; }
-.diagram .d-note {
+.diagram .d-body {
   fill: var(--text-soft); font-family: var(--font); font-size: 12.5px;
-  font-style: italic; text-anchor: middle;
+  text-anchor: middle;
 }
-.diagram a { text-decoration: none; }
-.diagram a:hover .d-box { stroke: var(--accent); }
-.diagram a:hover .d-label--link { text-decoration: underline; }
+.diagram .d-aside {
+  fill: var(--text-soft); font-family: var(--font); font-size: 11.5px;
+  text-anchor: end; opacity: .85;
+}
 
 .wondering { font-style: normal; margin-left: .15em; }
 
