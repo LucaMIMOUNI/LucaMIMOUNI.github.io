@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model-based feedforward control for filament extrusion — Luca Mimouni</title>
+<meta name="description" content="Inverting a first-order model of the extruder to compensate its response delay in open loop, correcting the G-code before the print starts.">
+<meta property="og:title" content="Model-based feedforward control for filament extrusion — Luca Mimouni">
+<meta property="og:description" content="Inverting a first-order model of the extruder to compensate its response delay in open loop, correcting the G-code before the print starts.">
+<meta property="og:url" content="https://lucamimouni.github.io/projects/feedforward-filament-extrusion.html">
+<meta property="og:site_name" content="Luca Mimouni">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/combinetau.png">
+<meta property="og:image:alt" content="Inverting a first-order model of the extruder to compensate its response delay in open loop, correcting the G-code before the print starts.">
+<meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/combinetau.png">
+<meta property="og:type" content="article">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.88em' font-size='88' font-family='Georgia,serif'>L</text></svg>">
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="../index.html">Luca Mimouni</a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="../index.html#statement">About</a></li>
+        <li><a href="../research/index.html">Research</a></li>
+        <li><a class="active" href="../index.html#works">Work</a></li>
+        <li><a href="../blog/index.html">Blog</a></li>
+        <li><a href="../index.html#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
+      <svg class="sun" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main id="main">
+<article class="post">
+  <div class="wrap">
+
+    <a class="back" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+
+    <header class="post-head">
+      <p class="post-meta">Aug 2024<span class="sep">·</span>Liqtra GmbH, Hamburg · Control theory</p>
+      <h1>Model-based feedforward control for filament extrusion</h1>
+      <p class="post-lede">A printer that changes speed faster than its extruder can respond lays down the wrong amount of plastic. Nothing measures the bead as it is laid, so the correction has to be computed in advance.</p>
+      <ul class="tags"><li>Python</li><li>Feedforward control</li></ul>
+      <p class="project-links">
+        <a href="../assets/files/feedforward-extrusion-report.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
+          Full report (PDF)
+        </a>
+      </p>
+    </header>
+
+    <figure class="fig post-hero">
+      <div class="plate"><img src="../assets/img/work/results0.png" alt="Corrected flow tracking a step change in desired flow" loading="lazy" width="1500" height="822"></div>
+      <figcaption>The corrected command overshoots deliberately — 24 mm³/s against a setpoint of 18 — so that delivered flow reaches the target quickly instead of creeping up to it.</figcaption>
+    </figure>
+
+    <div class="post-body">
+      <h2>The problem</h2>
+      <p>
+        Liqtra GmbH builds 3D printers that reach record print times without giving up accuracy. Speed
+        is exactly what makes extrusion hard: when the print head demands a step change in volumetric
+        flow, the plastic does not oblige instantly. The filament path has dynamics, and the delivered
+        flow lags the commanded one — which shows up in the part as under- and over-extrusion.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/fullprocess2.png" alt="Diagram of the full extrusion process" loading="lazy" width="1500" height="850"></div>
+      <figcaption>The full process, from motor command through the filament path to deposited material.</figcaption>
+    </figure>
+      <h2>The correction</h2>
+      <p>
+        There is no sensor watching the plastic leave the nozzle, so there is nothing to feed back.
+        The compensation has to be made <strong>in open loop</strong>, from a model of the machine.
+        Identify the filament path as a first-order process — a gain and a time constant τ — and the
+        fix follows from inverting it. Where the process smooths a command, its inverse sharpens one.
+      </p>
+      <p>
+        On a step change in demand, the inverted model therefore asks for a spike: command the
+        extruder well above the setpoint the instant demand jumps, then decay back to it as the
+        delivered flow catches up. The lag is not removed. It is anticipated.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/block.png" alt="Pipeline from G-code file through decoder, model and simulated system to a corrected G-code file" loading="lazy" width="815" height="140"></div>
+      <figcaption>All of it happens before the print. The G-code is decoded into demanded motion, the identified model gives τ, and the command is iterated against a simulation of the process until the predicted flow matches the demand — out comes a corrected G-code file. The printer itself runs it blind.</figcaption>
+    </figure>
+      <h2>Does it hold up?</h2>
+      <p>
+        Open loop means no second chance. The inverse is built around one nominal τ, and if the real
+        one has moved — different material, different temperature — nothing measures the error and
+        nothing corrects it. So the question worth asking is not whether the compensation works at
+        nominal, but how far τ can drift before it starts doing harm.
+      </p>
+    <figure class="fig">
+      <div class="plate"><img src="../assets/img/work/combinetau.png" alt="Response across a range of time constants" loading="lazy" width="934" height="737"></div>
+      <figcaption>The same correction against a range of process time constants.</figcaption>
+    </figure>
+      <p class="note">Developed during a summer internship at Liqtra GmbH. The code is confidential; the full report is linked above.</p>
+    </div>
+
+    <footer class="post-foot">
+      <a class="btn" href="../assets/files/feedforward-extrusion-report.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
+      <a class="btn" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+    </footer>
+
+  </div>
+</article>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
+    <p class="footer-alt"><a href="../freelance/index.html">Freelance work</a></p>
+  </div>
+</footer>
+
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

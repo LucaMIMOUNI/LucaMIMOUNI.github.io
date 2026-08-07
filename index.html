@@ -3,468 +3,694 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luca Mimouni — Robot learning</title>
-<meta name="description" content="Imitation learning, reinforcement learning and flow-matching policies for bimanual manipulation of deformable objects — from real hardware to deployment.">
-<meta property="og:title" content="Luca Mimouni — Robot learning">
-<meta property="og:description" content="Imitation learning, reinforcement learning and flow-matching policies for bimanual manipulation of deformable objects — from real hardware to deployment.">
+<title>Luca Mimouni — Research engineer, robot learning for manipulation</title>
+<meta name="description" content="Luca Mimouni — research engineer in robot learning for manipulation. Diffusion and flow-matching policies, imitation and reinforcement learning for soft materials, deployed on dual-arm hardware in industry. Looking for a PhD position on world models and evaluation outside the lab.">
+<meta property="og:title" content="Luca Mimouni — Research engineer, robot learning for manipulation">
+<meta property="og:description" content="Diffusion and flow-matching policies, imitation and reinforcement learning for soft materials, deployed on dual-arm hardware in industry. Looking for a PhD position on world models and evaluation outside the lab.">
 <meta property="og:url" content="https://lucamimouni.github.io/">
 <meta property="og:site_name" content="Luca Mimouni">
 <meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
-<meta property="og:image:alt" content="Imitation learning, reinforcement learning and flow-matching policies for bimanual manipulation of deformable objects — from real hardware to deployment.">
-<meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
+<meta property="og:image:alt" content="Portrait of Luca Mimouni">
 <meta name="twitter:card" content="summary">
-<link rel="stylesheet" href="assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/luca.jpeg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.88em' font-size='88' font-family='Georgia,serif'>L</text></svg>">
+<style>
+/* ─────────────────────────────────────────────────────────
+   Portfolio — Luca Mimouni
+   Academic homepage: written for the way a PI reads a
+   candidate's page — who, what question, what evidence,
+   how to write to them. Serif text, a narrow measure,
+   a fixed identity rail, and work presented as a numbered
+   list with [pdf] [code] links.
+   Self-contained: no external CSS, no framework.
+   ───────────────────────────────────────────────────────── */
+
+:root {
+  --bg:        #fbfaf7;
+  --paper:     #ffffff;
+  --text:      #1c1c1a;
+  --text-soft: #56564f;
+  --line:      #e0ded6;
+  --line-soft: #eeece5;
+  --link:      #7a2d21;   /* oxide red — the one colour on the page */
+  --link-soft: #a3564a;
+  --measure:   40rem;
+  --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --sans: ui-sans-serif, -apple-system, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg:        #14140f;
+    --paper:     #191914;
+    --text:      #e9e7dd;
+    --text-soft: #a09d90;
+    --line:      #2e2e26;
+    --line-soft: #23231c;
+    --link:      #e0917f;
+    --link-soft: #c07a6b;
+  }
+}
+:root[data-theme="dark"] {
+  --bg:        #14140f;
+  --paper:     #191914;
+  --text:      #e9e7dd;
+  --text-soft: #a09d90;
+  --line:      #2e2e26;
+  --line-soft: #23231c;
+  --link:      #e0917f;
+  --link-soft: #c07a6b;
+}
+
+* { box-sizing: border-box; }
+/* 110% root: scales type *and* every rem-based width together, so the
+   measure keeps its line length. Same effect as browser zoom at 110%. */
+html { scroll-behavior: smooth; scroll-padding-top: 2rem; font-size: 110%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font-family: var(--serif); font-size: 1.094rem; line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--link); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--link) 30%, transparent); }
+a:hover { border-bottom-color: var(--link); }
+h1, h2, h3, h4 { font-weight: 600; line-height: 1.25; margin: 0; letter-spacing: -.005em; }
+
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--text); color: var(--bg); padding: .5rem .9rem; z-index: 30; border: 0; }
+:is(a, button):focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+
+/* ── Page frame: identity rail + single column of prose ── */
+.page {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, var(--measure));
+  gap: 4.5rem;
+  width: min(100% - 3rem, 62rem);
+  margin-inline: auto;
+  padding: 4rem 0 5rem;
+  align-items: start;
+}
+
+.rail { position: sticky; top: 3rem; }
+.rail img.portrait {
+  width: 8.6rem; height: 8.6rem; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 2px; margin-bottom: 1.1rem;
+}
+.rail h1 { font-size: 1.45rem; margin-bottom: .15rem; }
+.rail .position { font-size: .9rem; color: var(--text-soft); margin: 0 0 .1rem; }
+.rail .place { font-size: .85rem; color: var(--text-soft); margin: 0 0 1.25rem; font-style: italic; }
+.rail .mail { font-family: var(--mono); font-size: .78rem; word-break: break-all; margin: 0 0 1.35rem; }
+.rail nav { border-top: 1px solid var(--line); padding-top: .9rem; }
+.rail nav ul { list-style: none; margin: 0; padding: 0; }
+.rail nav li { margin-bottom: .45rem; }
+.rail nav a {
+  font-family: var(--sans); font-size: .8rem; color: var(--text-soft); border: 0;
+}
+.rail nav a:hover { color: var(--link); border: 0; }
+.rail .external { border-top: 1px solid var(--line); margin-top: 1.1rem; padding-top: .9rem; }
+.rail .external a { display: block; font-family: var(--sans); font-size: .82rem; margin-bottom: .3rem; border: 0; }
+.rail .external a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.rail .toggle {
+  margin-top: 1.2rem; border: 1px solid var(--line); background: transparent;
+  font-family: var(--sans); font-size: .72rem; letter-spacing: .06em; color: var(--text-soft);
+  padding: .3rem .6rem; cursor: pointer; border-radius: 2px;
+}
+.rail .toggle:hover { color: var(--text); border-color: var(--text-soft); }
+
+/* ── Prose column ────────────────────────────────────── */
+main > section { margin-bottom: 3.25rem; }
+h2 {
+  font-family: var(--sans); font-size: .74rem; font-weight: 700;
+  letter-spacing: .17em; text-transform: uppercase; color: var(--text-soft);
+  border-bottom: 1px solid var(--line); padding-bottom: .45rem; margin-bottom: 1.15rem;
+}
+p { margin: 0 0 1rem; }
+.lede { font-size: 1.12rem; line-height: 1.55; }
+.lede strong { font-weight: 600; }
+em.term { font-style: italic; }
+
+/* Statement block at the very top — the first thing read. */
+.statement { margin-bottom: 3rem; }
+.statement p:last-child { margin-bottom: 0; }
+.statement .kicker {
+  font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .17em;
+  text-transform: uppercase; color: var(--link); margin: 0 0 .75rem;
+}
+
+/* Interests — what I would want to work on. */
+ul.interests { list-style: none; margin: 0; padding: 0; }
+ul.interests li {
+  padding: .55rem 0 .55rem 1.5rem; border-bottom: 1px solid var(--line-soft);
+  position: relative; font-size: .97rem;
+}
+ul.interests li:last-child { border-bottom: 0; }
+ul.interests li::before {
+  content: "—"; position: absolute; left: 0; color: var(--text-soft);
+}
+ul.interests strong { font-weight: 600; }
+
+/* Numbered work list — read like a publication list, with the figure
+   that goes with each entry sitting beside its number. */
+.works { list-style: none; counter-reset: w; margin: 0; padding: 0; }
+.works > li {
+  counter-increment: w;
+  display: grid; grid-template-columns: 1.9rem 8.5rem 1fr; gap: .2rem 1.1rem;
+  padding: 1.15rem 0; border-bottom: 1px solid var(--line-soft);
+  align-items: start;
+}
+.works > li:last-child { border-bottom: 0; }
+.works > li::before {
+  content: "[" counter(w) "]";
+  font-family: var(--mono); font-size: .78rem; color: var(--text-soft); padding-top: .3rem;
+}
+/* The blog note is not part of the numbering — same alignment, no counter. */
+.works--plain > li { counter-increment: none; }
+.works--plain > li::before { content: ""; }
+
+.work-thumb { display: block; border: 0; }
+.work-thumb img {
+  width: 100%; aspect-ratio: 4/3; object-fit: cover;
+  border: 1px solid var(--line); border-radius: 2px;
+  filter: saturate(.94);
+  transition: border-color .18s ease;
+}
+.work-thumb:hover img { border-color: var(--link); }
+.work-title { font-size: 1.02rem; font-weight: 600; margin: 0 0 .12rem; }
+.work-title a { color: var(--text); border-bottom-color: var(--line); }
+.work-title a:hover { color: var(--link); border-bottom-color: var(--link); }
+.work-venue { font-size: .875rem; color: var(--text-soft); font-style: italic; margin: 0 0 .35rem; }
+.work-abs { font-size: .93rem; color: var(--text-soft); margin: 0 0 .4rem; }
+.work-links { font-family: var(--sans); font-size: .78rem; margin: 0; display: flex; flex-wrap: wrap; gap: .8rem; }
+.work-links a { border: 0; color: var(--link); }
+.work-links a::before { content: "["; color: var(--text-soft); }
+.work-links a::after  { content: "]"; color: var(--text-soft); }
+.work-links a:hover { text-decoration: underline; text-underline-offset: 2px; }
+.work-methods { font-family: var(--sans); font-size: .74rem; color: var(--text-soft); letter-spacing: .02em; margin: 0 0 .4rem; }
+
+/* Positions / education — compact hanging-indent entries. */
+.entries { margin: 0; }
+.entry { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1rem; padding: .7rem 0; border-bottom: 1px solid var(--line-soft); }
+.entry:last-child { border-bottom: 0; }
+.entry .yr { font-family: var(--mono); font-size: .78rem; color: var(--text-soft); padding-top: .28rem; }
+.entry h3 { font-size: 1rem; margin-bottom: .05rem; }
+.entry .org { font-size: .9rem; color: var(--text-soft); font-style: italic; margin: 0 0 .35rem; }
+.entry ul { margin: 0; padding-left: 1.05rem; font-size: .92rem; color: var(--text-soft); }
+.entry li { margin-bottom: .22rem; }
+.entry li::marker { color: var(--line); }
+details.more { margin-top: .3rem; }
+details.more summary {
+  font-family: var(--sans); font-size: .78rem; color: var(--link); cursor: pointer;
+  list-style: none; display: inline-block;
+}
+details.more summary::-webkit-details-marker { display: none; }
+details.more summary::before { content: "▸ "; }
+details.more[open] summary::before { content: "▾ "; }
+details.more[open] summary { margin-bottom: .35rem; }
+
+/* Compact key/value table for background. */
+table.kv { width: 100%; border-collapse: collapse; font-size: .93rem; }
+table.kv th {
+  text-align: left; font-family: var(--sans); font-size: .74rem; font-weight: 600;
+  letter-spacing: .04em; color: var(--text-soft); width: 8.5rem;
+  vertical-align: top; padding: .45rem .75rem .45rem 0; text-transform: none;
+}
+table.kv td { padding: .45rem 0; vertical-align: top; border-bottom: 1px solid var(--line-soft); }
+table.kv tr:last-child td, table.kv tr:last-child th { border-bottom: 0; }
+
+.note {
+  background: var(--paper); border: 1px solid var(--line); border-left: 3px solid var(--link);
+  padding: 1rem 1.15rem; font-size: .95rem; border-radius: 2px;
+}
+.note p:last-child { margin-bottom: 0; }
+.note .h { font-family: var(--sans); font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--text-soft); display: block; margin-bottom: .4rem; }
+
+footer {
+  border-top: 1px solid var(--line); margin-top: 1rem; padding-top: 1.1rem;
+  font-family: var(--sans); font-size: .78rem; color: var(--text-soft);
+  display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between;
+}
+footer p { margin: 0; }
+
+@media (max-width: 860px) {
+  .page { grid-template-columns: 1fr; gap: 2.5rem; padding-top: 2.5rem; }
+  .rail { position: static; }
+  .rail img.portrait { width: 6.5rem; height: 6.5rem; }
+  .rail nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.1rem; }
+  .rail .external { display: flex; flex-wrap: wrap; gap: 1.1rem; }
+  .rail .external a { margin-bottom: 0; }
+  .entry { grid-template-columns: 1fr; gap: .3rem; }
+  .works > li { grid-template-columns: 2rem 1fr; gap: .3rem .9rem; }
+  .works > li::before { padding-top: 0; }
+  .work-thumb { grid-column: 2; max-width: 11rem; margin-bottom: .5rem; }
+}
+</style>
 </head>
 <body>
 
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="#top">LM<span>.</span></a>
-    <nav aria-label="Main">
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="research/index.html">Research</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#cv">CV</a></li>
+<div class="page">
+
+  <aside class="rail">
+    <img class="portrait" src="assets/img/work/luca.jpeg" alt="Portrait of Luca Mimouni" width="140" height="140">
+    <h1>Luca Mimouni</h1>
+    <p class="position">Research engineer — robot learning for manipulation</p>
+    <p class="place">Gobano Robotics · Nantes, France</p>
+    <p class="mail"><a href="mailto:luca.mimouni.phd@gmail.com">luca.mimouni.phd@gmail.com</a></p>
+
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#statement">Statement</a></li>
+        <li><a href="#interests">Interests</a></li>
+        <li><a href="#current">Current work</a></li>
+        <li><a href="#works">Selected work</a></li>
+        <li><a href="#notes">ML blog</a></li>
+        <li><a href="#positions">Positions</a></li>
+        <li><a href="#education">Education</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </nav>
-    <a class="nav-blog" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="label-long">Machine Learning</span><span class="label-short">ML</span> Blog</a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
-      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
-      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </div>
-</header>
 
-<main id="main">
-
-  <!-- ── Hero ─────────────────────────────────────────────── -->
-  <section class="hero" id="top">
-    <div class="wrap">
-      <p class="eyebrow reveal">Robot learning · Physical AI</p>
-      <h1 class="reveal">
-        Research engineer in <span class="hl">robot learning</span>, trying to make
-        physical AI work outside the lab.
-      </h1>
-      <p class="lede reveal">
-        For the past year I have been working at a French start-up on state-of-the-art physical
-        AI, alongside PhD researchers and engineers: dual-arm hardware, diffusion policies trained
-        by imitation then reinforcement learning, and textile handling in an industrial laundry.
-      </p>
-      <div class="cta reveal">
-        <a class="btn btn-primary" href="research/index.html">Where I stand</a>
-        <a class="btn" href="#projects">See my work</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
+    <div class="external">
+      <a href="research/index.html">Research page →</a>
+      <a href="assets/files/CV_MIMOUNI_Luca_PhD-position.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
+      <a href="https://github.com/LucaMIMOUNI" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://www.linkedin.com/in/luca-mimouni-83b721240/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="blog/index.html">Machine learning blog</a>
     </div>
-    <div class="hero-glow" aria-hidden="true"></div>
-  </section>
 
-  <!-- ── About ────────────────────────────────────────────── -->
-  <section class="section" id="about">
-    <div class="wrap grid-2">
-      <div class="reveal">
-        <h2 class="section-title"><span class="num">01</span> About me</h2>
-        <p>
-          I am <strong>Luca</strong>, a <strong>ML engineer</strong> with a strong background in Physical AI, 
-          software development, Mathematics, and <strong>computer science</strong> in general.
-        </p>
-        <p>
-          My experience spans <strong>Machine learning, Deep learning, Computer vision,
-          and Real-world system integration</strong>. I have worked on applied AI systems involving robotic control, 
-          perception, data collection, and deployment, with hands-on experience across industrial environments.
-        </p>
-        <p>
-          For the past 2 years, I have worked on robotics projects ranging from computer vision
-          for industrial arms to autonomous navigation for quadrupeds.
-          More recently, I have been working as a research engineer at a Physical AI startup,
-          focusing on <strong>reinforcement learning, imitation learning, and deploying AI in real-world industrial environments</strong>.
-        </p>
-      </div>
-      <aside class="card facts reveal">
-        <img class="portrait" src="assets/img/work/luca.jpeg" alt="Portrait of Luca Mimouni" width="200" height="200">
-        <h3>At a glance</h3>
-        <dl>
-          <div>
-            <dt>Studies</dt>
-            <dd>
-              MSc in Computer Science — <span class="soft">École Centrale de Nantes</span><br>
-              BSc in Mathematics — <span class="soft">Université de Rennes 1</span>
-            </dd>
-          </div>
-          <div><dt>Focus</dt><dd>Applied Mathematics for Machine Learning</dd></div>
-          <div><dt>Experience</dt><dd>ML - Computer Vision - Physical AI</dd></div>
-          <div><dt>Speaks</dt><dd>French (native), English (C1), German (B1)</dd></div>
-        </dl>
-      </aside>
-    </div>
-  </section>
+    <button class="toggle" id="toggle" type="button">Dark / light</button>
+  </aside>
 
-  <!-- ── Projects ─────────────────────────────────────────── -->
-  <section class="section" id="projects">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">02</span> Projects</h2>
+  <main id="main">
 
-      <!-- Interior Point ─────────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/interior-point.html">
-          <img src="assets/img/work/unmix1.png" alt="Recovered spectrum against ground truth, and the activated spectral atoms" loading="lazy" width="758" height="709">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/interior-point.html">Interior-point algorithm for Mars hyperspectral images</a></h3>
-          <p class="project-role"><span class="when">May 2025</span>LS2N · Centrale Nantes<span class="badge">Master thesis</span></p>
-          <ul class="tags"><li>Python</li><li>Convex optimisation</li></ul>
-          <p>
-            Which minerals, and in what proportion, compose a single pixel of the Martian surface?
-            A constrained quadratic program, solved from its KKT conditions.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/Interior_Point" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-            <a href="assets/files/interior-point-report.pdf" target="_blank">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-              Report (PDF)
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/interior-point.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <!-- U-Net ──────────────────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/unet-segmentation.html">
-          <img src="assets/img/work/predictions.png" alt="Test images, predicted masks and overlays in three rows" loading="lazy" width="1610" height="944">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/unet-segmentation.html">U-Net for semantic segmentation</a></h3>
-          <p class="project-role"><span class="when">Feb 2025</span>School lab · Centrale Nantes<span class="badge">School project</span></p>
-          <ul class="tags"><li>Python</li><li>Convolutional networks</li></ul>
-          <p>
-            Labelling every pixel of a microscopy image, not just the picture as a whole — an
-            encoder–decoder that keeps the fine detail a plain classifier throws away.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/Unet_for_Sementic_Segmentation" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/unet-segmentation.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <!-- Satellite reconstruction ───────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/satellite-reconstruction.html">
-          <img src="assets/img/work/satimageavg.png" alt="Raw image, simulated gain field, logarithmic image and empirical-mean correction side by side" loading="lazy" width="1500" height="717">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/satellite-reconstruction.html">Satellite image reconstruction</a></h3>
-          <p class="project-role"><span class="when">Jan 2025</span>Centrale Nantes · Image processing<span class="badge">School project</span></p>
-          <ul class="tags"><li>MATLAB</li><li>Statistical estimation</li></ul>
-          <p>
-            Satellite sensors don't all respond identically, and the difference shows up as vertical
-            striping. Estimate the per-column gains, invert them, get the image back.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/Satellite_image_reconstruction/tree/main" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-            <a href="assets/files/satellite-reconstruction-report.pdf" target="_blank">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-              Report (PDF)
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/satellite-reconstruction.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <!-- MPC filament extrusion ─────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/mpc-filament-extrusion.html">
-          <img src="assets/img/work/combinetau.png" alt="Response across a range of process time constants" loading="lazy" width="934" height="737">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/mpc-filament-extrusion.html">Model predictive control for filament extrusion</a></h3>
-          <p class="project-role"><span class="when">Aug 2024</span>Liqtra GmbH, Hamburg · Control theory<span class="badge">Internship</span></p>
-          <ul class="tags"><li>Python</li><li>Optimal control</li></ul>
-          <p>
-            A 3D printer that moves faster than its extruder can respond lays down the wrong amount
-            of plastic. The fix is to command the future, not the present.
-          </p>
-          <p class="project-links">
-            <a href="https://drive.google.com/file/d/1277QnINTXJSyQ3qGzkKnoP_SkFRDMQH7/view?usp=sharing" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-              Full report (PDF)
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/mpc-filament-extrusion.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <!-- USV ────────────────────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media" href="projects/usv-navigation.html">
-          <img src="assets/img/work/sea3ng.jpg" alt="An unmanned surface vehicle under way off a mountainous coast" loading="lazy" width="1000" height="640">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/usv-navigation.html">USV autonomous navigation</a></h3>
-          <p class="project-role"><span class="when">Oct 2023</span>Sirehna / Naval Group “Aquabot” · Robotics<span class="badge">3-month hackathon</span></p>
-          <ul class="tags"><li>C++</li><li>ROS 2</li><li>Path planning</li></ul>
-          <p>
-            Find the target boat among islands, buoys and other traffic — then hold station thirty
-            metres behind it, autonomously, at sea.
-          </p>
-          <p class="project-links">
-            <a href="https://www.sirehna.com/challenge-virtuel-drone-sirehna-aqua-bot-2023/" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M6.4 9.6a2.6 2.6 0 0 0 3.7 0l2.6-2.6a2.6 2.6 0 0 0-3.7-3.7l-.9.9 1 1 .9-.9a1.2 1.2 0 0 1 1.7 1.7L9.1 8.6a1.2 1.2 0 0 1-1.7 0l-1 1zM9.6 6.4a2.6 2.6 0 0 0-3.7 0L3.3 9a2.6 2.6 0 0 0 3.7 3.7l.9-.9-1-1-.9.9a1.2 1.2 0 0 1-1.7-1.7l2.6-2.6a1.2 1.2 0 0 1 1.7 0l1-1z"/></svg>
-              The Aquabot challenge
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/usv-navigation.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <hr class="projects-rule">
-
-      <!-- Personal projects ─────────────────────────────
-           Always last, whatever the date.
-           Smart Immo ─────────────────────────────────────── -->
-      <article class="project reveal">
-        <a class="project-media project-media--fig" href="projects/smart-immo.html">
-          <img src="assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre, 2021–2025" loading="lazy" width="877" height="729">
-        </a>
-        <div class="project-body">
-          <h3><a href="projects/smart-immo.html">Smart Immo — what really prices a Paris apartment</a></h3>
-          <p class="project-role"><span class="when">Jul 2026</span>Data science<span class="badge">Personal project</span></p>
-          <ul class="tags"><li>Python</li><li>Regression</li></ul>
-          <p>
-            144,000 notarised Paris sales, cleaned and enriched, turned into a valuation model that
-            lands within about 10% of the true price — and into an answer on whether the energy
-            label matters at all.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-            <a href="assets/files/smart-immo-report.pdf" target="_blank">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-              Report (PDF)
-            </a>
-          </p>
-          <p class="read-on"><a href="projects/smart-immo.html">Read the write-up<span aria-hidden="true"> →</span></a></p>
-        </div>
-      </article>
-
-      <h3 class="subsection-title reveal">Machine Learning blog</h3>
-      <p class="subsection-note reveal">
-        Where I work through the machine learning and the mathematics a project page has no room
-        for — derived, not cited.
-      </p>
-
-      <div class="projects--secondary">
-
-      <!-- Metropolis–Hastings — also the first machine learning blog post ──── -->
-      <article class="project project--blog reveal">
-        <div class="project-body">
-          <a class="blog-flag" href="blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="flag-text">From the ML Blog</span></a>
-          <h4><a href="blog/metropolis-hastings.html">Metropolis–Hastings — sampling a density you cannot normalise</a></h4>
-          <p class="project-role"><span class="when">Jul 2026</span>Personal project · Probability</p>
-          <ul class="tags"><li>Python</li><li>Markov chain Monte Carlo</li></ul>
-          <p>
-            You only know the target up to a constant you cannot compute. Build a Markov chain
-            instead, and choose its transitions so the distribution it converges to is exactly
-            the one you wanted.
-          </p>
-          <p class="project-links">
-            <a href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">
-              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38l-.01-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.93-.89-1.18-.89-1.18-.73-.5.05-.49.05-.49.81.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48l-.01 2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0z"/></svg>
-              GitHub
-            </a>
-          </p>
-          <p class="read-on"><a href="blog/metropolis-hastings.html">Read the post<span aria-hidden="true"> →</span></a></p>
-        </div>
-        <a class="project-media project-media--fig" href="blog/metropolis-hastings.html">
-          <img src="assets/img/work/metropolis-hastings-still.png" alt="A Markov chain walking up a multi-modal surface, beside the acceptance test being evaluated" loading="lazy" width="880" height="600">
-        </a>
-      </article>
-
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ── CV ───────────────────────────────────────────────── -->
-  <section class="section" id="cv">
-    <div class="wrap">
-      <h2 class="section-title reveal"><span class="num">03</span> CV</h2>
-
-      <p class="cv-dl reveal">
-        <a class="btn btn-primary" href="assets/files/luca-mimouni-cv.pdf" download>
-          Download CV (PDF)
-        </a>
-      </p>
-
-      <div class="cv-grid">
-        <div class="reveal">
-          <h3 class="cv-head">Experience</h3>
-          <ol class="timeline">
-            <li>
-              <span class="when">Sept. 2025 – present</span>
-              <h4>Research engineer</h4>
-              <p class="where">Gobano Robotics — Nantes</p>
-              <ul class="bullets">
-                <li>Co-develop a robot learning stack for real-world deformable object manipulation, combining imitation learning, reinforcement learning and diffusion-based policies on dual-arm systems</li>
-                <li>Built the teleoperation and data-collection pipeline behind more than 1,000 hours of robot data, using human-in-the-loop correction and DAgger-style expert relabelling on the states the policy actually visits</li>
-                <li>Run and analyse policy training experiments — data quality, failure modes, generalisation</li>
-                <li>Took learned manipulation from the lab onto dual-arm hardware running inside a working industrial laundry — textile handling, inspection and sorting under production throughput and reliability constraints</li>
-              </ul>
-            </li>
-            <li>
-              <span class="when">Sept. 2024 – 2025</span>
-              <h4>Robotics engineer <span class="badge">part time</span></h4>
-              <p class="where">Naval Group — Nantes</p>
-              <ul class="bullets">
-                <li>Built and deployed a ROS 2 C++/Python stack pairing computer vision with industrial robots (UR, KUKA, Yaskawa)</li>
-                <li>Scan-and-plan workflows on MoveIt and PCL for autonomous welding</li>
-                <li>Extended Boston Dynamics Spot's perception and navigation with YOLO-based detection and Nav2</li>
-                <li>Built a VR teleoperation system for a robotic arm, with real-time operator feedback</li>
-              </ul>
-            </li>
-            <li>
-              <span class="when">April – August 2024</span>
-              <h4>Robotics engineer <span class="badge">internship</span></h4>
-              <p class="where">Liqtra GmbH — Hamburg</p>
-              <ul class="bullets">
-                <li>R&amp;D on robotic 3D printing over complex, non-planar surfaces</li>
-                <li>Designed the path planning and control software for a 5-axis robotic arm</li>
-                <li>Developed a model predictive control strategy for filament extrusion</li>
-              </ul>
-            </li>
-            <li>
-              <span class="when">Oct. – Dec. 2023</span>
-              <h4>Aquabot Challenge</h4>
-              <p class="where">SIREHNA — Nantes</p>
-              <ul class="bullets">
-                <li>Robotics challenge involving more than 100 engineering students across France</li>
-                <li>Coordinated a team of five on an autonomous patrol algorithm for an unmanned surface vehicle</li>
-                <li>Applied Nav2, C++, Python, Kalman filtering, PCL, OpenCV, RViz, Gazebo, VRX and A* planning</li>
-              </ul>
-            </li>
-          </ol>
-
-          <h3 class="cv-head">Education</h3>
-          <ol class="timeline">
-            <li>
-              <span class="when">2022 – 2025</span>
-              <h4>Master's in Computer Science</h4>
-              <p class="where">École Centrale de Nantes</p>
-              <ul class="bullets">
-                <li><strong>Robotics</strong> — control, computer vision, robotic arms, autonomous navigation</li>
-                <li><strong>AI</strong> — machine learning, deep learning, optimisation, graph theory, time series</li>
-                <li>Final project: <em>Interior-Point Optimization for Spectral Unmixing</em></li>
-              </ul>
-            </li>
-            <li>
-              <span class="when">2019 – 2022</span>
-              <h4>Bachelor's in Mathematics</h4>
-              <p class="where">Université de Rennes 1</p>
-              <ul class="bullets">
-                <li>Optimisation, complex analysis, graph theory, topology, linear algebra, differential equations</li>
-                <li>Probability, statistics, matrix calculus, introduction to cryptography</li>
-                <li>Continuum mechanics, fluid mechanics, electromagnetism, optics</li>
-              </ul>
-            </li>
-          </ol>
-        </div>
-
-        <div class="reveal">
-          <h3 class="cv-head">Skills</h3>
-          <div class="skills">
-            <div class="skillset">
-              <h4>Machine learning</h4>
-              <ul class="tags"><li>Reinforcement learning</li><li>Imitation learning</li><li>Diffusion policies</li><li>PyTorch / TensorFlow</li><li>Gymnasium</li></ul>
-            </div>
-            <div class="skillset">
-              <h4>Mathematics</h4>
-              <ul class="tags"><li>Optimisation</li><li>Probability &amp; statistics</li><li>Optimal control</li><li>Linear algebra</li></ul>
-            </div>
-            <div class="skillset">
-              <h4>Robotics</h4>
-              <ul class="tags"><li>ROS 2</li><li>MoveIt</li><li>Nav2</li><li>PCL</li><li>OpenCV</li><li>Gazebo · RViz</li></ul>
-            </div>
-            <div class="skillset">
-              <h4>Engineering</h4>
-              <ul class="tags"><li>Python</li><li>C++</li><li>MATLAB</li><li>Git</li><li>Linux</li><li>Docker</li><li>LaTeX</li></ul>
-            </div>
-          </div>
-
-          <h3 class="cv-head">Languages</h3>
-          <ul class="plain">
-            <li><strong>French</strong> — native</li>
-            <li><strong>English</strong> — C1, TOEIC 900/990</li>
-            <li><strong>German</strong> — B1</li>
-          </ul>
-
-          <h3 class="cv-head">Outside the lab</h3>
-          <ul class="plain">
-            <li>Mountaineering, trail running and trekking</li>
-            <li>Piano — self-taught for eight years</li>
-            <li>Classical music</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Contact ──────────────────────────────────────────── -->
-  <section class="section section--contact" id="contact">
-    <div class="wrap reveal">
-      <h2 class="section-title"><span class="num">04</span> Get in touch</h2>
+    <section class="statement" id="statement">
+      <p class="kicker">Research statement</p>
       <p class="lede">
-        I read everything that reaches this address. If you work on robot learning and something
-        here overlaps with what your group is doing, I would rather hear about it than not.
+        I am a research engineer working on <strong>robot learning for deformable objects</strong>:
+        imitation learning, reinforcement learning and diffusion policies on dual-arm hardware, and
+        what it takes to keep them working once they leave the lab.
       </p>
+      <p>
+        For the past year I have worked at a French physical-AI start-up alongside PhD researchers
+        and engineers. The work runs from understanding the state-of-the-art papers in robot learning
+        to implementing them inside a running industry. My background is a bachelor's in mathematics
+        before a master's in computer science, and I enjoy understanding the mathematics behind a
+        paper as much as I enjoy making it work in the real world.
+      </p>
+      <p>
+        What that year taught me is how wide the gap remains between a published success rate and a
+        system that runs on its own. It is wide in generalisation, in throughput, and in whether the
+        numbers themselves can be trusted.
+      </p>
+      <p>
+        <strong>I am looking for a PhD position on robot learning for manipulation</strong>, with a
+        particular interest in learned world models and in evaluation protocols that hold up outside
+        the lab. The <a href="research/index.html">research page</a> sets out in more detail where I
+        stand and which questions I would want to work on.
+      </p>
+    </section>
 
-      <div class="contact-grid contact-grid--single">
-        <div class="card">
-          <h3>Email</h3>
-          <p>
-            The best way to reach me. If you are writing about a PhD position, the
-            <a href="research/index.html">research page</a> says where I stand and which
-            questions I would want to work on.
-          </p>
-          <p class="card-mail"><a href="mailto:luca.mimouni.phd@gmail.com">luca.mimouni.phd@gmail.com</a></p>
+    <section id="interests">
+      <h2>Research interests</h2>
+      <ul class="interests">
+        <li><strong>Diffusion-based policies</strong>, and flow matching in particular — generative models as action models, and their multi-modality on real hardware.</li>
+        <li><strong>Imitation learning and reinforcement learning</strong> — where demonstrations stop being enough, and what corrections on the states a policy actually visits change about what it learns.</li>
+        <li><strong>World models</strong> — learning the dynamics well enough to plan or to train inside them, rather than only on the robot.</li>
+        <li><strong>Transferring internet-scale data to robotics</strong> — turning human video, with no action labels, into something a manipulation policy can learn from.</li>
+        <li><strong>Evaluation protocols that hold up outside the lab</strong> — measuring lighting, surfaces, object variation and recovery from failure, rather than holding them fixed.</li>
+      </ul>
+    </section>
+
+    <section id="current">
+      <h2>Current work</h2>
+      <p>
+        At Gobano Robotics I co-develop a robot learning stack for real-world manipulation, and in
+        particular for soft materials — garments, towels. It combines imitation learning,
+        flow-matching and diffusion policies, offline reinforcement learning and learned
+        stage-aware reward models, on dual-arm systems. I built the teleoperation and
+        data-collection tooling behind more than <strong>100 hours of robot data</strong> —
+        teleoperated demonstrations and policy rollouts, from raw trajectories to training-ready
+        episodes — with human-in-the-loop correction and DAgger-style collection. I then run and
+        analyse the training experiments that follow — data quality, failure modes, generalisation.
+      </p>
+      <p>
+        The part I found most instructive is the deployment: four months on dual-arm hardware inside
+        a working industrial laundry near Paris, taking state-of-the-art algorithms and trying to
+        make them work under real industrial constraints.
+        <a href="research/index.html">More on that here →</a>
+      </p>
+    </section>
+
+    <section id="works">
+      <h2>Selected work</h2>
+
+      <ol class="works">
+
+        <li>
+          <a class="work-thumb" href="projects/interior-point.html">
+            <img src="assets/img/work/unmix1.png" alt="Recovered spectrum against ground truth, and the activated spectral atoms" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/interior-point.html">An interior-point algorithm for spectral unmixing of Mars hyperspectral images</a></p>
+            <p class="work-venue">Master's thesis, LS2N — École Centrale de Nantes, May 2025.</p>
+            <p class="work-methods">Constrained quadratic programming · KKT conditions · Python</p>
+            <p class="work-abs">
+              Which minerals, and in what proportion, compose a single pixel of the Martian surface?
+              The abundances are constrained to a simplex, so the problem is a constrained quadratic
+              program; the solver follows the central path defined by its KKT conditions.
+            </p>
+            <p class="work-links">
+              <a href="assets/files/interior-point-report.pdf" target="_blank">pdf</a>
+              <a href="https://github.com/LucaMIMOUNI/Interior_Point" target="_blank" rel="noopener">code</a>
+              <a href="projects/interior-point.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <a class="work-thumb" href="projects/unet-segmentation.html">
+            <img src="assets/img/work/predictions.png" alt="Test images, predicted masks and overlays in three rows" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/unet-segmentation.html">U-Net for semantic segmentation of microscopy images</a></p>
+            <p class="work-venue">Laboratory project — École Centrale de Nantes, February 2025.</p>
+            <p class="work-methods">Encoder–decoder architectures · convolutional networks · Python</p>
+            <p class="work-abs">
+              Labelling every pixel rather than the image as a whole. The skip connections are the
+              point: they carry back the spatial detail that pooling throws away, which is exactly
+              what a plain classifier cannot recover.
+            </p>
+            <p class="work-links">
+              <a href="https://github.com/LucaMIMOUNI/Unet_for_Sementic_Segmentation" target="_blank" rel="noopener">code</a>
+              <a href="projects/unet-segmentation.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <a class="work-thumb" href="projects/satellite-reconstruction.html">
+            <img src="assets/img/work/satimageavg.png" alt="Raw image, simulated gain field and empirical-mean correction side by side" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/satellite-reconstruction.html">Satellite image reconstruction by per-column gain estimation</a></p>
+            <p class="work-venue">Image processing project — École Centrale de Nantes, January 2025.</p>
+            <p class="work-methods">Markov random fields · maximum-likelihood and MAP estimation · MATLAB</p>
+            <p class="work-abs">
+              Satellite sensors do not all respond identically, and the difference shows up as
+              vertical striping — the pyjama effect. Modelling the image as a Markov random field
+              turns destriping into estimating the log-gain of each sensor column: closed-form under
+              a Gaussian prior, harder but far more robust under a Laplacian one.
+            </p>
+            <p class="work-links">
+              <a href="assets/files/satellite-reconstruction-report.pdf" target="_blank">pdf</a>
+              <a href="https://github.com/LucaMIMOUNI/Satellite_image_reconstruction/tree/main" target="_blank" rel="noopener">code</a>
+              <a href="projects/satellite-reconstruction.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <a class="work-thumb" href="projects/feedforward-filament-extrusion.html">
+            <img src="assets/img/work/combinetau.png" alt="Controller response across a range of process time constants" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/feedforward-filament-extrusion.html">Model-based feedforward control for filament extrusion in robotic 3D printing</a></p>
+            <p class="work-venue">Internship, Liqtra GmbH — Hamburg, August 2024.</p>
+            <p class="work-methods">System identification · model inversion · feedforward control · Python</p>
+            <p class="work-abs">
+              A printer that moves faster than its extruder can respond lays down the wrong amount of
+              plastic, and nothing measures the bead as it is laid. Inverting a first-order model of
+              the process compensates the delay in open loop — the command is corrected before the
+              print starts, and the printer runs it blind.
+            </p>
+            <p class="work-links">
+              <a href="assets/files/feedforward-extrusion-report.pdf" target="_blank" rel="noopener">pdf</a>
+              <a href="projects/feedforward-filament-extrusion.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <a class="work-thumb" href="projects/usv-navigation.html">
+            <img src="assets/img/work/sea3ng.jpg" alt="An unmanned surface vehicle under way off a mountainous coast" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/usv-navigation.html">Autonomous navigation and station-keeping for an unmanned surface vehicle</a></p>
+            <p class="work-venue">Aquabot challenge, SIREHNA / Naval Group — three months, 2023. Team of five.</p>
+            <p class="work-methods">Path planning · Kalman filtering · perception · ROS 2, C++</p>
+            <p class="work-abs">
+              Identify the target vessel among islands, buoys and other traffic, then hold station
+              thirty metres behind it, autonomously, at sea. Perception, state estimation and
+              planning had to hold together under conditions none of them saw in isolation.
+            </p>
+            <p class="work-links">
+              <a href="https://www.sirehna.com/challenge-virtuel-drone-sirehna-aqua-bot-2023/" target="_blank" rel="noopener">challenge</a>
+              <a href="projects/usv-navigation.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+        <li>
+          <a class="work-thumb" href="projects/smart-immo.html">
+            <img src="assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="projects/smart-immo.html">Smart Immo — what really prices a Paris apartment</a></p>
+            <p class="work-venue">Independent project, July 2026.</p>
+            <p class="work-methods">Regression · feature engineering · causal caution · Python</p>
+            <p class="work-abs">
+              144,000 notarised Paris sales, cleaned and enriched into a valuation model landing
+              within about 10% of the true price — and used to ask whether the energy label carries
+              any signal once location and surface are accounted for.
+            </p>
+            <p class="work-links">
+              <a href="assets/files/smart-immo-report.pdf" target="_blank">pdf</a>
+              <a href="https://github.com/LucaMIMOUNI/smart_immo" target="_blank" rel="noopener">code</a>
+              <a href="projects/smart-immo.html">write-up</a>
+            </p>
+          </div>
+        </li>
+
+      </ol>
+    </section>
+
+    <section id="notes">
+      <h2>ML blog</h2>
+      <p>
+        My current machine learning blog, where I like to post some interesting stuff, mostly for
+        pedagogical purposes. <a href="blog/index.html">See full blog →</a>
+      </p>
+      <ul class="works works--plain">
+        <li>
+          <a class="work-thumb" href="blog/metropolis-hastings.html">
+            <img src="assets/img/work/metropolis-hastings-still.png" alt="A Markov chain walking up a multi-modal surface, beside the acceptance test" loading="lazy">
+          </a>
+          <div>
+            <p class="work-title"><a href="blog/metropolis-hastings.html">Metropolis–Hastings: sampling a density you cannot normalise</a></p>
+            <p class="work-venue">Note, July 2026.</p>
+            <p class="work-methods">Markov chain Monte Carlo · detailed balance · Python</p>
+            <p class="work-abs">
+              You know the target only up to a constant you cannot compute. Build a Markov chain
+              instead, and choose its transition kernel so that the distribution it converges to is
+              exactly the one you wanted — detailed balance is the condition that buys you this.
+            </p>
+            <p class="work-links">
+              <a href="blog/metropolis-hastings.html">note</a>
+              <a href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">code</a>
+            </p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section id="positions">
+      <h2>Positions</h2>
+      <div class="entries">
+
+        <div class="entry">
+          <p class="yr">2025 – 2026</p>
+          <div>
+            <h3>Research engineer</h3>
+            <p class="org">Gobano Robotics, Nantes — robot learning start-up</p>
+            <details class="more">
+              <summary>Responsibilities</summary>
+              <ul>
+                <li>Robot learning stack for manipulation of soft materials — imitation learning, flow-matching and diffusion policies, offline reinforcement learning, learned stage-aware reward models, on dual-arm systems</li>
+                <li>Teleoperation and data-collection tooling behind 100+ hours of robot data; human-in-the-loop correction, DAgger-style iterative collection on the states where the policy failed most often</li>
+                <li>Design and analysis of policy training experiments — data quality, failure modes, generalisation</li>
+                <li>Four months of deployment onto dual-arm hardware in a working industrial laundry near Paris — textile handling, inspection and sorting under production constraints</li>
+                <li>First engineering hire on the founding team; worked directly with the CTO, from research prototype to on-site deployment</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="yr">2024 – 2025</p>
+          <div>
+            <h3>Robotics engineer <span style="font-family:var(--sans);font-size:.68rem;color:var(--text-soft)">(part time)</span></h3>
+            <p class="org">Naval Group, Nantes</p>
+            <details class="more">
+              <summary>Responsibilities</summary>
+              <ul>
+                <li>ROS 2 C++/Python stack pairing computer vision with industrial robots (UR, KUKA, Yaskawa)</li>
+                <li>Scan-and-plan workflows on MoveIt and PCL for autonomous welding, including an ICP routine registering the scanned part to its CAD model — the proof of concept went into real industrial use</li>
+                <li>Perception and navigation for Boston Dynamics Spot — YOLO-based detection, Nav2</li>
+                <li>VR teleoperation for a robotic arm with real-time operator feedback</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="yr">2024</p>
+          <div>
+            <h3>Research engineer <span style="font-family:var(--sans);font-size:.68rem;color:var(--text-soft)">(internship)</span></h3>
+            <p class="org">Liqtra GmbH, Hamburg</p>
+            <details class="more">
+              <summary>Responsibilities</summary>
+              <ul>
+                <li>R&amp;D on robotic 3D printing over complex, non-planar surfaces</li>
+                <li>Path planning and control software for a 5-axis robotic arm, with an inverse-kinematics solver based on Newton–Raphson iteration</li>
+                <li>Model-based feedforward control for filament extrusion, inverting a first-order process model to compensate the extruder's response delay in open loop — see [4]</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+        <div class="entry">
+          <p class="yr">2023</p>
+          <div>
+            <h3>Aquabot Challenge</h3>
+            <p class="org">SIREHNA, Nantes — team lead, five people</p>
+            <details class="more">
+              <summary>Details</summary>
+              <ul>
+                <li>National robotics challenge, 100+ engineering students</li>
+                <li>Autonomous patrol algorithm for an unmanned surface vehicle — see [5]</li>
+                <li>Nav2, C++, Python, Kalman filtering, PCL, OpenCV, RViz, Gazebo, VRX, A*</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="education">
+      <h2>Education &amp; background</h2>
+      <div class="entries" style="margin-bottom:1.5rem">
+        <div class="entry">
+          <p class="yr">2026 —</p>
+          <div>
+            <h3>MSc, Mathematics (M1)</h3>
+            <p class="org">Aix-Marseille Université — remote</p>
+            <ul>
+              <li>Applied mathematics — partial differential equations, probability and statistics, numerical analysis</li>
+              <li>Taken part-time, alongside independent research work</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="yr">2022 – 2025</p>
+          <div>
+            <h3>MSc, Computer Science — Robotics and AI</h3>
+            <p class="org">École Centrale de Nantes — GPA 3.87 / 4.00</p>
+            <ul>
+              <li>Robotics — control, computer vision, manipulators, autonomous navigation</li>
+              <li>AI — machine learning, deep learning, optimisation, graph theory, time series</li>
+              <li>Thesis: <em>Interior-point optimisation for spectral unmixing</em> — see [1]</li>
+            </ul>
+          </div>
+        </div>
+        <div class="entry">
+          <p class="yr">2019 – 2022</p>
+          <div>
+            <h3>BSc, Mathematics</h3>
+            <p class="org">Université de Rennes 1 — 15.49 / 20, ranked 4th of 96</p>
+            <ul>
+              <li>Optimisation, complex analysis, topology, linear algebra, differential equations</li>
+              <li>Probability and statistics</li>
+              <li>Continuum and fluid mechanics, electromagnetism, optics</li>
+            </ul>
+          </div>
         </div>
       </div>
 
-      <div class="contact-links">
-        <a class="btn" href="https://github.com/LucaMIMOUNI" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://www.linkedin.com/in/luca-mimouni-83b721240/" target="_blank" rel="noopener">LinkedIn</a>
+      <table class="kv">
+        <tr>
+          <th>Robot learning</th>
+          <td>Imitation learning · reinforcement learning · flow-matching and diffusion policies · offline RL · learned stage-aware reward models · DAgger-style iterative data collection · human-in-the-loop training · teleoperation and data pipelines</td>
+        </tr>
+        <tr>
+          <th>Mathematics</th>
+          <td>Convex and constrained optimisation · Fourier and wavelet transforms · inverse problems and statistical estimation · Bayesian inference and MCMC · score diffusion and flow matching transport · latent representations and learned dynamics</td>
+        </tr>
+        <tr>
+          <th>Frameworks</th>
+          <td>PyTorch · LeRobot · MuJoCo · robomimic · ROS 2 · MoveIt · Nav2 · PCL · OpenCV · Gazebo</td>
+        </tr>
+        <tr>
+          <th>Programming</th>
+          <td>Python · C++ · MATLAB · Git · Docker · Linux · LaTeX</td>
+        </tr>
+        <tr>
+          <th>Hardware</th>
+          <td>Dual-arm platforms — YAM, Fairino, Piper, Dobot · industrial arms — UR, KUKA, Yaskawa · Boston Dynamics Spot · unmanned surface vehicle</td>
+        </tr>
+        <tr>
+          <th>Languages</th>
+          <td>French (native) · English (C1, TOEIC 900/990) · German (B1)</td>
+        </tr>
+        <tr>
+          <th>Otherwise</th>
+          <td>Alpinism, trail running and trekking · piano, self-taught for eight years</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <div class="note">
+        <span class="h">Writing about a PhD position</span>
+        <p>
+          The best way to reach me is by email, at
+          <a href="mailto:luca.mimouni.phd@gmail.com">luca.mimouni.phd@gmail.com</a>. I read
+          everything that arrives there and answer within a couple of days.
+        </p>
+        <p>
+          If you work on robot learning and something on this page overlaps with what your group is
+          doing, I would rather hear about it than not — including if you think I have the emphasis
+          wrong. The <a href="research/index.html">research page</a> is the longer version of what I
+          would want to work on; the <a href="assets/files/CV_MIMOUNI_Luca_PhD-position.pdf" target="_blank" rel="noopener">CV</a> is one page.
+        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-</main>
+    <footer>
+      <p>© <span id="year">2026</span> Luca Mimouni · Nantes, France</p>
+      <p>Built by hand — no frameworks. <a href="freelance/index.html">Freelance work</a></p>
+    </footer>
 
-<footer class="footer">
-  <div class="wrap">
-    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
-    <p class="footer-alt"><a href="freelance/index.html">Freelance work</a></p>
-  </div>
-</footer>
+  </main>
+</div>
 
-<script src="assets/js/main.js"></script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const root = document.documentElement;
+  const saved = localStorage.getItem('theme');
+  if (saved) root.setAttribute('data-theme', saved);
+  document.getElementById('toggle').addEventListener('click', () => {
+    const dark = getComputedStyle(root).getPropertyValue('--bg').trim() === '#14140f';
+    const next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+  });
+</script>
 </body>
 </html>

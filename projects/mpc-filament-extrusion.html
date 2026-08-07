@@ -3,120 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model predictive control for filament extrusion — Luca Mimouni</title>
-<meta name="description" content="An MPC strategy holding commanded volumetric flow through step changes in demand, for a high-speed 3D printer.">
-<meta property="og:title" content="Model predictive control for filament extrusion — Luca Mimouni">
-<meta property="og:description" content="An MPC strategy holding commanded volumetric flow through step changes in demand, for a high-speed 3D printer.">
-<meta property="og:url" content="https://lucamimouni.github.io/projects/mpc-filament-extrusion.html">
-<meta property="og:site_name" content="Luca Mimouni">
-<meta property="og:locale" content="en_GB">
-<meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/combinetau.png">
-<meta property="og:image:alt" content="An MPC strategy holding commanded volumetric flow through step changes in demand, for a high-speed 3D printer.">
-<meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/combinetau.png">
-<meta property="og:type" content="article">
-<meta name="twitter:card" content="summary_large_image">
+<title>Moved — filament extrusion — Luca Mimouni</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=feedforward-filament-extrusion.html">
+<link rel="canonical" href="feedforward-filament-extrusion.html">
 <link rel="stylesheet" href="../assets/css/style.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◆</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.88em' font-size='88' font-family='Georgia,serif'>L</text></svg>">
 </head>
 <body>
-
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a class="brand" href="../index.html">LM<span>.</span></a>
-    <nav aria-label="Main">
-      <ul class="nav-links">
-        <li><a href="../index.html#about">About</a></li>
-        <li><a href="../research/index.html">Research</a></li>
-        <li><a href="../index.html#projects">Projects</a></li>
-        <li><a href="../index.html#cv">CV</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <a class="nav-blog" href="../blog/index.html"><span class="mark" aria-hidden="true">◆</span><span class="label-long">Machine Learning</span><span class="label-short">ML</span> Blog</a>
-    <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
-      <svg class="sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><g stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></g></svg>
-      <svg class="moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.3 8.3 0 1 0 10.5 10.5z"/></svg>
-    </button>
-  </div>
-</header>
-
 <main id="main">
-<article class="post">
-  <div class="wrap">
-
-    <a class="back" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
-
-    <header class="post-head">
-      <p class="post-meta">Aug 2024<span class="sep">·</span>Liqtra GmbH, Hamburg · Control theory</p>
-      <h1>Model predictive control for filament extrusion</h1>
-      <p class="post-lede">A printer that changes speed faster than its extruder can respond lays down the wrong amount of plastic. The fix is to command the future rather than the present.</p>
-      <ul class="tags"><li>Python</li><li>Optimal control</li></ul>
-      <p class="project-links">
-        <a href="https://drive.google.com/file/d/1277QnINTXJSyQ3qGzkKnoP_SkFRDMQH7/view?usp=sharing" target="_blank" rel="noopener">
-          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M4 0h5.5L14 4.5V15a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V1a1 1 0 0 1 1-1zm5 1.5V5h3.5L9 1.5zM5.5 8h5v1.2h-5V8zm0 2.6h5v1.2h-5v-1.2z"/></svg>
-          Full report (PDF)
-        </a>
+  <section class="section">
+    <div class="wrap">
+      <h1>This page has moved</h1>
+      <p class="lede">
+        The extrusion write-up is filed under its correct name — the strategy is model-based
+        feedforward, not MPC. You should be redirected automatically.
       </p>
-    </header>
-
-    <figure class="fig post-hero">
-      <div class="plate"><img src="../assets/img/work/results0.png" alt="Corrected flow tracking a step change in desired flow" loading="lazy" width="1500" height="822"></div>
-      <figcaption>The controller overshoots the command deliberately — 24 mm³/s against a setpoint of 18 — so that delivered flow reaches the target quickly instead of creeping up to it.</figcaption>
-    </figure>
-
-    <div class="post-body">
-      <h2>The problem</h2>
-      <p>
-        Liqtra GmbH builds 3D printers that reach record print times without giving up accuracy. Speed
-        is exactly what makes extrusion hard: when the print head demands a step change in volumetric
-        flow, the plastic does not oblige instantly. The filament path has dynamics, and the delivered
-        flow lags the commanded one — which shows up in the part as under- and over-extrusion.
-      </p>
-    <figure class="fig">
-      <div class="plate"><img src="../assets/img/work/fullprocess2.png" alt="Diagram of the full extrusion process" loading="lazy" width="1500" height="850"></div>
-      <figcaption>The full process, from motor command through the filament path to deposited material.</figcaption>
-    </figure>
-      <h2>The controller</h2>
-      <p>
-        A <strong>model predictive controller</strong> plans over a horizon instead of reacting to the
-        current error alone. Knowing the extruder's response, it can deliberately overshoot the command
-        the moment demand jumps, then decay back to the setpoint as the delivered flow catches up.
-      </p>
-    <figure class="fig">
-      <div class="plate"><img src="../assets/img/work/block.png" alt="Block diagram of the control loop" loading="lazy" width="815" height="140"></div>
-      <figcaption>The control loop.</figcaption>
-    </figure>
-      <h2>Does it hold up?</h2>
-      <p>
-        A controller tuned to one operating point is not worth much on a machine whose dynamics shift
-        with material and temperature. Sweeping the process time constant shows how the response degrades
-        — or doesn't — away from nominal.
-      </p>
-    <figure class="fig">
-      <div class="plate"><img src="../assets/img/work/combinetau.png" alt="Response across a range of time constants" loading="lazy" width="934" height="737"></div>
-      <figcaption>The same controller against a range of process time constants.</figcaption>
-    </figure>
-      <p class="note">Developed during a summer internship at Liqtra GmbH. The code is confidential; the full report is linked above.</p>
+      <p><a class="btn btn-primary" href="feedforward-filament-extrusion.html">Go to the write-up</a></p>
     </div>
-
-    <footer class="post-foot">
-      <a class="btn" href="https://drive.google.com/file/d/1277QnINTXJSyQ3qGzkKnoP_SkFRDMQH7/view?usp=sharing" target="_blank" rel="noopener">Full report (PDF)</a>
-      <a class="btn" href="../index.html#projects"><span aria-hidden="true">←</span> All projects</a>
-    </footer>
-
-  </div>
-</article>
+  </section>
 </main>
-
-<footer class="footer">
-  <div class="wrap">
-    <p>© <span id="year">2026</span> Luca Mimouni. Built by hand — no frameworks.</p>
-    <p class="footer-alt"><a href="../freelance/index.html">Freelance work</a></p>
-  </div>
-</footer>
-
-<script src="../assets/js/main.js"></script>
 </body>
 </html>
