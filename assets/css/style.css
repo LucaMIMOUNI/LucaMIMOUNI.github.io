@@ -570,15 +570,13 @@ figure.fig figcaption {
 .note { font-size: .88rem; color: var(--text-soft); opacity: .85; }
 
 /* ── Hand-written diagrams ───────────────────────────────
-   Two variants per figure: a wide layout and a stacked one, swapped at
-   600px. SVG coordinates cannot reflow, so the layout is the thing that
-   has to change, not the scale. */
-.diagram svg { width: 100%; height: auto; display: block; }
-.diagram-narrow { display: none; max-width: 320px; margin-inline: auto; }
-@media (max-width: 600px) {
-  .diagram-wide { display: none; }
-  .diagram-narrow { display: block; }
-}
+   Capped well short of the 1080px wrap, or a 760x470 viewBox renders
+   almost 700px tall. SVG coordinates cannot reflow, so below its natural
+   width the diagram scrolls in its own box rather than shrinking the
+   labels past legibility. */
+.diagram { max-width: 660px; }
+.diagram-scroll { overflow-x: auto; }
+.diagram svg { width: 100%; height: auto; display: block; min-width: 560px; }
 
 .diagram .d-box { fill: none; stroke: var(--accent); stroke-width: 1.4; }
 .diagram .d-box--wall { fill: color-mix(in srgb, var(--accent) 7%, transparent); }

@@ -64,9 +64,10 @@
       <h2>Where the field is today</h2>
       <p>
         A large number of well-funded companies now set expectations for the field. The ones I
-        follow most closely: Physical Intelligence, whose generalist vision-language-action
-        policies now add reinforcement learning from on-robot experience to close the last few
-        percent <a href="#ref-1">[1]</a>; Generalist AI, whose dexterity results are the most
+        follow most closely: Physical Intelligence, among the first to push generalist
+        vision-language-action policies at this scale and unusually open with it — open model
+        weights, research papers, and blog write-ups detailed enough to be worth reading — with
+        results across a wide spread of tasks <a href="#ref-1">[1]</a>; Generalist AI, whose dexterity results are the most
         impressive I have seen; <a href="https://www.rhoda.ai/" target="_blank" rel="noopener">Rhoda</a>,
         who are betting on video data scaling for robotics — a bet I find interesting, and one I
         come back to in <a href="#route-one">Route one</a> below; and, on the open-source side,
@@ -94,26 +95,21 @@
       <h2>The closest anyone has come</h2>
       <p>
         For me, Dyna Robotics has come closest to a real deployment. Their arms have been folding
-        commercial laundry for around ten months — "Sophie Swiftfold" among them, working at
-        Monster Laundry in Midtown Sacramento, with enough of a track record that regional news,
-        FOX40 included, went and filmed it <a href="#ref-4">[4]</a>. That is not a benchmark score; it is a shift, in a
-        commercial setting, on a task a person is paid to do.
+        commercial laundry for around ten months, at Monster Laundry in Midtown Sacramento
+        <a href="#ref-4">[4]</a>.
       </p>
       <p>
-        And even so, the robot runs at roughly 60% of human throughput, on one task, in a setting
-        chosen for it. Folding is also not an accepted benchmark — there is no third party against
-        whom the figure can be compared. This is not a criticism of Dyna, who are further along
-        than anyone. It is an illustration that the distance between a headline result and a
-        deployed system is made of things the headline does not report.
+        Ten months on a floor is also ten months of finding out how unforgiving that floor is. How
+        does the system recover from a crash? How do you standardise a setup so that the next
+        installation is not a fresh project? What happens the day the hardware itself fails? Can
+        any of it hold the pace of a human operator? Those are the questions a deployment has to
+        answer, and a benchmark never asks.
       </p>
-      <!-- TODO Luca : le "roughly 60% of human throughput" venait du run serviettes,
-           que tu viens de retirer. Tel quel, la phrase se lit comme si le chiffre
-           portait sur le déploiement blanchisserie — ce que je ne peux pas sourcer.
-           Soit tu confirmes qu'il vaut pour la blanchisserie, soit je le retire. -->
 
       <h2>Four walls</h2>
       <figure class="fig diagram">
-        <svg class="diagram-wide" viewBox="0 0 760 470" role="img" aria-labelledby="fig1a-t">
+        <div class="diagram-scroll">
+        <svg viewBox="0 0 760 470" role="img" aria-labelledby="fig1a-t">
           <title id="fig1a-t">Four walls between a published result and a system that runs outside the lab. Generalisation: zero-shot into a factory, what success rate, and how much data to match the paper. Speed: does it match a human operator's throughput. Adaptability: a case never seen in training, handled or failed silently. The data problem: months of collection, terabytes and a GPU cluster. All four point at working outside the lab, and a dashed link asks whether generalisation and adaptability are the same wall.</title>
           <defs>
             <marker id="ah1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
@@ -160,77 +156,15 @@
           <text class="d-label" x="380" y="222">Working outside</text>
           <text class="d-label" x="380" y="244">the lab</text>
         </svg>
-
-        <svg class="diagram-narrow" viewBox="0 0 300 596" role="img" aria-labelledby="fig1b-t">
-          <title id="fig1b-t">The same four walls, stacked: generalisation, adaptability, speed and the data problem, all feeding into working outside the lab.</title>
-          <defs>
-            <marker id="ah2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-              <path d="M0 0 L10 5 L0 10 z" class="d-head"/>
-            </marker>
-          </defs>
-
-          <path class="d-arrow" d="M14 58 V474 H150 V486" marker-end="url(#ah2)"/>
-          <line class="d-arrow" x1="30" y1="58"  x2="14" y2="58"/>
-          <line class="d-arrow" x1="30" y1="170" x2="14" y2="170"/>
-          <line class="d-arrow" x1="30" y1="282" x2="14" y2="282"/>
-          <line class="d-arrow" x1="30" y1="394" x2="14" y2="394"/>
-
-          <rect class="d-box d-box--wall" x="30" y="8" width="260" height="100" rx="10"/>
-          <text class="d-label" x="160" y="34">Generalisation</text>
-          <text class="d-body" x="160" y="58">Zero-shot π*0.6 into a factory —</text>
-          <text class="d-body" x="160" y="76">what success rate? And how much</text>
-          <text class="d-body" x="160" y="94">data to match the paper?</text>
-
-          <rect class="d-box d-box--wall" x="30" y="120" width="260" height="100" rx="10"/>
-          <text class="d-label" x="160" y="146">Adaptability</text>
-          <text class="d-body" x="160" y="170">A case never seen in training —</text>
-          <text class="d-body" x="160" y="188">can the policy handle it, or does</text>
-          <text class="d-body" x="160" y="206">it fail silently?</text>
-
-          <rect class="d-box d-box--wall" x="30" y="232" width="260" height="100" rx="10"/>
-          <text class="d-label" x="160" y="258">Speed</text>
-          <text class="d-body" x="160" y="282">A high success rate is not enough:</text>
-          <text class="d-body" x="160" y="300">does it match a human operator's</text>
-          <text class="d-body" x="160" y="318">throughput?</text>
-
-          <rect class="d-box d-box--wall d-box--key" x="30" y="344" width="260" height="100" rx="10"/>
-          <text class="d-label d-label--key" x="160" y="370">The Data problem</text>
-          <text class="d-body" x="160" y="394">Months of collection, terabytes,</text>
-          <text class="d-body" x="160" y="412">and a GPU cluster — is that still</text>
-          <text class="d-body" x="160" y="430">a success?</text>
-
-          <rect class="d-box d-box--hub" x="70" y="490" width="160" height="80" rx="12"/>
-          <text class="d-label" x="150" y="516">Working outside</text>
-          <text class="d-label" x="150" y="538">the lab</text>
-        </svg>
+        </div>
         <figcaption>
           None of these is a tuning problem. Each one is a research question.
         </figcaption>
       </figure>
 
       <p>
-        Four things stand between a result and a system that runs on its own. None of them is a
-        tuning problem.
-      </p>
-      <p>
-        <strong>Generalisation.</strong> Take a state-of-the-art policy zero-shot into a factory it
-        has never seen: what success rate survives, and how much data does it take to get back to
-        the figure in the paper?
-      </p>
-      <p>
-        <strong>Adaptability.</strong> A case that never appeared in training will appear on the
-        floor. Can the policy handle it, or does it fail without signalling that it has failed?
-      </p>
-      <p>
-        <strong>Speed.</strong> A high success rate is not sufficient. A policy that works at a
-        fraction of a human operator's throughput has not replaced the operator.
-      </p>
-      <p>
-        <strong>Data.</strong> Months of collection, terabytes of it, and a GPU cluster. If that is
-        what a working system costs, it is not obvious the system is a success.
-      </p>
-      <p>
-        The fourth wall is the one the other three lean on, so it is where I would start.
+        Four things stand between a published result and a system that runs on its own, and the
+        fourth is the one the other three lean on — so it is where I would start.
       </p>
 
 
