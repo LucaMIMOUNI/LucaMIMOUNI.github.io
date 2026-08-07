@@ -602,6 +602,8 @@ figure.fig figcaption {
 .diagram a:hover .d-box { stroke: var(--accent); }
 .diagram a:hover .d-label--link { text-decoration: underline; }
 
+.wondering { font-style: normal; margin-left: .15em; }
+
 /* ── Numbered references ─────────────────────────────── */
 .refs {
   max-width: 68ch; margin: 1.4rem 0 0; padding-left: 1.5rem;

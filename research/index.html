@@ -53,9 +53,9 @@
       <h1>Where I stand</h1>
       <p class="post-lede">
         I spent a year building, then deploying — or more accurately, trying to deploy — robot
-        learning for manipulation in an industrial setting. What I mostly took away is how far we
-        still have to walk before physical AI can actually be deployed. This is where I stand on
-        that problem, and which axes I think we should take to make it work.
+        learning, especially for manipulation in an industrial setting. What I mostly took away is
+        how far we still have to walk before physical AI can actually be deployed. This is where I
+        stand on that problem, and which axes I think we should take to make it work.
       </p>
     </header>
 
@@ -67,40 +67,52 @@
         follow most closely: Physical Intelligence, whose generalist vision-language-action
         policies now add reinforcement learning from on-robot experience to close the last few
         percent <a href="#ref-1">[1]</a>; Generalist AI, whose dexterity results are the most
-        impressive I have seen; and, on the open-source side, Hugging Face's LeRobot, which is the
-        reason a student with a €400 arm can run the same class of policy as a funded lab.
-        Academic work reports the same shape of result — RL-100 <a href="#ref-2">[2]</a> among
-        others: imitation for the prior, reinforcement learning on hardware to finish.
+        impressive I have seen; <a href="https://www.rhoda.ai/" target="_blank" rel="noopener">Rhoda</a>,
+        who are betting on video data scaling for robotics — a bet I find interesting, and one I
+        come back to in <a href="#route-one">Route one</a> below; and, on the open-source side,
+        Hugging Face's LeRobot, which has grown an amazing community working to improve robot
+        learning, day by day.
       </p>
-      <!-- TODO Luca : ajoute ici les autres entreprises que tu suis. Le nom
-           "Rhoda AI" que tu m'as donné n'existe pas à ma connaissance —
-           vérifie l'orthographe avant de l'ajouter. -->
+      <p>
+        Academic work reports results just as interesting. I think of SARM
+        <a href="#ref-3">[3]</a> for cloth folding, or RL-100 <a href="#ref-2">[2]</a> for the full
+        pipeline: imitation learning, then offline reinforcement learning, then online.
+      </p>
       <p>
         The numbers coming out of this are striking. Above 99% success. More than 24 hours of
         unattended operation. Zero-shot transfer to tasks with only a handful of demonstrations.
       </p>
       <p>
         So there we are. Manipulation is solved, physical AI works, and we can all move on to the
-        next topic.
+        next topic!
       </p>
       <p>
         Then where are the AI-powered robots in the industry?
+        <span class="wondering" role="img" aria-label="thinking face">🤔</span>
       </p>
 
       <h2>The closest anyone has come</h2>
       <p>
-        For me, Dyna Robotics has come closest to a real deployment. Their public result is a
-        continuous 24-hour run folding over 800 napkins to restaurant production standards, with a
-        99.4% success rate and no human intervention <a href="#ref-3">[3]</a>. That is not a
-        benchmark score; it is a shift, in a commercial setting, on a task a person is paid to do.
+        For me, Dyna Robotics has come closest to a real deployment. Their arms have been folding
+        commercial laundry for around ten months — "Sophie Swiftfold" among them, working at
+        Monster Laundry in Midtown Sacramento, with enough of a track record that regional news,
+        FOX40 included, went and filmed it. That is not a benchmark score; it is a shift, in a
+        commercial setting, on a task a person is paid to do.
       </p>
+      <!-- TODO Luca : je n'ai pas de source pour ce paragraphe. Tu m'as donné les
+           faits (Sophie Swiftfold, Monster Laundry, Midtown Sacramento, FOX40,
+           ~10 mois) mais aucun lien, et la référence [4] (rapport DYNA-1) ne
+           couvre que le run serviettes. Donne-moi l'URL du reportage : sur une
+           page lue par des professeurs, c'est l'affirmation la plus forte de la
+           section et la seule sans référence. -->
       <p>
-        What I find more valuable than the number is that they publish the road to it. Their own
-        account runs week by week: a base model that completes a single fold but falls apart after
+        What I find more valuable than any single deployment is that they publish the road to one.
+        Their own account of the napkin-folding run goes week by week: a base model that completes
+        a single fold but falls apart after
         five minutes; then one hour unaided, with compounding errors it cannot recover from; then
         eight hours, at six or seven napkins an hour; then a first 24-hour run at low quality; and
         only by the sixth week, sustained 24-hour operation at production quality
-        <a href="#ref-3">[3]</a>. Almost none of that appears in a paper. All of it is what
+        <a href="#ref-4">[4]</a>. Almost none of that appears in a paper. All of it is what
         deployment actually looks like.
       </p>
       <p>
@@ -110,11 +122,6 @@
         who are further along than anyone. It is an illustration that the distance between a
         headline result and a deployed system is made of things the headline does not report.
       </p>
-      <!-- TODO Luca : tu m'as parlé d'une tâche "laundry towel stacking sur
-           un an". Le résultat public que j'ai pu vérifier est le run de 24h
-           sur les serviettes de restaurant, plus des déploiements en
-           blanchisserie mentionnés séparément. Vérifie avant d'ajouter la
-           version linge, et donne-moi la source. -->
 
       <h2>Four walls</h2>
       <p>
@@ -215,7 +222,7 @@
       <p>
         We would like an elegant answer: the right inductive bias, the right architecture,
         generalisation from a hundred demonstrations. I have come to think that hope runs into the
-        bitter lesson <a href="#ref-4">[4]</a>. It is not reasonable to ask a model to behave
+        bitter lesson <a href="#ref-5">[5]</a>. It is not reasonable to ask a model to behave
         correctly over a region of the data space it has never seen, and asking it more cleverly
         does not change that. Structure buys efficiency at the margin. It does not remove the
         requirement.
@@ -227,7 +234,7 @@
         routes look serious to me.
       </p>
 
-      <h3>Route one — turn human video into usable robot data</h3>
+      <h3 id="route-one">Route one — turn human video into usable robot data</h3>
       <p>
         Internet video is the resource that scaled language models, and it now has a robotics form.
         The naive version does not work: video gives outcomes and never commanded actions, with no
@@ -237,16 +244,16 @@
       <p>
         The work I find convincing does not train on video, it converts it. Phantom edits human
         video into robot-compatible demonstrations and trains policies with no robot data at all
-        <a href="#ref-5">[5]</a>. Masquerade extends this: it recovers 3-D hand poses, inpaints the
+        <a href="#ref-6">[6]</a>. Masquerade extends this: it recovers 3-D hand poses, inpaints the
         human arms, and overlays a rendered bimanual robot tracking the recovered end-effector
         trajectories, pre-training on edited frames before a small number of robot demonstrations
-        per task <a href="#ref-6">[6]</a>.
+        per task <a href="#ref-7">[7]</a>.
       </p>
       <p>
         A more recent result pushes further. Chen et al. learn embodiment-agnostic action, dynamics
         and value representations from human video, then use them to correct the robot's own failed
         rollouts, raising success from 40% to 81% across seven real-world manipulation tasks on two
-        different platforms <a href="#ref-7">[7]</a>. What matters there is not the number but the
+        different platforms <a href="#ref-8">[8]</a>. What matters there is not the number but the
         loop: failures become supervision. A deployed system generates those for free, and
         currently throws them away.
       </p>
@@ -260,16 +267,16 @@
       <p>
         A world model removes the physics engine rather than trying to fix it. The Dreamer line
         established that a policy can be learned entirely inside a learned latent model instead of
-        an environment <a href="#ref-8">[8]</a>. The more recent shift is to predict rather than
+        an environment <a href="#ref-9">[9]</a>. The more recent shift is to predict rather than
         reconstruct: DINO-WM plans zero-shot on frozen pre-trained visual features without rendering
-        a pixel <a href="#ref-9">[9]</a>, and LeWorldModel learns an action-conditioned model
+        a pixel <a href="#ref-10">[10]</a>, and LeWorldModel learns an action-conditioned model
         end-to-end from pixels with no reconstruction loss and no frozen encoder, at 15M parameters
-        and up to 48× faster planning <a href="#ref-10">[10]</a>.
+        and up to 48× faster planning <a href="#ref-11">[11]</a>.
       </p>
       <p>
         This is the direction I find most interesting in the field, and it is also the one I cannot
         use yet. LeWorldModel is evaluated on Two-Room, Reacher, Push-T and OGBench-Cube
-        <a href="#ref-11">[11]</a> — small, clean, simulated environments. There is no real-robot
+        <a href="#ref-12">[12]</a> — small, clean, simulated environments. There is no real-robot
         task in the evaluation, and by the authors' own account generalisation to large-scale 3D
         robotics, real robot data or natural video has not been demonstrated. That is a fair
         position for work this recent, and it is why my interest is genuine rather than sceptical:
@@ -283,20 +290,20 @@
           <title id="fig2a-t">Two routes out of the data wall. Left: turning human video into robot data — Phantom, Masquerade, DGAC. Right: learned world models — Dreamer, DINO-WM, LeWorldModel, evaluated on simulated benchmarks only so far.</title>
           <rect class="d-box d-box--hub" x="40" y="16" width="300" height="46" rx="10"/>
           <text class="d-label" x="190" y="45">Human video → robot data</text>
-          <a href="#ref-5"><rect class="d-box d-box--item" x="40" y="82"  width="300" height="44" rx="9"/>
+          <a href="#ref-6"><rect class="d-box d-box--item" x="40" y="82"  width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="190" y="109">Phantom</text></a>
-          <a href="#ref-6"><rect class="d-box d-box--item" x="40" y="136" width="300" height="44" rx="9"/>
+          <a href="#ref-7"><rect class="d-box d-box--item" x="40" y="136" width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="190" y="163">Masquerade</text></a>
-          <a href="#ref-7"><rect class="d-box d-box--item" x="40" y="190" width="300" height="44" rx="9"/>
+          <a href="#ref-8"><rect class="d-box d-box--item" x="40" y="190" width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="190" y="217">DGAC</text></a>
 
           <rect class="d-box d-box--hub" x="420" y="16" width="300" height="46" rx="10"/>
           <text class="d-label" x="570" y="45">Learned world models</text>
-          <a href="#ref-8"><rect class="d-box d-box--item" x="420" y="82"  width="300" height="44" rx="9"/>
+          <a href="#ref-9"><rect class="d-box d-box--item" x="420" y="82"  width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="570" y="109">Dreamer</text></a>
-          <a href="#ref-9"><rect class="d-box d-box--item" x="420" y="136" width="300" height="44" rx="9"/>
+          <a href="#ref-10"><rect class="d-box d-box--item" x="420" y="136" width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="570" y="163">DINO-WM</text></a>
-          <a href="#ref-10"><rect class="d-box d-box--item" x="420" y="190" width="300" height="44" rx="9"/>
+          <a href="#ref-11"><rect class="d-box d-box--item" x="420" y="190" width="300" height="44" rx="9"/>
             <text class="d-label d-label--link" x="570" y="217">LeWorldModel</text></a>
           <text class="d-note" x="570" y="258">simulated benchmarks only, so far</text>
         </svg>
@@ -305,20 +312,20 @@
           <title id="fig2b-t">The same two routes, stacked. Turning human video into robot data — Phantom, Masquerade, DGAC — then learned world models — Dreamer, DINO-WM, LeWorldModel, evaluated on simulated benchmarks only so far.</title>
           <rect class="d-box d-box--hub" x="20" y="10" width="260" height="46" rx="10"/>
           <text class="d-label" x="150" y="39">Human video → robot data</text>
-          <a href="#ref-5"><rect class="d-box d-box--item" x="20" y="72"  width="260" height="42" rx="9"/>
+          <a href="#ref-6"><rect class="d-box d-box--item" x="20" y="72"  width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="98">Phantom</text></a>
-          <a href="#ref-6"><rect class="d-box d-box--item" x="20" y="124" width="260" height="42" rx="9"/>
+          <a href="#ref-7"><rect class="d-box d-box--item" x="20" y="124" width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="150">Masquerade</text></a>
-          <a href="#ref-7"><rect class="d-box d-box--item" x="20" y="176" width="260" height="42" rx="9"/>
+          <a href="#ref-8"><rect class="d-box d-box--item" x="20" y="176" width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="202">DGAC</text></a>
 
           <rect class="d-box d-box--hub" x="20" y="266" width="260" height="46" rx="10"/>
           <text class="d-label" x="150" y="295">Learned world models</text>
-          <a href="#ref-8"><rect class="d-box d-box--item" x="20" y="328" width="260" height="42" rx="9"/>
+          <a href="#ref-9"><rect class="d-box d-box--item" x="20" y="328" width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="354">Dreamer</text></a>
-          <a href="#ref-9"><rect class="d-box d-box--item" x="20" y="380" width="260" height="42" rx="9"/>
+          <a href="#ref-10"><rect class="d-box d-box--item" x="20" y="380" width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="406">DINO-WM</text></a>
-          <a href="#ref-10"><rect class="d-box d-box--item" x="20" y="432" width="260" height="42" rx="9"/>
+          <a href="#ref-11"><rect class="d-box d-box--item" x="20" y="432" width="260" height="42" rx="9"/>
             <text class="d-label d-label--link" x="150" y="458">LeWorldModel</text></a>
           <text class="d-note" x="150" y="498">simulated benchmarks only, so far</text>
         </svg>
@@ -364,26 +371,29 @@
         <li id="ref-2">K. Lei et al. Performant Robotic Manipulation with Real-World Reinforcement
           Learning. <i>Science Robotics</i>, 2026.
           <a href="https://arxiv.org/abs/2510.14830" target="_blank" rel="noopener">arXiv:2510.14830</a>.</li>
-        <li id="ref-3">Dyna Robotics. DYNA-1: a foundation model for round-the-clock dexterous
+        <li id="ref-3">Q. Chen et al. SARM: Stage-Aware Reward Modeling for Long-Horizon
+          Robot Manipulation. ICLR 2026.
+          <a href="https://arxiv.org/abs/2509.25358" target="_blank" rel="noopener">arXiv:2509.25358</a>.</li>
+        <li id="ref-4">Dyna Robotics. DYNA-1: a foundation model for round-the-clock dexterous
           autonomy. Company technical report, April 2025.</li>
-        <li id="ref-4">R. Sutton. The Bitter Lesson. 2019.</li>
-        <li id="ref-5">M. Lepert, J. Fang and J. Bohg. Phantom: Training Robots without Robots using
+        <li id="ref-5">R. Sutton. The Bitter Lesson. 2019.</li>
+        <li id="ref-6">M. Lepert, J. Fang and J. Bohg. Phantom: Training Robots without Robots using
           only Human Videos.
           <a href="https://arxiv.org/abs/2503.00779" target="_blank" rel="noopener">arXiv:2503.00779</a>, 2025.</li>
-        <li id="ref-6">M. Lepert, J. Fang and J. Bohg. Masquerade: Learning from In-the-wild Human
+        <li id="ref-7">M. Lepert, J. Fang and J. Bohg. Masquerade: Learning from In-the-wild Human
           Videos using Data-Editing. ICRA 2026.
           <a href="https://arxiv.org/abs/2508.09976" target="_blank" rel="noopener">arXiv:2508.09976</a>.</li>
-        <li id="ref-7">H. Chen, A. Zhang et al. Robot Self-Improvement via Human-Video Dynamics
+        <li id="ref-8">H. Chen, A. Zhang et al. Robot Self-Improvement via Human-Video Dynamics
           Models. <a href="https://arxiv.org/abs/2606.21406" target="_blank" rel="noopener">arXiv:2606.21406</a>,
           2026. ETH Zurich / TUM.</li>
-        <li id="ref-8">D. Hafner, T. Lillicrap, J. Ba and M. Norouzi. Dream to Control: Learning
+        <li id="ref-9">D. Hafner, T. Lillicrap, J. Ba and M. Norouzi. Dream to Control: Learning
           Behaviors by Latent Imagination. ICLR 2020.</li>
-        <li id="ref-9">G. Zhou, H. Pan, Y. LeCun and L. Pinto. DINO-WM: World Models on Pre-trained
+        <li id="ref-10">G. Zhou, H. Pan, Y. LeCun and L. Pinto. DINO-WM: World Models on Pre-trained
           Visual Features Enable Zero-Shot Planning. ICML 2025.</li>
-        <li id="ref-10">L. Maes, Q. Le Lidec, D. Scieur, Y. LeCun and R. Balestriero. LeWorldModel:
+        <li id="ref-11">L. Maes, Q. Le Lidec, D. Scieur, Y. LeCun and R. Balestriero. LeWorldModel:
           Stable End-to-End Joint-Embedding Predictive Architecture from Pixels.
           <a href="https://arxiv.org/abs/2603.19312" target="_blank" rel="noopener">arXiv:2603.19312</a>, 2026.</li>
-        <li id="ref-11">S. Park, K. Frans, B. Eysenbach and S. Levine. OGBench: Benchmarking Offline
+        <li id="ref-12">S. Park, K. Frans, B. Eysenbach and S. Levine. OGBench: Benchmarking Offline
           Goal-Conditioned RL. ICLR 2025.</li>
       </ol>
     </div>
