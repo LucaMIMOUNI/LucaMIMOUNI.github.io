@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luca Mimouni — Research engineer, robot learning for manipulation</title>
-<meta name="description" content="Luca Mimouni — research engineer in robot learning for manipulation. Diffusion and flow-matching policies, imitation and reinforcement learning for soft materials, deployed on dual-arm hardware in industry. Looking for a PhD position on world models and evaluation outside the lab.">
-<meta property="og:title" content="Luca Mimouni — Research engineer, robot learning for manipulation">
-<meta property="og:description" content="Diffusion and flow-matching policies, imitation and reinforcement learning for soft materials, deployed on dual-arm hardware in industry. Looking for a PhD position on world models and evaluation outside the lab.">
+<title>Luca Mimouni: research engineer, machine learning</title>
+<meta name="description" content="Luca Mimouni, research engineer in machine learning, working on robot learning for manipulation: imitation and reinforcement learning, diffusion policies on dual-arm hardware. Looking for a PhD in machine learning, with an interest in world models and evaluation protocols that hold up outside the lab.">
+<meta property="og:title" content="Luca Mimouni: research engineer, machine learning">
+<meta property="og:description" content="Robot learning for manipulation: imitation and reinforcement learning, diffusion policies on dual-arm hardware. Looking for a PhD in machine learning, with an interest in world models and evaluation protocols that hold up outside the lab.">
 <meta property="og:url" content="https://lucamimouni.github.io/">
 <meta property="og:site_name" content="Luca Mimouni">
 <meta property="og:locale" content="en_GB">
@@ -258,7 +258,7 @@ footer p { margin: 0; }
   <aside class="rail">
     <img class="portrait" src="assets/img/work/luca.jpeg" alt="Portrait of Luca Mimouni" width="140" height="140">
     <h1>Luca Mimouni</h1>
-    <p class="position">Research engineer — robot learning for manipulation</p>
+    <p class="position">Research engineer, robot learning for manipulation</p>
     <p class="place">Gobano Robotics · Nantes, France</p>
     <p class="mail"><a href="mailto:luca.mimouni.phd@gmail.com">luca.mimouni.phd@gmail.com</a></p>
 
@@ -277,7 +277,7 @@ footer p { margin: 0; }
 
     <div class="external">
       <a href="research/index.html">Research page →</a>
-      <a href="assets/files/CV_MIMOUNI_Luca_PhD-position.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
+      <a href="assets/files/CV_MIMOUNI_Luca_PhD-position-Aug26.pdf" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
       <a href="https://github.com/LucaMIMOUNI" target="_blank" rel="noopener">GitHub</a>
       <a href="https://www.linkedin.com/in/luca-mimouni-83b721240/" target="_blank" rel="noopener">LinkedIn</a>
       <a href="blog/index.html">Machine learning blog</a>
@@ -291,38 +291,31 @@ footer p { margin: 0; }
     <section class="statement" id="statement">
       <p class="kicker">Research statement</p>
       <p class="lede">
-        I am a research engineer working on <strong>robot learning for deformable objects</strong>:
-        imitation learning, reinforcement learning and diffusion policies on dual-arm hardware, and
-        what it takes to keep them working once they leave the lab.
+        I am a <strong>research engineer in machine learning</strong>, working on
+        <strong>robot learning for manipulation</strong>: imitation and reinforcement learning,
+        diffusion policies, on dual-arm hardware.
       </p>
       <p>
-        For the past year I have worked at a French physical-AI start-up alongside PhD researchers
-        and engineers. The work runs from understanding the state-of-the-art papers in robot learning
-        to implementing them inside a running industry. My background is a bachelor's in mathematics
-        before a master's in computer science, and I enjoy understanding the mathematics behind a
-        paper as much as I enjoy making it work in the real world.
+        For the past year I have done that at a French physical-AI start-up, alongside PhD
+        researchers and engineers, reading the state of the art and then making it hold up inside a
+        running industry. It taught me how wide the gap remains between a published success rate and
+        a system that runs on its own. The gap shows in generalisation, in throughput, and in whether
+        the numbers can be trusted.
       </p>
       <p>
-        What that year taught me is how wide the gap remains between a published success rate and a
-        system that runs on its own. It is wide in generalisation, in throughput, and in whether the
-        numbers themselves can be trusted.
-      </p>
-      <p>
-        <strong>I am looking for a PhD position on robot learning for manipulation</strong>, with a
-        particular interest in learned world models and in evaluation protocols that hold up outside
-        the lab. The <a href="research/index.html">research page</a> sets out in more detail where I
-        stand and which questions I would want to work on.
+        <strong>I am looking for a PhD in machine learning</strong>, with a particular interest in
+        robot learning. Especially world models (WAM, WFM) and new techniques that scale video data
+        to train robots, while keeping a particular focus on evaluation protocols that hold up
+        outside the lab. The <a href="research/index.html">research page</a> has the detail.
       </p>
     </section>
 
     <section id="interests">
       <h2>Research interests</h2>
       <ul class="interests">
-        <li><strong>Diffusion-based policies</strong>, and flow matching in particular — generative models as action models, and their multi-modality on real hardware.</li>
-        <li><strong>Imitation learning and reinforcement learning</strong> — where demonstrations stop being enough, and what corrections on the states a policy actually visits change about what it learns.</li>
-        <li><strong>World models</strong> — learning the dynamics well enough to plan or to train inside them, rather than only on the robot.</li>
-        <li><strong>Transferring internet-scale data to robotics</strong> — turning human video, with no action labels, into something a manipulation policy can learn from.</li>
-        <li><strong>Evaluation protocols that hold up outside the lab</strong> — measuring lighting, surfaces, object variation and recovery from failure, rather than holding them fixed.</li>
+        <li><strong>Diffusion-based policies</strong>, and flow matching in particular</li>
+        <li><strong>Imitation learning and reinforcement learning</strong>, including vision-language-action policies</li>
+        <li><strong>World models</strong>, world-action models and world foundation models</li>
       </ul>
     </section>
 
@@ -330,13 +323,13 @@ footer p { margin: 0; }
       <h2>Current work</h2>
       <p>
         At Gobano Robotics I co-develop a robot learning stack for real-world manipulation, and in
-        particular for soft materials — garments, towels. It combines imitation learning,
+        particular for soft materials such as garments and towels. It combines imitation learning,
         flow-matching and diffusion policies, offline reinforcement learning and learned
         stage-aware reward models, on dual-arm systems. I built the teleoperation and
-        data-collection tooling behind more than <strong>100 hours of robot data</strong> —
-        teleoperated demonstrations and policy rollouts, from raw trajectories to training-ready
-        episodes — with human-in-the-loop correction and DAgger-style collection. I then run and
-        analyse the training experiments that follow — data quality, failure modes, generalisation.
+        data-collection tooling behind more than <strong>100 hours of robot data</strong>,
+        from teleoperated demonstrations and policy rollouts, from raw trajectories to training-ready
+        episodes, with human-in-the-loop correction and DAgger-style collection. I then run and
+        analyse the training experiments that follow: data quality, failure modes, generalisation.
       </p>
       <p>
         The part I found most instructive is the deployment: four months on dual-arm hardware inside
@@ -357,7 +350,7 @@ footer p { margin: 0; }
           </a>
           <div>
             <p class="work-title"><a href="projects/interior-point.html">An interior-point algorithm for spectral unmixing of Mars hyperspectral images</a></p>
-            <p class="work-venue">Master's thesis, LS2N — École Centrale de Nantes, May 2025.</p>
+            <p class="work-venue">Master's thesis, LS2N, École Centrale de Nantes, May 2025.</p>
             <p class="work-methods">Constrained quadratic programming · KKT conditions · Python</p>
             <p class="work-abs">
               Which minerals, and in what proportion, compose a single pixel of the Martian surface?
@@ -378,7 +371,7 @@ footer p { margin: 0; }
           </a>
           <div>
             <p class="work-title"><a href="projects/unet-segmentation.html">U-Net for semantic segmentation of microscopy images</a></p>
-            <p class="work-venue">Laboratory project — École Centrale de Nantes, February 2025.</p>
+            <p class="work-venue">Laboratory project, École Centrale de Nantes, February 2025.</p>
             <p class="work-methods">Encoder–decoder architectures · convolutional networks · Python</p>
             <p class="work-abs">
               Labelling every pixel rather than the image as a whole. The skip connections are the
@@ -398,11 +391,11 @@ footer p { margin: 0; }
           </a>
           <div>
             <p class="work-title"><a href="projects/satellite-reconstruction.html">Satellite image reconstruction by per-column gain estimation</a></p>
-            <p class="work-venue">Image processing project — École Centrale de Nantes, January 2025.</p>
+            <p class="work-venue">Image processing project, École Centrale de Nantes, January 2025.</p>
             <p class="work-methods">Markov random fields · maximum-likelihood and MAP estimation · MATLAB</p>
             <p class="work-abs">
               Satellite sensors do not all respond identically, and the difference shows up as
-              vertical striping — the pyjama effect. Modelling the image as a Markov random field
+              vertical striping, the pyjama effect. Modelling the image as a Markov random field
               turns destriping into estimating the log-gain of each sensor column: closed-form under
               a Gaussian prior, harder but far more robust under a Laplacian one.
             </p>
@@ -420,12 +413,12 @@ footer p { margin: 0; }
           </a>
           <div>
             <p class="work-title"><a href="projects/feedforward-filament-extrusion.html">Model-based feedforward control for filament extrusion in robotic 3D printing</a></p>
-            <p class="work-venue">Internship, Liqtra GmbH — Hamburg, August 2024.</p>
+            <p class="work-venue">Internship, Liqtra GmbH, Hamburg, August 2024.</p>
             <p class="work-methods">System identification · model inversion · feedforward control · Python</p>
             <p class="work-abs">
               A printer that moves faster than its extruder can respond lays down the wrong amount of
               plastic, and nothing measures the bead as it is laid. Inverting a first-order model of
-              the process compensates the delay in open loop — the command is corrected before the
+              the process compensates the delay in open loop: the command is corrected before the
               print starts, and the printer runs it blind.
             </p>
             <p class="work-links">
@@ -441,7 +434,7 @@ footer p { margin: 0; }
           </a>
           <div>
             <p class="work-title"><a href="projects/usv-navigation.html">Autonomous navigation and station-keeping for an unmanned surface vehicle</a></p>
-            <p class="work-venue">Aquabot challenge, SIREHNA / Naval Group — three months, 2023. Team of five.</p>
+            <p class="work-venue">Aquabot challenge, SIREHNA / Naval Group, three months, 2023. Team of five.</p>
             <p class="work-methods">Path planning · Kalman filtering · perception · ROS 2, C++</p>
             <p class="work-abs">
               Identify the target vessel among islands, buoys and other traffic, then hold station
@@ -460,12 +453,12 @@ footer p { margin: 0; }
             <img src="assets/img/work/smart-immo-paris-map.png" alt="Map of Paris apartment sales coloured by price per square metre" loading="lazy">
           </a>
           <div>
-            <p class="work-title"><a href="projects/smart-immo.html">Smart Immo — what really prices a Paris apartment</a></p>
+            <p class="work-title"><a href="projects/smart-immo.html">Smart Immo: what really prices a Paris apartment</a></p>
             <p class="work-venue">Independent project, July 2026.</p>
             <p class="work-methods">Regression · feature engineering · causal caution · Python</p>
             <p class="work-abs">
               144,000 notarised Paris sales, cleaned and enriched into a valuation model landing
-              within about 10% of the true price — and used to ask whether the energy label carries
+              within about 10% of the true price, and used to ask whether the energy label carries
               any signal once location and surface are accounted for.
             </p>
             <p class="work-links">
@@ -497,7 +490,7 @@ footer p { margin: 0; }
             <p class="work-abs">
               You know the target only up to a constant you cannot compute. Build a Markov chain
               instead, and choose its transition kernel so that the distribution it converges to is
-              exactly the one you wanted — detailed balance is the condition that buys you this.
+              exactly the one you wanted. Detailed balance is the condition that buys you this.
             </p>
             <p class="work-links">
               <a href="blog/metropolis-hastings.html">note</a>
@@ -516,14 +509,14 @@ footer p { margin: 0; }
           <p class="yr">2025 – 2026</p>
           <div>
             <h3>Research engineer</h3>
-            <p class="org">Gobano Robotics, Nantes — robot learning start-up</p>
+            <p class="org">Gobano Robotics, Nantes, robot learning start-up</p>
             <details class="more">
               <summary>Responsibilities</summary>
               <ul>
-                <li>Robot learning stack for manipulation of soft materials — imitation learning, flow-matching and diffusion policies, offline reinforcement learning, learned stage-aware reward models, on dual-arm systems</li>
+                <li>Robot learning stack for manipulation of soft materials: imitation learning, flow-matching and diffusion policies, offline reinforcement learning, learned stage-aware reward models, on dual-arm systems</li>
                 <li>Teleoperation and data-collection tooling behind 100+ hours of robot data; human-in-the-loop correction, DAgger-style iterative collection on the states where the policy failed most often</li>
-                <li>Design and analysis of policy training experiments — data quality, failure modes, generalisation</li>
-                <li>Four months of deployment onto dual-arm hardware in a working industrial laundry near Paris — textile handling, inspection and sorting under production constraints</li>
+                <li>Design and analysis of policy training experiments: data quality, failure modes, generalisation</li>
+                <li>Four months of deployment onto dual-arm hardware in a working industrial laundry near Paris: textile handling, inspection and sorting under production constraints</li>
                 <li>First engineering hire on the founding team; worked directly with the CTO, from research prototype to on-site deployment</li>
               </ul>
             </details>
@@ -539,8 +532,8 @@ footer p { margin: 0; }
               <summary>Responsibilities</summary>
               <ul>
                 <li>ROS 2 C++/Python stack pairing computer vision with industrial robots (UR, KUKA, Yaskawa)</li>
-                <li>Scan-and-plan workflows on MoveIt and PCL for autonomous welding, including an ICP routine registering the scanned part to its CAD model — the proof of concept went into real industrial use</li>
-                <li>Perception and navigation for Boston Dynamics Spot — YOLO-based detection, Nav2</li>
+                <li>Scan-and-plan workflows on MoveIt and PCL for autonomous welding, including an ICP routine registering the scanned part to its CAD model, where the proof of concept went into real industrial use</li>
+                <li>Perception and navigation for Boston Dynamics Spot: YOLO-based detection, Nav2</li>
                 <li>VR teleoperation for a robotic arm with real-time operator feedback</li>
               </ul>
             </details>
@@ -557,7 +550,7 @@ footer p { margin: 0; }
               <ul>
                 <li>R&amp;D on robotic 3D printing over complex, non-planar surfaces</li>
                 <li>Path planning and control software for a 5-axis robotic arm, with an inverse-kinematics solver based on Newton–Raphson iteration</li>
-                <li>Model-based feedforward control for filament extrusion, inverting a first-order process model to compensate the extruder's response delay in open loop — see [4]</li>
+                <li>Model-based feedforward control for filament extrusion, inverting a first-order process model to compensate the extruder's response delay in open loop (see [4])</li>
               </ul>
             </details>
           </div>
@@ -567,12 +560,12 @@ footer p { margin: 0; }
           <p class="yr">2023</p>
           <div>
             <h3>Aquabot Challenge</h3>
-            <p class="org">SIREHNA, Nantes — team lead, five people</p>
+            <p class="org">SIREHNA, Nantes, team lead, five people</p>
             <details class="more">
               <summary>Details</summary>
               <ul>
                 <li>National robotics challenge, 100+ engineering students</li>
-                <li>Autonomous patrol algorithm for an unmanned surface vehicle — see [5]</li>
+                <li>Autonomous patrol algorithm for an unmanned surface vehicle (see [5])</li>
                 <li>Nav2, C++, Python, Kalman filtering, PCL, OpenCV, RViz, Gazebo, VRX, A*</li>
               </ul>
             </details>
@@ -586,12 +579,12 @@ footer p { margin: 0; }
       <h2>Education &amp; background</h2>
       <div class="entries" style="margin-bottom:1.5rem">
         <div class="entry">
-          <p class="yr">2026 —</p>
+          <p class="yr">2026 –</p>
           <div>
             <h3>MSc, Mathematics (M1)</h3>
-            <p class="org">Aix-Marseille Université — remote</p>
+            <p class="org">Aix-Marseille Université, remote</p>
             <ul>
-              <li>Applied mathematics — partial differential equations, probability and statistics, numerical analysis</li>
+              <li>Applied mathematics: partial differential equations, probability and statistics, numerical analysis</li>
               <li>Taken part-time, alongside independent research work</li>
             </ul>
           </div>
@@ -599,12 +592,12 @@ footer p { margin: 0; }
         <div class="entry">
           <p class="yr">2022 – 2025</p>
           <div>
-            <h3>MSc, Computer Science — Robotics and AI</h3>
-            <p class="org">École Centrale de Nantes — GPA 3.87 / 4.00</p>
+            <h3>MSc, Computer Science, Robotics and AI</h3>
+            <p class="org">École Centrale de Nantes, GPA 3.87 / 4.00</p>
             <ul>
-              <li>Robotics — control, computer vision, manipulators, autonomous navigation</li>
-              <li>AI — machine learning, deep learning, optimisation, graph theory, time series</li>
-              <li>Thesis: <em>Interior-point optimisation for spectral unmixing</em> — see [1]</li>
+              <li>Robotics: control, computer vision, manipulators, autonomous navigation</li>
+              <li>AI: machine learning, deep learning, optimisation, graph theory, time series</li>
+              <li>Thesis: <em>Interior-point optimisation for spectral unmixing</em> (see [1])</li>
             </ul>
           </div>
         </div>
@@ -612,7 +605,7 @@ footer p { margin: 0; }
           <p class="yr">2019 – 2022</p>
           <div>
             <h3>BSc, Mathematics</h3>
-            <p class="org">Université de Rennes 1 — 15.49 / 20, ranked 4th of 96</p>
+            <p class="org">Université de Rennes 1, 15.49 / 20, ranked 4th of 96</p>
             <ul>
               <li>Optimisation, complex analysis, topology, linear algebra, differential equations</li>
               <li>Probability and statistics</li>
@@ -641,7 +634,7 @@ footer p { margin: 0; }
         </tr>
         <tr>
           <th>Hardware</th>
-          <td>Dual-arm platforms — YAM, Fairino, Piper, Dobot · industrial arms — UR, KUKA, Yaskawa · Boston Dynamics Spot · unmanned surface vehicle</td>
+          <td>Dual-arm platforms: YAM, Fairino, Piper, Dobot · industrial arms: UR, KUKA, Yaskawa · Boston Dynamics Spot · unmanned surface vehicle</td>
         </tr>
         <tr>
           <th>Languages</th>
@@ -665,9 +658,9 @@ footer p { margin: 0; }
         </p>
         <p>
           If you work on robot learning and something on this page overlaps with what your group is
-          doing, I would rather hear about it — including if you think I have the emphasis
+          doing, I would rather hear about it, including if you think I have the emphasis
           wrong. The <a href="research/index.html">research page</a> is the longer version of what I
-          would want to work on; the <a href="assets/files/CV_MIMOUNI_Luca_PhD-position.pdf" target="_blank" rel="noopener">CV</a> is two pages.
+          would want to work on; the <a href="assets/files/CV_MIMOUNI_Luca_PhD-position-Aug26.pdf" target="_blank" rel="noopener">CV</a> is two pages.
         </p>
       </div>
     </section>

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Model-based feedforward control for filament extrusion — Luca Mimouni</title>
+<title>Model-based feedforward control for filament extrusion · Luca Mimouni</title>
 <meta name="description" content="Inverting a first-order model of the extruder to compensate its response delay in open loop, correcting the G-code before the print starts.">
-<meta property="og:title" content="Model-based feedforward control for filament extrusion — Luca Mimouni">
+<meta property="og:title" content="Model-based feedforward control for filament extrusion · Luca Mimouni">
 <meta property="og:description" content="Inverting a first-order model of the extruder to compensate its response delay in open loop, correcting the G-code before the print starts.">
 <meta property="og:url" content="https://lucamimouni.github.io/projects/feedforward-filament-extrusion.html">
 <meta property="og:site_name" content="Luca Mimouni">
@@ -24,14 +24,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html">Luca Mimouni</a>
+    <a class="brand" href="../index-maths.html">Luca Mimouni</a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="../index.html#statement">About</a></li>
-        <li><a href="../research/index.html">Research</a></li>
-        <li><a class="active" href="../index.html#works">Work</a></li>
+        <li><a href="../index-maths.html#statement">About</a></li>
+        <li><a class="active" href="../index-maths.html#works">Work</a></li>
         <li><a href="../blog/index.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../index-maths.html#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -45,7 +44,7 @@
 <article class="post">
   <div class="wrap">
 
-    <a class="back" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+    <a class="back" href="../index-maths.html#works"><span aria-hidden="true">←</span> All projects</a>
 
     <header class="post-head">
       <p class="post-meta">Aug 2024<span class="sep">·</span>Liqtra GmbH, Hamburg · Control theory</p>
@@ -62,7 +61,7 @@
 
     <figure class="fig post-hero">
       <div class="plate"><img src="../assets/img/work/results0.png" alt="Corrected flow tracking a step change in desired flow" loading="lazy" width="1500" height="822"></div>
-      <figcaption>The corrected command overshoots deliberately — 24 mm³/s against a setpoint of 18 — so that delivered flow reaches the target quickly instead of creeping up to it.</figcaption>
+      <figcaption>The corrected command overshoots deliberately, 24 mm³/s against a setpoint of 18, so that delivered flow reaches the target quickly instead of creeping up to it.</figcaption>
     </figure>
 
     <div class="post-body">
@@ -71,7 +70,7 @@
         Liqtra GmbH builds 3D printers that reach record print times without giving up accuracy. Speed
         is exactly what makes extrusion hard: when the print head demands a step change in volumetric
         flow, the plastic does not oblige instantly. The filament path has dynamics, and the delivered
-        flow lags the commanded one — which shows up in the part as under- and over-extrusion.
+        flow lags the commanded one, which shows up in the part as under- and over-extrusion.
       </p>
     <figure class="fig">
       <div class="plate"><img src="../assets/img/work/fullprocess2.png" alt="Diagram of the full extrusion process" loading="lazy" width="1500" height="850"></div>
@@ -81,7 +80,7 @@
       <p>
         There is no sensor watching the plastic leave the nozzle, so there is nothing to feed back.
         The compensation has to be made <strong>in open loop</strong>, from a model of the machine.
-        Identify the filament path as a first-order process — a gain and a time constant τ — and the
+        Identify the filament path as a first-order process, a gain and a time constant τ, and the
         fix follows from inverting it. Where the process smooths a command, its inverse sharpens one.
       </p>
       <p>
@@ -91,12 +90,12 @@
       </p>
     <figure class="fig">
       <div class="plate"><img src="../assets/img/work/block.png" alt="Pipeline from G-code file through decoder, model and simulated system to a corrected G-code file" loading="lazy" width="815" height="140"></div>
-      <figcaption>All of it happens before the print. The G-code is decoded into demanded motion, the identified model gives τ, and the command is iterated against a simulation of the process until the predicted flow matches the demand — out comes a corrected G-code file. The printer itself runs it blind.</figcaption>
+      <figcaption>All of it happens before the print. The G-code is decoded into demanded motion, the identified model gives τ, and the command is iterated against a simulation of the process until the predicted flow matches the demand, and out comes a corrected G-code file. The printer itself runs it blind.</figcaption>
     </figure>
       <h2>Does it hold up?</h2>
       <p>
         Open loop means no second chance. The inverse is built around one nominal τ, and if the real
-        one has moved — different material, different temperature — nothing measures the error and
+        one has moved, whether through a different material or a different temperature, nothing measures the error and
         nothing corrects it. So the question worth asking is not whether the compensation works at
         nominal, but how far τ can drift before it starts doing harm.
       </p>
@@ -109,7 +108,7 @@
 
     <footer class="post-foot">
       <a class="btn" href="../assets/files/feedforward-extrusion-report.pdf" target="_blank" rel="noopener">Full report (PDF)</a>
-      <a class="btn" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+      <a class="btn" href="../index-maths.html#works"><span aria-hidden="true">←</span> All projects</a>
     </footer>
 
   </div>

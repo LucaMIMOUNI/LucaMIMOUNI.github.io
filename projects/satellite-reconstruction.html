@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Satellite image reconstruction — Luca Mimouni</title>
+<title>Satellite image reconstruction · Luca Mimouni</title>
 <meta name="description" content="Statistical methods for estimating and inverting the per-column sensor gains that stripe satellite imagery.">
-<meta property="og:title" content="Satellite image reconstruction — Luca Mimouni">
+<meta property="og:title" content="Satellite image reconstruction · Luca Mimouni">
 <meta property="og:description" content="Statistical methods for estimating and inverting the per-column sensor gains that stripe satellite imagery.">
 <meta property="og:url" content="https://lucamimouni.github.io/projects/satellite-reconstruction.html">
 <meta property="og:site_name" content="Luca Mimouni">
@@ -24,14 +24,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html">Luca Mimouni</a>
+    <a class="brand" href="../index-maths.html">Luca Mimouni</a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="../index.html#statement">About</a></li>
-        <li><a href="../research/index.html">Research</a></li>
-        <li><a class="active" href="../index.html#works">Work</a></li>
+        <li><a href="../index-maths.html#statement">About</a></li>
+        <li><a class="active" href="../index-maths.html#works">Work</a></li>
         <li><a href="../blog/index.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../index-maths.html#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -45,7 +44,7 @@
 <article class="post">
   <div class="wrap">
 
-    <a class="back" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+    <a class="back" href="../index-maths.html#works"><span aria-hidden="true">←</span> All projects</a>
 
     <header class="post-head">
       <p class="post-meta">Jan 2025<span class="sep">·</span>École Centrale de Nantes · Image processing</p>
@@ -74,9 +73,9 @@
       <p>
         A pushbroom satellite sensor builds an image column by column, each column read by its own
         detector. Small differences in those detectors' gains persist down the entire column, producing
-        the <strong>columnar striping</strong> — the <em>pyjama effect</em> — that is instantly recognisable
+        the <strong>columnar striping</strong>, the <em>pyjama effect</em>, that is instantly recognisable
         in raw satellite imagery.
-        Because the gain multiplies the signal, the artefact is systematic and — usefully — invertible.
+        Because the gain multiplies the signal, the artefact is systematic and, usefully, invertible.
       </p>
     <figure class="fig">
       <div class="plate"><img src="../assets/img/work/fft.png" alt="Frequency-domain view of the columnar artefact" loading="lazy" width="786" height="599"></div>
@@ -92,7 +91,7 @@
       <p>
         Modelling the image as a <strong>Markov random field</strong> makes those assumptions explicit,
         as a prior on the log-gains. Under a Gaussian prior the maximum-likelihood estimator is
-        closed-form — and sensitive to outliers. Under a Laplacian prior the MAP estimator carries an
+        closed-form, and sensitive to outliers. Under a Laplacian prior the MAP estimator carries an
         L1 cost, which is harder to solve but markedly more robust on noisy data.
       </p>
     <figure class="fig">
@@ -105,7 +104,7 @@
     </figure>
       <h2>Which one wins</h2>
       <p>
-        The interesting part is not that the striping can be removed — it is measuring how much of it
+        The interesting part is not that the striping can be removed; it is measuring how much of it
         each method actually removes, and what it costs the underlying scene. The error curves are the
         honest scoreboard.
       </p>
@@ -118,7 +117,7 @@
     <footer class="post-foot">
       <a class="btn btn-primary" href="https://github.com/LucaMIMOUNI/Satellite_image_reconstruction/tree/main" target="_blank" rel="noopener">Source on GitHub</a>
       <a class="btn" href="../assets/files/satellite-reconstruction-report.pdf" target="_blank">Report (PDF)</a>
-      <a class="btn" href="../index.html#works"><span aria-hidden="true">←</span> All projects</a>
+      <a class="btn" href="../index-maths.html#works"><span aria-hidden="true">←</span> All projects</a>
     </footer>
 
   </div>

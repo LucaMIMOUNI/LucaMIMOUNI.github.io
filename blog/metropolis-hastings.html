@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Metropolis–Hastings — sampling a density you cannot normalise — Luca Mimouni</title>
-<meta name="description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant — detailed balance, the acceptance ratio, and why it converges.">
-<meta property="og:title" content="Metropolis–Hastings — sampling a density you cannot normalise — Luca Mimouni">
-<meta property="og:description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant — detailed balance, the acceptance ratio, and why it converges.">
+<title>Metropolis–Hastings: sampling a density you cannot normalise · Luca Mimouni</title>
+<meta name="description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant: detailed balance, the acceptance ratio, and why it converges.">
+<meta property="og:title" content="Metropolis–Hastings: sampling a density you cannot normalise · Luca Mimouni">
+<meta property="og:description" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant: detailed balance, the acceptance ratio, and why it converges.">
 <meta property="og:url" content="https://lucamimouni.github.io/blog/metropolis-hastings.html">
 <meta property="og:site_name" content="Luca Mimouni">
 <meta property="og:locale" content="en_GB">
 <meta property="og:image" content="https://lucamimouni.github.io/assets/img/work/metropolis-hastings-still.png">
-<meta property="og:image:alt" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant — detailed balance, the acceptance ratio, and why it converges.">
+<meta property="og:image:alt" content="Building a Markov chain whose stationary distribution is a target density known only up to a constant: detailed balance, the acceptance ratio, and why it converges.">
 <meta name="twitter:image" content="https://lucamimouni.github.io/assets/img/work/metropolis-hastings-still.png">
 <meta property="og:type" content="article">
 <meta name="twitter:card" content="summary_large_image">
@@ -40,14 +40,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html">Luca Mimouni</a>
+    <a class="brand" href="../index-maths.html">Luca Mimouni</a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="../index.html#statement">About</a></li>
-        <li><a href="../research/index.html">Research</a></li>
-        <li><a href="../index.html#works">Work</a></li>
+        <li><a href="../index-maths.html#statement">About</a></li>
+        <li><a href="../index-maths.html#works">Work</a></li>
         <li><a class="active" href="index.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../index-maths.html#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -66,7 +65,7 @@
     <header class="post-head">
       <p class="post-meta">Jul 2026<span class="sep">·</span>Probability · Markov chains</p>
       <h1>Metropolis–Hastings: sampling a density you cannot normalise</h1>
-      <p class="post-lede">You want samples from \(\pi\), but you only know it up to a constant you cannot compute. Build a Markov chain instead — and choose its transitions so that the distribution it converges to is exactly \(\pi\).</p>
+      <p class="post-lede">You want samples from \(\pi\), but you only know it up to a constant you cannot compute. Build a Markov chain instead, and choose its transitions so that the distribution it converges to is exactly \(\pi\).</p>
       <ul class="tags"><li>Markov chain Monte Carlo</li><li>Python</li></ul>
       <p class="project-links">
         <a href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">
@@ -78,7 +77,7 @@
 
     <figure class="fig post-hero">
       <div class="plate"><img src="../assets/img/work/metropolis-hastings.gif" alt="Animation of a Markov chain walking up a multi-modal surface, with the acceptance test evaluated at each step" width="700" height="478"></div>
-      <figcaption>The chain starts in a corner, proposes a Gaussian step at every iteration, and either moves or stays. The panel on the right shows the acceptance test being evaluated live — note that it climbs, but is still allowed to go down.</figcaption>
+      <figcaption>The chain starts in a corner, proposes a Gaussian step at every iteration, and either moves or stays. The panel on the right shows the acceptance test being evaluated live: note that it climbs, but is still allowed to go down.</figcaption>
     </figure>
 
     <div class="post-body">
@@ -103,7 +102,7 @@
         goes: fix the starting point and what is left is an ordinary probability
         distribution.</span></span> \(P\). It has \(\pi\) as its
         <strong>invariant</strong> distribution when applying one step to \(\pi\) gives \(\pi\)
-        back — where \(A\) below is any measurable subset of \(\mathbb{R}^d\), that is, any
+        back, where \(A\) below is any measurable subset of \(\mathbb{R}^d\), that is, any
         region you could ask the chain about:
       </p>
       $$\int_{\mathbb{R}^d} \pi(x)\,P(x, A)\,\mathrm{d}x \;=\; \pi(A)
@@ -111,7 +110,7 @@
       <p>
         On a finite state space this is the familiar eigenvector equation \(\pi P = \pi\): written
         as a row vector, \(\pi\) is a left eigenvector of the transition matrix for the eigenvalue
-        \(1\). Add irreducibility and aperiodicity and the convergence theorem applies — whatever
+        \(1\). Add irreducibility and aperiodicity and the convergence theorem applies, whatever
         the starting point,
       </p>
       $$\big\lVert P^n(x, \cdot) - \pi \big\rVert_{\mathrm{TV}} \xrightarrow[\;n \to \infty\;]{} 0 ,$$
@@ -125,24 +124,24 @@
         chain after \(n\) steps from \(x\). The <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-ergodic">ergodic theorem</button><span class="gloss-bubble" role="tooltip" id="g-ergodic">For an irreducible chain with invariant distribution \(\pi\), the average
         of a function along <em>one</em> trajectory converges to its average under \(\pi\):
         \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_\pi[f]\). It is the law of large
-        numbers with the independence assumption dropped — successive samples are correlated, and
+        numbers with the independence assumption dropped: successive samples are correlated, and
         the time average still finds the right limit.</span></span> then turns the trajectory
         into an estimator, \(\frac{1}{N}\sum_{n \le N} f(X_n) \to \mathbb{E}_{\pi}[f]\)
         <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-as">almost surely</button><span class="gloss-bubble" role="tooltip" id="g-as">The convergence holds on a set of trajectories of probability \(1\). Exceptional
         trajectories where it fails may exist, but they are collectively so rare that they carry
-        no probability at all.</span></span>. Convergence is not the hard part —
+        no probability at all.</span></span>. Convergence is not the hard part;
         <em>constructing a \(P\) that admits the \(\pi\) we actually want</em> is.
       </p>
 
       <h2>Detailed balance</h2>
       <p>
         Imposing invariance directly means solving an integral equation. There is a stronger
-        condition that is far easier to arrange — <strong>detailed balance</strong>, or
+        condition that is far easier to arrange, <strong>detailed balance</strong>, or
         reversibility: as much probability mass flows from \(x\) to \(y\) as flows back.
       </p>
       $$\pi(x)\,P(x, y) = \pi(y)\,P(y, x) \qquad \forall x, y$$
       <p>
-        It implies invariance in one line — integrate both sides over \(x\), and \(\pi(y)\) comes
+        It implies invariance in one line: integrate both sides over \(x\), and \(\pi(y)\) comes
         straight back out:
       </p>
       $$\int \pi(x)\,P(x,y)\,\mathrm{d}x
@@ -152,10 +151,10 @@
 
       <h2>The Metropolis–Hastings kernel</h2>
       <p>
-        Pick any <strong>proposal</strong> \(q(y \mid x)\) that is easy to sample from — here an
+        Pick any <strong>proposal</strong> \(q(y \mid x)\) that is easy to sample from, here an
         <span class="gloss-wrap"><button type="button" class="gloss" aria-describedby="g-iso">isotropic Gaussian</button><span class="gloss-bubble" role="tooltip" id="g-iso">Same variance in every direction and no correlation between coordinates:
         \(\varepsilon \sim \mathcal{N}(0, \sigma^2 I)\). Its level sets are spheres, so the
-        proposal has no preferred direction — a step is exactly as likely to go one way as any
+        proposal has no preferred direction: a step is exactly as likely to go one way as any
         other, and only its length is random.<svg class="gloss-fig" viewBox="0 0 130 130" role="img" aria-label="Concentric circular level sets around a centre point: the same spread in every direction"><line class="gl-axis" x1="8" y1="65" x2="122" y2="65"/><line class="gl-axis" x1="65" y1="8" x2="65" y2="122"/><circle class="gl-ring" cx="65" cy="65" r="17"/><circle class="gl-ring" cx="65" cy="65" r="31"/><circle class="gl-ring" cx="65" cy="65" r="45"/><circle class="gl-dot" cx="65" cy="65" r="3.2"/></svg></span></span> centred on the
         current point. Draw \(y \sim q(\cdot \mid x)\) and accept it with probability
       </p>
@@ -172,7 +171,7 @@
         The first term spreads probability over where the chain could jump to. The second is an
         <em>atom</em>: \(\delta_x\) is the point mass at \(x\), which puts all its probability on
         the single outcome "you did not move", and \(r(x)\) is how much probability that outcome
-        carries — exactly the mass left over once every accepted move is accounted for:
+        carries, exactly the mass left over once every accepted move is accounted for:
       </p>
       $$r(x) = 1 - \int q(y \mid x)\,\alpha(x, y)\,\mathrm{d}y .$$
       <p>
@@ -192,7 +191,7 @@
         </p>
       </div>
 
-      <h2>The symmetric case — what the animation shows</h2>
+      <h2>The symmetric case: what the animation shows</h2>
       <p>
         A Gaussian random walk \(y = x + \varepsilon\), \(\varepsilon \sim \mathcal{N}(0, \sigma^2 I)\),
         is symmetric: \(q(y \mid x) = q(x \mid y)\). The Hastings ratio collapses to 1 and the test
@@ -202,7 +201,7 @@
       <p>
         Read plainly: <strong>uphill is always accepted, downhill is accepted with probability
         equal to the density ratio.</strong> That second clause is the whole difference between
-        sampling and hill climbing — being allowed to go down is how the chain leaves a local mode
+        sampling and hill climbing: being allowed to go down is how the chain leaves a local mode
         and explores the rest of the distribution.
       </p>
       <p>
@@ -211,14 +210,14 @@
         \(\alpha = \min\big(1, \pi_T(y)/\pi_T(x)\big)\), and since
         \(\pi_T(y)/\pi_T(x) = \exp\!\big(f(y)/T\big)\big/\exp\!\big(f(x)/T\big)\), the normalising
         constant divides out and
-        \(\alpha = \min\big(1, \exp\!\big[(f(y)-f(x))/T\big]\big)\) — the Metropolis criterion of
+        \(\alpha = \min\big(1, \exp\!\big[(f(y)-f(x))/T\big]\big)\), the Metropolis criterion of
         simulated annealing. At \(T = 1\) that is exactly the rule the code runs. As
         \(T \to 0\) the exponential of any negative difference collapses to \(0\), only uphill
         moves survive, and the chain stops sampling \(\pi\) and concentrates on
         \(\arg\max f\).</span></span> built on a classic multi-modal test surface,
         \(\pi(x,y) \propto \exp\big(-(x^2 + y^2 + 10\sin x \cos y)\big)\): multi-modal, unnormalised,
         with a \(Z\) nobody wants to write down. Written this way the acceptance rule is also exactly
-        that of <strong>simulated annealing</strong> at temperature \(T = 1\) — annealing just lets
+        that of <strong>simulated annealing</strong> at temperature \(T = 1\), where annealing just lets
         \(T \to 0\), so the chain collapses onto the global maximiser instead of sampling the density.
       </p>
 
@@ -232,8 +231,8 @@
       </p>
       <p class="note">
         Two caveats on the output, visible in the animation: the first samples are not from \(\pi\)
-        at all — the chain is still walking in from its starting corner, and that burn-in gets
-        discarded — and consecutive samples are correlated, so \(N\) draws here carry less
+        at all (the chain is still walking in from its starting corner, and that burn-in gets
+        discarded), and consecutive samples are correlated, so \(N\) draws here carry less
         information than \(N\) independent ones.
       </p>
     </div>
@@ -241,7 +240,7 @@
     <footer class="post-foot">
       <a class="btn btn-primary" href="https://github.com/LucaMIMOUNI/Metropolis_Hasting" target="_blank" rel="noopener">Source on GitHub</a>
       <a class="btn" href="index.html"><span aria-hidden="true">←</span> ML blog</a>
-      <a class="btn" href="../index.html#works">All projects</a>
+      <a class="btn" href="../index-maths.html#works">All projects</a>
     </footer>
 
   </div>

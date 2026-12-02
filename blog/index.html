@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Machine Learning blog — Luca Mimouni</title>
-<meta name="description" content="A teaching blog on machine learning — one idea per post, always with a visualisation, because maths is something you see before it is something you write.">
-<meta property="og:title" content="Machine Learning blog — Luca Mimouni">
-<meta property="og:description" content="A teaching blog on machine learning — one idea per post, always with a visualisation, because maths is something you see before it is something you write.">
+<title>My blog · Luca Mimouni</title>
+<meta name="description" content="A teaching blog on machine learning, one idea per post, always with a visualisation, because maths is something you see before it is something you write.">
+<meta property="og:title" content="Machine Learning blog · Luca Mimouni">
+<meta property="og:description" content="A teaching blog on machine learning, one idea per post, always with a visualisation, because maths is something you see before it is something you write.">
 <meta property="og:url" content="https://lucamimouni.github.io/blog/">
 <meta property="og:site_name" content="Luca Mimouni">
 <meta property="og:locale" content="en_GB">
@@ -24,14 +24,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="../index.html">Luca Mimouni</a>
+    <a class="brand" href="../index-maths.html">Luca Mimouni</a>
     <nav aria-label="Main">
       <ul class="nav-links">
-        <li><a href="../index.html#statement">About</a></li>
-        <li><a href="../research/index.html">Research</a></li>
-        <li><a href="../index.html#works">Work</a></li>
+        <li><a href="../index-maths.html#statement">About</a></li>
+        <li><a href="../index-maths.html#works">Work</a></li>
         <li><a class="active" href="index.html">Blog</a></li>
-        <li><a href="../index.html#contact">Contact</a></li>
+        <li><a href="../index-maths.html#contact">Contact</a></li>
       </ul>
     </nav>
     <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch colour theme">
@@ -45,20 +44,39 @@
 
   <section class="blog-head">
     <div class="wrap">
-      <p class="eyebrow reveal">Machine Learning blog</p>
-      <h1 class="reveal">Let's understand machine learning.</h1>
+      <p class="eyebrow reveal">My blog</p>
+      <h1 class="reveal">Let's discuss machine learning.</h1>
       <p class="lede reveal">
         This page is here to explain things. I feed it whenever I feel like it, on whatever
         machine learning subject I find interesting at the time, and I always try to bring a
-        visualisation along with it — because I am convinced that maths is something you see
+        visualisation along with it, because I am convinced that maths is something you see
         before it is something you write.
       </p>
-      <p class="post-count reveal">1 post</p>
+      <p class="post-count reveal">2 posts</p>
     </div>
   </section>
 
   <section class="section blog-list">
     <div class="wrap">
+
+      <!-- Robot learning: where I stand ──────────────────── -->
+      <article class="project reveal">
+        <a class="project-media project-media--fig" href="../research/index.html">
+          <img src="../assets/img/work/gobano-stand.jpg" alt="Presenting the dual-arm system, folding a towel, to visitors at a trade-show stand" loading="lazy" width="1000" height="811">
+        </a>
+        <div class="project-body">
+          <h2><a href="../research/index.html">Robot learning: where I stand after a year in industry</a></h2>
+          <p class="project-role"><span class="when">Aug 2026</span>Robot learning · Physical AI</p>
+          <ul class="tags"><li>Physical AI</li><li>Data and evaluation</li></ul>
+          <p>
+            A year building, then trying to deploy, robot learning for manipulation in an industrial
+            setting. What I mostly took away is how far we still have to walk before physical AI can
+            actually be deployed — the walls the field keeps hitting, and the two routes I think are
+            worth taking.
+          </p>
+          <p class="read-on"><a href="../research/index.html">Read the post<span aria-hidden="true"> →</span></a></p>
+        </div>
+      </article>
 
       <!-- Metropolis–Hastings ────────────────────────────── -->
       <article class="project reveal">
@@ -72,7 +90,7 @@
           <p>
             You want samples from a density, but you only know it up to a constant nobody can
             compute. Build a Markov chain instead, and pick its transitions so the distribution it
-            converges to is exactly the one you wanted — detailed balance, the acceptance ratio,
+            converges to is exactly the one you wanted: detailed balance, the acceptance ratio,
             and why the constant cancels.
           </p>
           <p class="project-links">
